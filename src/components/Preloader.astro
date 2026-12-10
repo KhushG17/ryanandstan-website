@@ -1,42 +1,15 @@
 ---
 /**
- * First-visit preloader. Shows once per browser session (sessionStorage), never with
- * reduced motion, never without JS. The head script in Base.astro decides and adds
- * html.is-preloading; this component only renders when that class is present.
- * When it lifts it fires `rs:preloaded`, which starts motion.ts so the hero animates in
- * as the curtain rises. Hard cap of 4 s so a slow network never traps the visitor.
+ * Simple first-visit preloader: logo and a thin loading line on white, then a fade.
+ * Shows once per browser session (sessionStorage), never with reduced motion, never without JS.
+ * The head script in Base.astro adds html.is-preloading; this component only shows when it is present.
+ * Fires `rs:preloaded` when it fades so motion.ts starts the hero animation. Capped at 2.5 s.
  */
-const practices = [
-  { n: '01', t: 'Consulting' },
-  { n: '02', t: 'Academics' },
-  { n: '03', t: 'Executive Coaching' },
-  { n: '04', t: 'Strategic Hiring' },
-];
 ---
 
 <div class="pre" aria-hidden="true" data-preloader>
-  <div class="pre__glow"></div>
-  <div class="pre__grid"></div>
-
-  <div class="pre__top">
-    <img class="pre__mark" src="/brand/monogram.svg" alt="" width="44" height="44" />
-    <span class="pre__name">Ryan and Stan Partners LLP</span>
-  </div>
-
-  <ol class="pre__list">
-    {practices.map((p, i) => (
-      <li class="pre__item" style={`--d:${0.18 + i * 0.3}s`}>
-        <span class="pre__n">{p.n}</span>
-        <span class="pre__t">{p.t}</span>
-      </li>
-    ))}
-  </ol>
-
-  <div class="pre__foot">
-    <p class="pre__line">Research-informed consulting and management education.</p>
-    <span class="pre__count"><span data-pre-count>0</span><small>%</small></span>
-  </div>
-  <span class="pre__bar"><span class="pre__fill"></span></span>
+  <img class="pre__logo" src="/brand/logo.svg" alt="" width="220" height="37" />
+  <span class="pre__line"><span class="pre__fill"></span></span>
 </div>
 
 <script is:inline>
@@ -46,95 +19,41 @@ const practices = [
     if (!el) return;
     if (!root.classList.contains('is-preloading')) { el.remove(); return; }
 
-    var count = el.querySelector('[data-pre-count]');
-    var MIN = 2000, MAX = 4000, start = performance.now(), loaded = false, done = false;
-    window.addEventListener('load', function () { loaded = true; });
-
-    function tick(now) {
-      if (done) return;
-      var t = now - start;
-      // ease towards 100 over MIN; hold at 99 if the page is still loading
-      var p = Math.min(1, t / MIN);
-      var v = Math.round((1 - Math.pow(1 - p, 3)) * 100);
-      if (!loaded && t < MAX) v = Math.min(v, 99);
-      count.textContent = v;
-      if ((p >= 1 && loaded) || t >= MAX) return finish();
-      requestAnimationFrame(tick);
-    }
+    var MIN = 900, MAX = 2500, start = performance.now(), done = false;
     function finish() {
+      if (done) return;
       done = true;
-      count.textContent = 100;
       el.classList.add('is-leaving');
       root.classList.add('is-preloaded');
       window.dispatchEvent(new Event('rs:preloaded'));
       setTimeout(function () {
         root.classList.remove('is-preloading');
         el.remove();
-      }, 1000);
+      }, 500);
     }
-    requestAnimationFrame(tick);
+    function ready() { setTimeout(finish, Math.max(0, MIN - (performance.now() - start))); }
+    if (document.readyState === 'complete') ready();
+    else window.addEventListener('load', ready);
+    setTimeout(finish, MAX);
   })();
 </script>
 
 <style>
   .pre { display: none; }
   :global(html.is-preloading) .pre {
-    position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; justify-content: space-between;
-    padding: clamp(1.5rem, 4vw, 3rem); background: var(--blue-deep); color: #fff; overflow: hidden;
-    clip-path: inset(0 0 0 0); transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+    background: #fff; transition: opacity 0.5s ease;
   }
   :global(html.is-preloading) { overflow: hidden; }
-  .pre.is-leaving { clip-path: inset(0 0 100% 0); }
+  .pre.is-leaving { opacity: 0; pointer-events: none; }
 
-  .pre__glow {
-    position: absolute; inset: -20%; pointer-events: none;
-    background:
-      radial-gradient(40% 45% at 80% 15%, rgba(3, 168, 225, 0.35), transparent 70%),
-      radial-gradient(35% 40% at 10% 90%, rgba(9, 137, 192, 0.25), transparent 70%);
-    animation: pre-drift 6s ease-in-out infinite alternate;
+  .pre__logo { width: clamp(170px, 40vw, 220px); height: auto; }
+  .pre__line { width: clamp(120px, 30vw, 160px); height: 2px; background: var(--grey-200); border-radius: 2px; overflow: hidden; }
+  .pre__fill {
+    display: block; height: 100%; background: var(--blue);
+    transform-origin: left; transform: scaleX(0);
+    animation: pre-load 0.9s ease-out forwards;
   }
-  @keyframes pre-drift { to { transform: translate(-3%, 4%) scale(1.05); } }
-  .pre__grid {
-    position: absolute; inset: 0; opacity: 0.4; pointer-events: none;
-    background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    -webkit-mask-image: radial-gradient(70% 70% at 60% 40%, #000, transparent 80%);
-    mask-image: radial-gradient(70% 70% at 60% 40%, #000, transparent 80%);
-  }
-
-  .pre__top, .pre__list, .pre__foot { position: relative; z-index: 1; }
-  .pre__top { display: flex; align-items: center; gap: 0.8rem; opacity: 0; animation: pre-fade 0.6s var(--ease) 0.05s forwards; }
-  .pre__mark { width: 2.75rem; height: 2.75rem; border-radius: 0.7rem; }
-  .pre__name { font-size: var(--fs-sm); font-weight: 600; letter-spacing: -0.01em; color: rgba(255, 255, 255, 0.85); }
-
-  .pre__list { list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(0.1rem, 0.6vw, 0.4rem); }
-  .pre__item { display: flex; align-items: baseline; gap: clamp(0.75rem, 2vw, 1.5rem); overflow: hidden; }
-  .pre__n {
-    font-size: var(--fs-xs); font-weight: 700; color: var(--blue-bright); font-variant-numeric: tabular-nums; width: 2ch;
-    opacity: 0; animation: pre-fade 0.5s var(--ease) var(--d) forwards;
-  }
-  .pre__t {
-    display: block; font-size: clamp(2.4rem, 1.2rem + 5.6vw, 6.2rem); font-weight: 500; letter-spacing: -0.055em; line-height: 1;
-    padding-bottom: 0.08em; transform: translateY(105%);
-    animation: pre-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d) forwards, pre-dim 0.6s ease calc(var(--d) + 0.45s) forwards;
-  }
-  /* the last practice stays bright; earlier ones settle back */
-  .pre__item:last-child .pre__t { animation: pre-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d) forwards; }
-  @keyframes pre-rise { to { transform: translateY(0); } }
-  @keyframes pre-dim { to { color: rgba(255, 255, 255, 0.32); } }
-  @keyframes pre-fade { to { opacity: 1; } }
-
-  .pre__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
-  .pre__line { max-width: 30ch; font-size: var(--fs-lead); line-height: 1.35; color: rgba(255, 255, 255, 0.75); opacity: 0; animation: pre-fade 0.7s var(--ease) 1.35s forwards; }
-  .pre__count { font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
-  .pre__count small { font-size: 0.4em; margin-left: 0.15em; color: var(--blue-bright); letter-spacing: 0; }
-  .pre__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.08); z-index: 1; }
-  .pre__fill { display: block; height: 100%; background: var(--blue-bright); transform-origin: left; transform: scaleX(0); animation: pre-bar 2s cubic-bezier(0.33, 1, 0.68, 1) forwards; box-shadow: 0 0 12px rgba(3, 168, 225, 0.8); }
-  @keyframes pre-bar { to { transform: scaleX(1); } }
-
-  @media (max-width: 560px) {
-    .pre__foot { flex-direction: column; align-items: flex-start; }
-    .pre__line { font-size: 1rem; }
-    .pre__t { font-size: clamp(1.7rem, 8.6vw, 2.4rem); }
-  }
+  @keyframes pre-load { to { transform: scaleX(1); } }
 </style>
