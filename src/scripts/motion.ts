@@ -11,7 +11,15 @@ const isDesktop = window.matchMedia('(min-width: 768px)').matches;
 // play when an element scrolls into view from either direction, rewind once it is fully off-screen,
 // so animations replay scrolling down and scrolling back up
 const BOTH_WAYS = 'restart reset restart reset';
-const both = (trigger: Element, start: string) => ({ trigger, start, end: 'bottom top', toggleActions: BOTH_WAYS });
+// sticky elements stay on screen while their container scrolls, so time them to the container,
+// not to their starting position (otherwise they reset while still visible)
+const scope = (el: Element): Element => {
+  for (let x: Element | null = el; x && x !== document.body; x = x.parentElement) {
+    if (getComputedStyle(x).position === 'sticky') return x.parentElement || x;
+  }
+  return el;
+};
+const both = (trigger: Element, start: string) => ({ trigger: scope(trigger), start, end: 'bottom top', toggleActions: BOTH_WAYS });
 
 /* ---- Lenis smooth scroll (desktop, motion allowed) ---- */
 function initSmoothScroll() {
