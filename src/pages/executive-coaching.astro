@@ -1,0 +1,293 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { verified } from '../data/site.ts';
+
+const forWhom = [
+  { icon: 'stairs', title: 'Stepping into a bigger role', body: 'A new CXO or business head role, a wider span, new peers and a board that expects results quickly.' },
+  { icon: 'arrows-split', title: 'Facing a hard decision', body: 'A restructuring, a merger, a team that is not working, or a choice with no obvious right answer.' },
+  { icon: 'flag-checkered', title: 'Being prepared for the top', body: 'High-potential leaders the organisation is investing in, who need space to think before the next move.' },
+];
+
+const movements = [
+  { title: 'Agree the goal', body: 'What do you want from this conversation, and how will you know you have it?', icon: 'crosshair' },
+  { title: 'Reflect', body: 'What is really happening, including your own part in it.', icon: 'eye' },
+  { title: 'Reframe', body: 'Other ways to see the situation, and the options they open up.', icon: 'lightbulb-filament' },
+  { title: 'Review', body: 'The commitment you leave with, and what we look at next time.', icon: 'arrows-clockwise' },
+];
+
+const domains = ['Awareness', 'Reflection', 'Insight', 'Attention', 'Habit', 'Expectations', 'Emotions', 'Empathy', 'Social intelligence'];
+
+const engagement = [
+  { title: 'A first conversation', body: 'A confidential, no-obligation conversation to see whether coaching, and this coach, is right for you.', icon: 'chats-circle' },
+  { title: 'Agree the objectives', body: 'Clear development goals. Where the organisation sponsors coaching, the sponsor helps shape them.', icon: 'target' },
+  { title: 'Regular sessions', body: 'One-to-one sessions at a steady rhythm, each built on the four movements.', icon: 'calendar-check' },
+  { title: 'Progress reviews', body: 'Planned check-points to look honestly at what has changed and what still needs work.', icon: 'chart-line-up' },
+];
+---
+
+<Base
+  title="Executive Coaching"
+  description="Confidential one-to-one executive coaching for senior leaders, with clear goals and regular progress reviews."
+>
+  <PageHero
+    variant="split"
+    crumb="Executive Coaching"
+    eyebrow="Executive coaching"
+    title="Better thinking for <em>senior</em> leaders."
+    lead="Confidential one-to-one coaching with clear goals and regular reviews, from a coach who has spent two decades developing leaders inside large organisations."
+    image="/brand/warren-studio-2.jpg"
+    imageAlt="Dr. Warren Stanley Patrick"
+    imagePos="50% 20%"
+    card={{ name: 'Dr. Warren Stanley Patrick', role: 'Executive coach' }}
+    facts={[
+      { value: '1:1', label: 'one-to-one and confidential' },
+      { value: '20+', label: 'years developing leaders' },
+      { value: '4', label: 'movements in every session' },
+      { value: 'Ph.D.', label: 'XLRI Jamshedpur' },
+    ]}
+  >
+    <a href="/contact/?topic=coaching" class="btn btn--primary">Ask about coaching <Icon name="arrow-right" /></a>
+    <a href="#movements" class="btn btn--ghost">How a session works</a>
+  </PageHero>
+
+  <!-- ============ WHO IT IS FOR ============ -->
+  <section class="section">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Who it is for</span>
+        <h2 data-split>For the moments when a leader needs to think, not be told.</h2>
+      </div>
+      <div class="who" data-reveal-group>
+        {forWhom.map((w, i) => (
+          <article class="who__card" data-reveal-item data-spot>
+            <span class="who__n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ic-tile ic-tile--solid"><Icon name={w.icon} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOUR MOVEMENTS ============ -->
+  <section class="section section--sand" id="movements">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>A session in four movements</span>
+        <h2 data-split>Every session follows the same calm shape.</h2>
+      </div>
+
+      <div class="moves" data-reveal>
+        <div class="orbit" aria-hidden="true">
+          <span class="orbit__ring"></span>
+          <span class="orbit__spin"><span class="orbit__dot"></span></span>
+          <span class="orbit__center">
+            <strong>One</strong>
+            <span>session</span>
+          </span>
+          {movements.map((m, i) => (
+            <span class="orbit__node" style={`--i:${i}`}>
+              <Icon name={m.icon} />
+            </span>
+          ))}
+        </div>
+
+        <ol class="moves__list">
+          {movements.map((m, i) => (
+            <li class="move" style={`--i:${i}`}>
+              <span class="move__n">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{m.title}</h3>
+                <p>{m.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ APPROACH ============ -->
+  <section class="section brain">
+    <div class="container container--wide brain__wrap">
+      <div class="brain__copy">
+        <span class="eyebrow" data-reveal>The approach</span>
+        <h2 data-split>Notice how you think, then choose how to act.</h2>
+        <p class="lead" data-reveal>
+          We use a brain-based approach to coaching. It helps leaders see the habits, expectations and
+          emotions behind their decisions, so they can change what they do and not only what they say.
+        </p>
+      </div>
+      <ul class="domains" data-seq="0.08" aria-label="What the approach works on">
+        {domains.map((d, i) => (
+          <li class="domain" data-seq-item>
+            <span class="domain__n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="domain__w">{d}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT RUNS ============ -->
+  <section class="section section--sand">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>How coaching runs</span>
+        <h2 data-split>Clear goals, steady rhythm, honest reviews.</h2>
+      </div>
+      <ProcessSteps steps={engagement} />
+    </div>
+  </section>
+
+  <!-- ============ CONFIDENTIALITY ============ -->
+  <section class="section conf">
+    <div class="container container--wide">
+      <div class="conf__panel" data-reveal>
+        <div class="conf__lock" aria-hidden="true">
+          <span class="conf__halo"></span>
+          <Icon name="lock-key" weight="duotone" />
+        </div>
+        <div class="conf__copy">
+          <span class="eyebrow">Confidentiality</span>
+          <h2>What you say in a session stays in the session.</h2>
+          <ul class="conf__list">
+            <li><Icon name="check-circle" weight="fill" /> The content of coaching conversations is confidential.</li>
+            <li><Icon name="check-circle" weight="fill" /> Where an organisation sponsors coaching, we agree with you at the start what is shared: goals and progress, never the conversation itself.</li>
+            <li><Icon name="check-circle" weight="fill" /> Nothing about you goes to a sponsor that you have not seen first.</li>
+          </ul>
+          {verified.icfAcc && (
+            <p class="conf__cred"><Icon name="seal-check" weight="fill" /> Associate Certified Coach (ACC), International Coaching Federation</p>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start with a confidential conversation."
+    sub="Tell us about the role and what you want to work on. We will suggest a time."
+    label="Ask about coaching"
+    href="/contact/?topic=coaching"
+  />
+</Base>
+
+<style>
+  /* ---------- WHO ---------- */
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .who__card { position: relative; padding: clamp(1.5rem, 3vw, 2.1rem); border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .who__card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .who__n { position: absolute; top: 1.25rem; right: 1.5rem; font-size: 2.6rem; font-weight: 600; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.2px var(--grey-400); line-height: 1; }
+  .who__card h3 { margin-top: 1.6rem; font-size: 1.35rem; letter-spacing: -0.03em; }
+  .who__card p { margin-top: 0.55rem; color: var(--grey-700); font-size: var(--fs-sm); line-height: 1.55; }
+
+  /* ---------- MOVEMENTS (orbit + synced list) ---------- */
+  .moves { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; --cycle: 10s; }
+  .orbit { position: relative; width: min(100%, 440px); aspect-ratio: 1; margin-inline: auto; container-type: inline-size; }
+  .orbit__ring { position: absolute; inset: 12%; border-radius: 50%; border: 2px dashed var(--grey-400); }
+  .orbit__spin { position: absolute; inset: 12%; border-radius: 50%; animation: orbit-spin var(--cycle) linear infinite; }
+  .orbit__dot { position: absolute; left: 50%; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--blue-bright); box-shadow: 0 0 0 6px rgba(3, 168, 225, 0.2), 0 0 24px rgba(3, 168, 225, 0.8); }
+  @keyframes orbit-spin { to { transform: rotate(360deg); } }
+  .orbit__center {
+    position: absolute; inset: 32%; border-radius: 50%; display: grid; place-content: center; text-align: center;
+    background: var(--blue-deep); color: #fff; box-shadow: 0 30px 60px -25px rgba(7, 42, 59, 0.6);
+  }
+  .orbit__center strong { font-size: clamp(1.4rem, 1rem + 1.4vw, 2rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .orbit__center span { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.7); margin-top: 0.25rem; }
+  .orbit__node {
+    --a: calc(var(--i) * 90deg);
+    position: absolute; left: 50%; top: 50%; width: 3.6rem; height: 3.6rem; margin: -1.8rem 0 0 -1.8rem;
+    display: grid; place-items: center; border-radius: 1rem; background: var(--paper); color: var(--grey-500);
+    box-shadow: var(--ring), var(--shadow-sm);
+    transform: rotate(var(--a)) translateY(-38cqw) rotate(calc(-1 * var(--a)));
+    animation: node-on var(--cycle) infinite; animation-delay: calc(var(--i) * var(--cycle) / 4 - 0.4s);
+  }
+  .orbit__node :global(svg) { width: 1.5rem; height: 1.5rem; }
+  @keyframes node-on {
+    0%, 26% { background: var(--blue); color: #fff; box-shadow: 0 0 0 8px rgba(9, 137, 192, 0.15); }
+    32%, 100% { background: var(--paper); color: var(--grey-500); box-shadow: var(--ring); }
+  }
+  .moves__list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .move {
+    display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; align-items: start; padding: 1.15rem 1.3rem;
+    border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--ring);
+    animation: move-on var(--cycle) infinite; animation-delay: calc(var(--i) * var(--cycle) / 4 - 0.4s);
+  }
+  @keyframes move-on {
+    0%, 26% { box-shadow: inset 0 0 0 2px var(--blue), var(--shadow-md); transform: translateX(8px); }
+    32%, 100% { box-shadow: var(--ring); transform: none; }
+  }
+  .move__n { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.05em; color: var(--blue); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .move h3 { font-size: 1.15rem; letter-spacing: -0.025em; }
+  .move p { margin-top: 0.25rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.5; }
+
+  /* ---------- APPROACH CLOUD ---------- */
+
+  /* nine domains as an even 3x3 grid on hairlines (no chips) */
+  .brain__wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .brain__copy h2 { margin-top: 0.85rem; }
+  .brain__copy .lead { margin-top: 1rem; max-width: 48ch; }
+  .domains { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-xl); overflow: hidden; }
+  .domain { display: flex; flex-direction: column; justify-content: space-between; gap: 1.6rem; padding: clamp(1rem, 2vw, 1.4rem); background: var(--paper); transition: background 0.4s var(--ease), color 0.4s var(--ease), opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+  .domain__n { font-size: var(--fs-xs); font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .domain__w { font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+  .domain:hover { background: var(--blue-deep); color: #fff; }
+  .domain:hover .domain__n { color: var(--blue-bright); }
+
+  /* ---------- CONFIDENTIALITY ---------- */
+  .conf__panel {
+    position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+    padding: clamp(1.75rem, 5vw, 4rem); border-radius: clamp(1.25rem, 3vw, 2rem); background: var(--blue-deep); color: #fff;
+  }
+  .conf__panel::before { content: ''; position: absolute; inset: 0; background: radial-gradient(50% 80% at 0% 50%, rgba(3, 168, 225, 0.25), transparent 70%); pointer-events: none; }
+  .conf__lock { position: relative; display: grid; place-items: center; width: clamp(7rem, 14vw, 11rem); aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--blue-bright); }
+  .conf__lock :global(svg) { width: 45%; height: 45%; }
+  .conf__halo { position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--blue-bright); animation: halo 3s ease-out infinite; }
+  @keyframes halo { from { transform: scale(1); opacity: 0.6; } to { transform: scale(1.4); opacity: 0; } }
+  .conf__copy { position: relative; }
+  .conf__copy .eyebrow { color: var(--blue-tint); }
+  .conf__copy h2 { color: #fff; margin-top: 0.75rem; max-width: 22ch; }
+  .conf__list { margin-top: 1.5rem; display: grid; gap: 0.8rem; }
+  .conf__list li { display: flex; gap: 0.65rem; align-items: flex-start; color: rgba(255, 255, 255, 0.82); font-size: var(--fs-sm); line-height: 1.55; max-width: 62ch; }
+  .conf__list :global(svg) { flex-shrink: 0; width: 1.2rem; height: 1.2rem; margin-top: 0.1rem; color: var(--blue-bright); }
+  .conf__cred { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-sm); font-weight: 600; }
+  .conf__cred :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--blue-bright); }
+
+  @media (max-width: 960px) {
+    .who { grid-template-columns: 1fr; }
+    .moves, .brain__wrap { grid-template-columns: 1fr; }
+    .orbit { width: min(100%, 360px); }
+  }
+  @media (max-width: 560px) {
+    .who { gap: 0.6rem; }
+    .who__card { padding: 1.1rem 1.15rem; display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; }
+    .who__card .ic-tile { grid-row: span 2; width: 2.4rem; height: 2.4rem; }
+    .who__card h3 { margin-top: 0; font-size: 1.05rem; }
+    .who__card p { margin-top: 0.25rem; font-size: 0.875rem; }
+    .who__n { display: none; }
+    .moves { gap: 1.5rem; }
+    .orbit { width: 78vw; }
+    .orbit__node { width: 2.9rem; height: 2.9rem; margin: -1.45rem 0 0 -1.45rem; border-radius: 0.8rem; }
+    .orbit__node :global(svg) { width: 1.2rem; height: 1.2rem; }
+    .move { padding: 0.9rem 1rem; gap: 0.8rem; }
+    .move__n { font-size: 1.2rem; }
+    .move h3 { font-size: 1rem; }
+    .move p { font-size: 0.85rem; }
+    @keyframes move-on {
+      0%, 26% { box-shadow: inset 0 0 0 2px var(--blue), var(--shadow-md); }
+      32%, 100% { box-shadow: var(--ring); }
+    }
+    .domain { padding: 0.8rem; gap: 1rem; }
+    .domain__w { font-size: 0.9rem; }
+    .conf__panel { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.5rem 1.25rem; }
+    .conf__lock { width: 5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit__spin, .orbit__node, .move, .conf__halo { animation: none; }
+  }
+</style>

@@ -1,0 +1,338 @@
+// Single source for facts used across the site.
+// Check against 01-client-inputs/documents/client-responses-2026-11-22.md before changing.
+
+export const site = {
+  name: 'Ryan and Stan Partners LLP',
+  shortName: 'Ryan and Stan',
+  tagline: 'Research-Informed Consulting and Management Education',
+  description:
+    'Ryan and Stan Partners LLP connects over two decades of corporate leadership experience with academic research, management education and organisational consulting.',
+  founded: 2020,
+  email: 'consultant@ryanandstan.com',
+  phoneDisplay: '+91 97692 30000',
+  phoneHref: '+919769230000',
+  whatsapp: 'https://wa.me/919769230000',
+  linkedin: 'https://www.linkedin.com/in/warrenstanleypatrick/',
+  // Calendly booking page. Leave empty until Dr. Patrick shares the link; the Book a call option stays hidden until then.
+  calendly: '',
+  address: {
+    street: 'Princeton Estate, DLF City Phase 5',
+    city: 'Gurugram',
+    region: 'Haryana',
+    postalCode: '122009',
+    country: 'IN',
+  },
+};
+
+export const nav = [
+  { label: 'Consulting', href: '/consulting/' },
+  { label: 'Academics', href: '/academics/' },
+  { label: 'Coaching', href: '/executive-coaching/' },
+  { label: 'Hiring', href: '/strategic-hiring/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Insights', href: '/insights/' },
+];
+
+export const employers = ['YES BANK', 'HSBC', 'Standard Chartered', 'ICICI Bank', 'Edelweiss'];
+
+export const credentials = [
+  { value: '20+', label: 'years in corporate HR and leadership roles' },
+  { value: '700+', label: 'hours teaching MBA and executive programmes' },
+  { value: '4', label: 'peer-reviewed papers published by Emerald' },
+  { value: 'Ph.D.', label: 'EFPM, XLRI Jamshedpur' },
+];
+
+export const consulting = [
+  {
+    title: 'Strategic HR and Organisational Consulting',
+    body: 'Diagnosis of people and organisation issues, followed by solution design and leadership alignment. Areas include talent management, performance management, organisation design and capability building.',
+    href: '/consulting/#strategic-hr',
+  },
+  {
+    title: 'Leadership and Management Development',
+    body: 'Custom workshops and programmes built around case discussion, practical exercises and action planning, designed for the decisions your managers actually face.',
+    href: '/consulting/#leadership',
+  },
+];
+
+export const academics = [
+  {
+    title: 'Teaching and Executive Education',
+    body: 'Full courses for MBA, PGDM and executive programmes in Strategic HRM, Talent Management, Organisation Design and Change, HR Consulting and more.',
+    href: '/academics/#teaching',
+  },
+  {
+    title: 'Research and Publications',
+    body: 'Peer-reviewed research on employee attrition, intention to stay and strategic international HRM, written for practitioners as well as scholars.',
+    href: '/academics/#research',
+  },
+];
+
+// Subjects taught across MBA, PGDM and executive programmes.
+export const courses = [
+  { title: 'Strategic HRM', icon: 'strategy' },
+  { title: 'Talent Management', icon: 'users-three' },
+  { title: 'Organisation Design and Change', icon: 'tree-structure' },
+  { title: 'HR Consulting', icon: 'handshake' },
+  { title: 'Leadership and Management Development', icon: 'compass' },
+  { title: 'Performance Management', icon: 'target' },
+];
+
+export const complementary = [
+  {
+    title: 'Executive Coaching',
+    body: 'Confidential one-to-one coaching for senior leaders, with clear development goals and regular progress reviews.',
+    href: '/executive-coaching/',
+  },
+  {
+    title: 'Strategic Hiring',
+    body: 'Advice on senior roles: defining the role, assessing competencies, evaluating candidates and supporting the final choice.',
+    href: '/strategic-hiring/',
+  },
+];
+
+export const approach = [
+  { step: 'Understand', body: 'Conversations with sponsors and stakeholders to understand the real problem, not just the brief.' },
+  { step: 'Diagnose', body: 'Evidence from data, interviews and research to find what is driving the issue.' },
+  { step: 'Design', body: 'A solution shaped to your context, agreed with the leadership team before it starts.' },
+  { step: 'Review', body: 'A clear look at what changed, what did not, and what should happen next.' },
+];
+
+// Approved list only. Never add Corona Remedies.
+// Do not describe UFO Moviez's EBITDA ambition as a result.
+export const engagements = {
+  corporate: [
+    { name: 'UFO Moviez', nature: 'Leadership and strategy intervention' },
+    { name: 'Better Cotton', nature: 'Organisational and people development' },
+    { name: 'Central Board of Direct Taxes', nature: 'Management development programmes for senior officers' },
+    { name: 'Mahindra Finance', nature: 'Leadership and management development' },
+  ],
+  academic: [
+    { name: 'IMT Ghaziabad', nature: 'MBA and PGDM teaching, curriculum development and research' },
+    { name: 'MDI Gurugram', nature: 'Management education and executive learning' },
+    { name: 'IIM Raipur', nature: 'MBA and executive management education' },
+  ],
+};
+
+export const publications = [
+  {
+    year: 2025,
+    title: 'Staying put in a world of resignations, layoffs and moonlighting: unravelling the paradoxical puzzle',
+    journal: 'Management Research Review',
+    doi: 'https://doi.org/10.1108/MRR-10-2024-0774',
+  },
+  {
+    year: 2023,
+    title: 'Attachment and attractiveness towards organisations: reinforcing the intention to stay amidst the "Great Resignation"',
+    journal: 'Evidence-based HRM',
+    doi: 'https://doi.org/10.1108/EBHRM-03-2023-0067',
+  },
+  {
+    year: 2023,
+    title: '"Attrition" versus "intention to stay": are psychological empowerment and psychological well-being viable retention strategies?',
+    journal: 'International Journal of Organizational Analysis',
+    doi: 'https://doi.org/10.1108/IJOA-03-2023-3664',
+  },
+  {
+    year: 2023,
+    title: 'Strategic international human resource management (SIHRM) framework: an integrated review and directions for future research',
+    journal: 'Journal of Global Mobility',
+    doi: 'https://doi.org/10.1108/JGM-08-2022-0039',
+  },
+];
+
+// Full citations (from the old Partner page) and plain-English summaries.
+// The summaries are drafts written from the papers' titles and framing:
+// they need Dr. Patrick's approval before launch (see docs/still-needed.md).
+export const papers = [
+  {
+    ...publications[0],
+    authors: 'Patrick, W. S., Jha, J. K., Thakur, M. and Biswas, S.',
+    theme: 'Why people stay',
+    plain:
+      'Resignations, layoffs and moonlighting all happen at once, yet many people still choose to stay. The paper looks at that puzzle: what keeps employees committed when the job market gives them every reason to move.',
+  },
+  {
+    ...publications[1],
+    authors: 'Patrick, W. S., Thakur, M. and Jha, J. K.',
+    theme: 'Attachment',
+    plain:
+      'People stay when they feel attached to an organisation and see it as an attractive place to be. The paper studies how those two feelings support the intention to stay during the "Great Resignation".',
+  },
+  {
+    ...publications[2],
+    authors: 'Patrick, W. S., Thakur, M. and Jha, J. K.',
+    theme: 'Empowerment and well-being',
+    plain:
+      'Instead of asking only why people leave, the paper asks why they stay. It tests whether feeling empowered at work, and feeling well, can be practical retention strategies.',
+  },
+  {
+    ...publications[3],
+    authors: 'Patrick, W. S., Jha, J. K. and Sharma, K. G.',
+    theme: 'Global HR',
+    plain:
+      'A review of research on how multinational organisations manage people across countries. It brings the findings together into one framework and sets out what researchers should study next.',
+  },
+];
+
+// Selected engagements: scope text from Dr. Patrick's reply of 4 Dec 2026.
+// No outcome claims. UFO Moviez: growth ambition is context, never a result.
+export const dossiers = [
+  {
+    name: 'UFO Moviez India Ltd.',
+    short: 'UFO Moviez',
+    logo: '/logos/ufo-moviez.png',
+    cat: 'corporate',
+    sector: 'Media and entertainment',
+    nature: 'Strategic leadership workshop',
+    scope:
+      "Worked with senior leadership and CXOs on business strategy, leadership effectiveness and organisational priorities, set against the company's growth ambitions.",
+    icon: 'film-strip',
+  },
+  {
+    name: 'Better Cotton India',
+    short: 'Better Cotton',
+    logo: '/logos/better-cotton.svg',
+    cat: 'corporate',
+    sector: 'Sustainability',
+    nature: 'Strategy workshop',
+    scope:
+      'Worked with the team on strategic priorities, organisational effectiveness and collective direction within the sustainable cotton ecosystem.',
+    icon: 'plant',
+  },
+  {
+    name: 'Central Board of Direct Taxes',
+    short: 'CBDT',
+    logo: '/logos/cbdt.png',
+    cat: 'government',
+    sector: 'Government',
+    nature: 'Executive education and leadership development',
+    scope:
+      'Workshops for multiple batches of Indian Revenue Service officers on emotions and moods, conflict management and team building for high performance, including the Mid-Career Training Programme in January 2025.',
+    icon: 'bank',
+  },
+  {
+    name: 'Mahindra Finance',
+    short: 'Mahindra Finance',
+    logo: '/logos/mahindra-finance.webp',
+    cat: 'corporate',
+    sector: 'Financial services',
+    nature: 'Leadership development workshop',
+    scope:
+      "A leadership workshop for Chairman's Club members, focused on leadership capabilities and professional effectiveness.",
+    icon: 'chart-line-up',
+  },
+  {
+    name: 'IMT Ghaziabad',
+    short: 'IMT Ghaziabad',
+    logo: '/logos/imt-ghaziabad-cropped.png',
+    cat: 'education',
+    sector: 'Management education',
+    nature: 'Teaching, curriculum and research',
+    scope: 'MBA and PGDM teaching, curriculum development, research and academic leadership.',
+    icon: 'graduation-cap',
+  },
+  {
+    name: 'MDI Gurugram',
+    short: 'MDI Gurugram',
+    logo: '/logos/mdi-gurugram.png',
+    cat: 'education',
+    sector: 'Management education',
+    nature: 'Management and executive education',
+    scope: 'Management education and executive learning.',
+    icon: 'chalkboard-teacher',
+  },
+  {
+    name: 'IIM Raipur',
+    short: 'IIM Raipur',
+    logo: '/logos/iim-raipur.png',
+    cat: 'education',
+    sector: 'Management education',
+    nature: 'MBA and executive education',
+    scope: 'MBA and executive management education.',
+    icon: 'student',
+  },
+];
+
+// Course areas taught as full courses (from the Partner page of the old site).
+export const courseAreas = [
+  { title: 'Human Resource Management', icon: 'users' },
+  { title: 'Strategic HRM', icon: 'strategy' },
+  { title: 'Talent Management', icon: 'users-three' },
+  { title: 'Organisation Design and Change', icon: 'tree-structure' },
+  { title: 'International HRM', icon: 'globe-hemisphere-east' },
+  { title: 'HR Consulting Skills', icon: 'handshake' },
+  { title: 'People Issues in Mergers and Acquisitions', icon: 'git-merge' },
+  { title: 'Team Building for High Performance', icon: 'users-four' },
+  { title: 'Coaching, Counselling and Mentoring', icon: 'chats-circle' },
+  { title: 'Learning and Development', icon: 'books' },
+];
+
+// Show the ICF ACC credential only once the certificate has been checked
+// against ICF records, and display it per ICF's branding guidelines.
+export const verified = {
+  icfAcc: true,
+};
+
+export const race = [
+  {
+    letter: 'R',
+    word: 'Research',
+    icon: 'flask',
+    headline: 'Evidence before opinion',
+    body: 'Peer-reviewed research on why people stay, published by Emerald.',
+    href: '/academics/#research',
+  },
+  {
+    letter: 'A',
+    word: 'Academics',
+    icon: 'chalkboard-teacher',
+    headline: 'Teaching that keeps thinking sharp',
+    body: '700+ hours of MBA and executive teaching at IMT Ghaziabad, MDI Gurugram and IIM Raipur.',
+    href: '/academics/',
+  },
+  {
+    letter: 'C',
+    word: 'Consulting',
+    icon: 'compass',
+    headline: 'Practical answers to people problems',
+    body: 'Strategic HR and leadership development, shaped by two decades inside leading banks.',
+    href: '/consulting/',
+  },
+  {
+    letter: 'E',
+    word: 'Executive Coaching',
+    icon: 'user-focus',
+    headline: 'Better thinking for senior leaders',
+    body: 'Confidential one-to-one coaching with clear goals and regular reviews.',
+    href: '/executive-coaching/',
+  },
+];
+
+// Logos. "mark" is the official symbol (SVG in public/logos/). It is shown only when
+// "permitted" is true. Former employers are shown as factual career history.
+// Clients and institutions need written permission first (see CLAUDE.md).
+// To add a logo: save the file in public/logos/, set mark to its path, and permitted to true.
+export type LogoItem = { name: string; mark?: string; permitted: boolean; short?: string; scale?: number };
+
+export const logos: Record<'employers' | 'clients' | 'institutions', LogoItem[]> = {
+  employers: [
+    { name: 'YES BANK', mark: '/logos/yes-bank.svg', permitted: true },
+    { name: 'HSBC', mark: '/logos/hsbc.svg', permitted: true },
+    { name: 'Standard Chartered', mark: '/logos/standard-chartered.svg', permitted: true },
+    { name: 'ICICI Bank', mark: '/logos/icici-bank.png', permitted: true },
+    { name: 'Edelweiss', mark: '/logos/edelweiss-dark.png', permitted: true },
+  ],
+  clients: [
+    { name: 'UFO Moviez', mark: '/logos/ufo-moviez.png', permitted: true },
+    { name: 'Better Cotton', mark: '/logos/better-cotton.svg', permitted: true },
+    { name: 'Central Board of Direct Taxes', short: 'CBDT', mark: '/logos/cbdt.png', permitted: true },
+    { name: 'Mahindra Finance', mark: '/logos/mahindra-finance.webp', permitted: true },
+  ],
+  institutions: [
+    { name: 'IMT Ghaziabad', mark: '/logos/imt-ghaziabad-cropped.png', permitted: true, scale: 1.4 },
+    { name: 'MDI Gurugram', mark: '/logos/mdi-gurugram.png', permitted: true },
+    { name: 'IIM Raipur', mark: '/logos/iim-raipur.png', permitted: true },
+    { name: 'XLRI Jamshedpur', mark: '/logos/xlri.svg', permitted: true },
+  ],
+};

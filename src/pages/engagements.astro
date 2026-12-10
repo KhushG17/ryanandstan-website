@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { dossiers } from '../data/site.ts';
+
+const filters = [
+  { key: 'all', label: 'All', icon: 'squares-four' },
+  { key: 'corporate', label: 'Corporate', icon: 'buildings' },
+  { key: 'government', label: 'Government', icon: 'bank' },
+  { key: 'education', label: 'Education', icon: 'graduation-cap' },
+];
+const catLabel: Record<string, string> = { corporate: 'Corporate', government: 'Government', education: 'Education' };
+---
+
+<Base
+  title="Selected Engagements"
+  description="Selected consulting and academic engagements: UFO Moviez, Better Cotton, CBDT, Mahindra Finance, IMT Ghaziabad, MDI Gurugram and IIM Raipur."
+>
+  <PageHero
+    variant="plain"
+    crumb="Engagements"
+    eyebrow="Selected engagements"
+    title="The work, described<br /><em>plainly</em>."
+    lead="The context, the nature of the work and what we brought to it. No testimonials, and no results we cannot document."
+    facts={[
+      { value: '4', label: 'consulting clients' },
+      { value: '3', label: 'business schools' },
+      { value: '1', label: 'central government body' },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container container--wide" data-filter>
+      <div class="chips" role="toolbar" aria-label="Filter engagements" data-reveal>
+        {filters.map((f, i) => (
+          <button class="chip" data-filter-btn={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <Icon name={f.icon} /> {f.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="dossiers" data-reveal-group>
+        {dossiers.map((d, i) => (
+          <article class="dossier" data-cat={d.cat} data-reveal-item data-spot>
+            <div class="dossier__top">
+              <span class="dossier__logo"><img src={d.logo} alt={d.name} loading="lazy" /></span>
+              <span class="dossier__code">No. {String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h2 class="dossier__name">{d.name}</h2>
+            <span class="dossier__nature"><Icon name={d.icon} /> {d.nature}</span>
+            <p class="dossier__scope">{d.scope}</p>
+            <div class="dossier__foot">
+              <span class="tag">{catLabel[d.cat]}</span>
+              <span class="dossier__sector">{d.sector}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <aside class="policy" data-reveal>
+        <span class="ic-tile ic-tile--solid"><Icon name="scales" /></span>
+        <div>
+          <h2>How we describe our work</h2>
+          <p>
+            We describe the business context, the nature of the intervention and the expertise we brought.
+            We do not publish client results, testimonials or endorsements unless they are documented and agreed.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand title="Have a challenge like these?" />
+</Base>
+
+<style>
+  /* filter: underlined text tabs on a hairline (no chips) */
+  .chips { display: flex; justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: clamp(1.75rem, 4vw, 2.75rem); border-bottom: 1px solid var(--line-paper); }
+  .chip {
+    position: relative; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.9rem 0.1rem; margin-bottom: -1px;
+    border: 0; border-bottom: 2px solid transparent; background: none; font-size: var(--fs-sm); font-weight: 500; color: var(--grey-700);
+    transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .chip :global(svg) { width: 1.05rem; height: 1.05rem; }
+  .chip:hover { color: var(--ink); }
+  .chip[aria-pressed='true'] { color: var(--ink); border-bottom-color: var(--blue); }
+  .chip[aria-pressed='true'] :global(svg) { color: var(--blue); }
+
+  .dossiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .dossier {
+    position: relative; display: flex; flex-direction: column; padding: clamp(1.35rem, 2.5vw, 1.85rem);
+    border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .dossier[hidden] { display: none; }
+  .dossier::before { content: ''; position: absolute; left: 1.5rem; right: 1.5rem; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--blue); transform: scaleX(0.15); transform-origin: left; transition: transform 0.6s var(--ease); }
+  .dossier:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+  .dossier:hover::before { transform: scaleX(1); }
+  .dossier__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .dossier__logo { display: flex; align-items: center; height: 3.2rem; padding: 0.5rem 0.8rem; background: var(--paper); border-radius: 0.75rem; }
+  .dossier__logo img { height: 100%; width: auto; max-width: 150px; object-fit: contain; }
+  .dossier__code { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; color: var(--grey-500); font-variant-numeric: tabular-nums; }
+  .dossier__name { margin-top: 1.4rem; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1.15; }
+  .dossier__nature { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.5rem; font-size: var(--fs-sm); font-weight: 600; color: var(--blue-dark); }
+  .dossier__nature :global(svg) { width: 1.05rem; height: 1.05rem; }
+  .dossier__scope { margin-top: 0.85rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.6; flex: 1; }
+  .dossier__foot { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .dossier__sector { font-size: var(--fs-xs); color: var(--grey-500); }
+
+  .policy { margin-top: clamp(2rem, 5vw, 3.5rem); display: flex; gap: 1.1rem; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius-xl); border: 1px solid var(--line); max-width: 860px; margin-inline: auto; }
+  .policy h2 { font-size: 1.25rem; letter-spacing: -0.025em; }
+  .policy p { margin-top: 0.4rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.6; }
+
+  @media (max-width: 960px) { .dossiers { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) {
+    .chips { gap: 1.25rem; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -1.15rem; padding-inline: 1.15rem; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex-shrink: 0; padding: 0.75rem 0.1rem; }
+    .dossiers { grid-template-columns: 1fr; gap: 0.7rem; }
+    .dossier { padding: 1.15rem; }
+    .dossier__logo { height: 2.6rem; }
+    .dossier__name { margin-top: 1rem; font-size: 1.15rem; }
+    .dossier__scope { font-size: 0.88rem; }
+    .policy .ic-tile { display: none; }
+  }
+</style>

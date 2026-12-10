@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.ts';
+
+interface Props {
+  title?: string;
+  sub?: string;
+  label?: string;
+  href?: string;
+}
+const {
+  title = "Let's start with a conversation.",
+  sub = 'Capacity is about four consulting days a month, so every engagement gets full attention.',
+  label = 'Get in touch',
+  href = '/contact/',
+} = Astro.props;
+---
+
+<section class="cta">
+  <div class="container container--wide">
+    <div class="cta__panel">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="cta__grid" aria-hidden="true"></div>
+      <div class="cta__inner">
+        <h2 class="cta__title" data-split>{title}</h2>
+        <p class="cta__sub" data-reveal data-reveal-delay="0.1">{sub}</p>
+        <div class="cta__actions" data-reveal data-reveal-delay="0.2">
+          <a href={href} class="btn btn--light">{label} <Icon name="arrow-right" /></a>
+          <a href={`mailto:${site.email}`} class="cta__mail"><Icon name="envelope-simple" /> {site.email}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding-block: clamp(3.5rem, 7vw, 6.5rem); border-top: 1px solid var(--line-paper); }
+  .cta__panel {
+    position: relative; overflow: hidden; border-radius: clamp(1.25rem, 3vw, 2rem);
+    background: var(--blue-deep); color: #fff; text-align: center;
+    padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
+  }
+  .cta__glow {
+    position: absolute; inset: -20%; pointer-events: none;
+    background:
+      radial-gradient(40% 50% at 50% 10%, rgba(3, 168, 225, 0.38), transparent 70%),
+      radial-gradient(30% 40% at 85% 90%, rgba(3, 168, 225, 0.22), transparent 70%),
+      radial-gradient(30% 40% at 10% 80%, rgba(9, 137, 192, 0.2), transparent 70%);
+    animation: cta-drift 18s ease-in-out infinite alternate;
+  }
+  @keyframes cta-drift { to { transform: translate(4%, -3%) rotate(6deg); } }
+  .cta__grid {
+    position: absolute; inset: 0; opacity: 0.35; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(60% 70% at 50% 40%, #000, transparent 80%);
+    mask-image: radial-gradient(60% 70% at 50% 40%, #000, transparent 80%);
+  }
+  .cta__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+  /* headline and sub line each sit on one line on desktop; copy is kept short enough to fit */
+  .cta__title { color: #fff; font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.5rem); letter-spacing: -0.04em; max-width: none; white-space: nowrap; }
+  .cta__sub { margin-top: 1.1rem; color: rgba(255, 255, 255, 0.75); max-width: none; white-space: nowrap; font-size: var(--fs-lead); }
+  @media (max-width: 1100px) {
+    .cta__title { white-space: normal; max-width: 22ch; }
+    .cta__sub { white-space: normal; max-width: 48ch; }
+  }
+  .cta__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+  .cta__mail { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.8); font-size: var(--fs-sm); }
+  .cta__mail :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .cta__mail:hover { color: #fff; }
+  @media (max-width: 560px) {
+    .cta { padding-block: 2.5rem; }
+    .cta__panel { padding: 2.5rem 1.25rem; }
+    .cta__title { font-size: 1.75rem; }
+    .cta__sub { font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cta__glow { animation: none; } }
+</style>

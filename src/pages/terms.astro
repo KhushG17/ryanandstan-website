@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Prose from '../components/Prose.astro';
+import { site } from '../data/site.ts';
+// Draft for review before launch. LLPIN to be added once confirmed against registration records.
+---
+
+<Base title="Terms of Use" description="Terms of use for the Ryan and Stan Partners LLP website.">
+  <PageHero variant="plain" crumb="Terms" eyebrow="Legal" title="Terms of Use" lead="The terms that apply when you use this website." />
+  <Prose updated="December 2026">
+    <p>
+      This website is operated by {site.name}, a limited liability partnership registered in India
+      (GSTIN 06ABDFR4800K1Z9), with its principal place of business in {site.address.city}, {site.address.region}.
+      By using the website you agree to these terms.
+    </p>
+
+    <h2>Information on this website</h2>
+    <p>
+      The content is for general information. It is not professional advice for your specific situation.
+      Any engagement is governed by a separate written agreement.
+    </p>
+
+    <h2>Research and publications</h2>
+    <p>
+      Research papers are linked through their DOI to the publisher. Copyright in published papers remains with
+      the publisher and authors, as stated on the publisher's site.
+    </p>
+
+    <h2>Names and logos</h2>
+    <p>
+      Names and logos of organisations are shown to describe past employment, teaching or engagements.
+      They do not imply endorsement. All trademarks belong to their owners.
+    </p>
+
+    <h2>Intellectual property</h2>
+    <p>Unless stated otherwise, the text, design and graphics on this website belong to {site.name}. Please ask before reusing them.</p>
+
+    <h2>Links</h2>
+    <p>We are not responsible for the content of external websites linked from this site.</p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of India. Courts in Gurugram, Haryana, have jurisdiction.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about these terms: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </Prose>
+</Base>

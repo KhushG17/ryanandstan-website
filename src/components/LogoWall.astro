@@ -1,0 +1,57 @@
+---
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+interface LogoItem { name: string; mark?: string; permitted: boolean; short?: string; }
+interface Props { items: LogoItem[]; class?: string; }
+const { items, class: className } = Astro.props;
+
+// Only use a mark if it's permitted (see CLAUDE.md: client/institution logos need written
+// permission on record first) AND the file actually exists in /public, else fall back to wordmark.
+function hasMark(mark: string | undefined, permitted: boolean) {
+  if (!mark || !permitted) return false;
+  const p = fileURLToPath(new URL(`../../public${mark}`, import.meta.url));
+  return existsSync(p);
+}
+---
+
+<ul class:list={['logowall', className]} data-reveal-group>
+  {items.map((item) => (
+    <li class="logowall__item" data-reveal-item>
+      {hasMark(item.mark, item.permitted) ? (
+        <img src={item.mark} alt={item.name} class="logowall__mark" loading="lazy" />
+      ) : (
+        <span class="logowall__word">{item.short ?? item.name}</span>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .logowall {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+  }
+  .logowall__item { display: inline-flex; align-items: center; }
+  .logowall__mark {
+    height: 30px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.6;
+    transition: filter 0.3s ease, opacity 0.3s ease;
+  }
+  .logowall__item:hover .logowall__mark { filter: grayscale(0); opacity: 1; }
+  .logowall__word {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    letter-spacing: -0.02em;
+    color: var(--grey-500);
+    transition: color 0.3s ease;
+    white-space: nowrap;
+  }
+  .logowall__item:hover .logowall__word { color: var(--ink); }
+</style>

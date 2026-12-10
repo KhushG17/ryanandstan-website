@@ -1,0 +1,342 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, race, logos, verified } from '../data/site.ts';
+
+// Four threads of one career. Deliberately undated (career dates and titles
+// are still to be confirmed by Dr. Patrick), so this is not a chronology.
+const threads = [
+  {
+    k: 'Corporate leadership',
+    icon: 'bank',
+    title: 'Two decades inside leading banks',
+    body: 'Leading HR, learning and leadership development for large workforces in Indian organisations and global banks. This is where the practical questions come from.',
+    photo: '/photos/yes-school-banking.jpeg',
+    alt: 'At the YES School of Banking',
+    logos: logos.employers,
+  },
+  {
+    k: 'Research',
+    icon: 'flask',
+    title: 'A Ph.D. on why people stay',
+    body: 'Doctoral research (EFPM) at XLRI Jamshedpur, followed by four peer-reviewed papers with Emerald on attrition, intention to stay and international HRM.',
+    photo: '/milestones/xlri-phd-graduation.jpeg',
+    alt: 'At the XLRI Ph.D. graduation',
+  },
+  {
+    k: 'Teaching',
+    icon: 'chalkboard-teacher',
+    title: 'Over 700 hours in the classroom',
+    body: 'Full courses for MBA, PGDM and executive programmes at IMT Ghaziabad, MDI Gurugram and IIM Raipur, built around real cases and real decisions.',
+    photo: '/photos/classroom-teaching.jpeg',
+    alt: 'Teaching a management cohort',
+  },
+  {
+    k: 'The practice',
+    icon: 'compass',
+    title: 'Ryan and Stan Partners, since 2020',
+    body: 'A founder-led practice that brings the three together: research-informed consulting and management education, with executive coaching and strategic hiring alongside.',
+    photo: '/photos/workshop-2.jpeg',
+    alt: 'Leading a corporate workshop',
+  },
+];
+
+const credentialList = [
+  { icon: 'graduation-cap', title: 'Ph.D. (EFPM)', where: 'XLRI Jamshedpur' },
+  { icon: 'function', title: 'BA (Hons) Mathematics', where: "St. Stephen's College, University of Delhi" },
+  { icon: 'presentation-chart', title: 'Postgraduate Diploma', where: 'Marketing Management' },
+  { icon: 'article', title: 'Peer-reviewed research', where: 'Four papers published by Emerald' },
+  ...(verified.icfAcc ? [{ icon: 'seal-check', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
+];
+
+const values = [
+  { word: 'Credible', body: 'Advice grounded in corporate leadership experience, academic research and consulting practice.' },
+  { word: 'Insightful', body: 'Understanding the challenge underneath the brief, and connecting evidence with practical decisions.' },
+  { word: 'Principled', body: 'Integrity, fairness, accountability and the long-term interests of the organisation at the centre of the work.' },
+];
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Warren Stanley Patrick',
+  honorificPrefix: 'Dr.',
+  jobTitle: 'Founder and Principal Consultant',
+  worksFor: { '@type': 'Organization', name: site.name },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'XLRI Jamshedpur' }, { '@type': 'CollegeOrUniversity', name: "St. Stephen's College, University of Delhi" }],
+  sameAs: [site.linkedin],
+};
+---
+
+<Base
+  title="About Dr. Warren Stanley Patrick"
+  description="Dr. Warren Stanley Patrick: two decades in corporate HR and leadership development, a Ph.D. from XLRI, and the founder of Ryan and Stan Partners LLP."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(person)} />
+
+  <PageHero
+    variant="split"
+    crumb="About"
+    eyebrow="About the founder"
+    title="A researcher who has sat in the <em>corporate</em> chair."
+    lead="Dr. Warren Stanley Patrick spent over two decades leading HR, learning and leadership development in large organisations. Today he connects that experience with research, teaching and consulting."
+    image="/brand/warren-studio-1.jpg"
+    imageAlt="Dr. Warren Stanley Patrick"
+    imagePos="50% 18%"
+    card={{ name: 'Dr. Warren Stanley Patrick', role: 'Founder & Principal Consultant' }}
+    facts={[
+      { value: '20+', label: 'years in corporate leadership roles' },
+      { value: '700+', label: 'hours of MBA and executive teaching' },
+      { value: '4', label: 'peer-reviewed papers' },
+      { value: '2020', label: 'Ryan and Stan Partners founded' },
+    ]}
+  >
+    <a href={site.linkedin} target="_blank" rel="noopener" class="btn btn--dark">Connect on LinkedIn <Icon name="linkedin-logo" /></a>
+    <a href="/contact/" class="btn btn--ghost">Start a conversation</a>
+  </PageHero>
+
+  <!-- ============ IN HIS OWN WORDS ============ -->
+  <section class="section words">
+    <div class="container">
+      <span class="eyebrow words__eyebrow" data-reveal>In his own words</span>
+      <p class="words__text" data-fill>
+        By blood group, a positivist. By inclination, a pragmatist. By temperament, a perfectionist. By practice,
+        a democrat. Hardened in the corporate world, and softened once more by academics.
+      </p>
+      <p class="words__by" data-reveal><span class="words__line" aria-hidden="true"></span> Dr. Warren Stanley Patrick</p>
+    </div>
+  </section>
+
+  <!-- ============ FOUR THREADS ============ -->
+  <section class="section section--sand">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>One career, four threads</span>
+        <h2 data-split>Practice, research and teaching, each feeding the others.</h2>
+      </div>
+
+      <div class="threads">
+        <span class="threads__line" aria-hidden="true"><span class="threads__fill" data-draw="y"></span></span>
+        {threads.map((t, i) => (
+          <article class:list={['thread', { 'thread--flip': i % 2 === 1 }]}>
+            <span class="thread__node" aria-hidden="true"><Icon name={t.icon} /></span>
+            <figure class="thread__photo photo-frame" data-reveal>
+              <img src={t.photo} alt={t.alt} loading="lazy" />
+            </figure>
+            <div class="thread__body" data-reveal>
+              <span class="thread__k">{String(i + 1).padStart(2, '0')} · {t.k}</span>
+              <h3>{t.title}</h3>
+              <p>{t.body}</p>
+              {t.logos && (
+                <ul class="thread__logos">
+                  {t.logos.map((l) => <li><img src={l.mark} alt={l.name} loading="lazy" /></li>)}
+                </ul>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CREDENTIALS ============ -->
+  <section class="section">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Education and credentials</span>
+        <h2 data-split>The formal record.</h2>
+      </div>
+      <ul class="creds" data-seq="0.12">
+        {credentialList.map((c) => (
+          <li class="cred" data-seq-item data-spot>
+            <span class="ic-tile ic-tile--solid"><Icon name={c.icon} /></span>
+            <strong>{c.title}</strong>
+            <span>{c.where}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ R.A.C.E. ============ -->
+  <section class="section section--sand">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>The philosophy</span>
+        <h2 data-split>R.A.C.E.</h2>
+        <p class="lead" data-reveal data-reveal-delay="0.1">Four parts of one professional identity, each one making the others better.</p>
+      </div>
+      <div class="race" data-seq="0.15">
+        {race.map((r) => (
+          <a href={r.href} class="race__tile" data-seq-item>
+            <span class="race__letter">{r.letter}</span>
+            <span class="race__word">{r.word}</span>
+            <span class="race__head">{r.headline}</span>
+            <span class="race__go"><Icon name="arrow-up-right" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE NAME ============ -->
+  <section class="section name">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>The name</span>
+        <h2 data-split>Where "Ryan and Stan" comes from.</h2>
+      </div>
+      <div class="name__eq" data-seq="0.25">
+        <div class="name__card" data-seq-item>
+          <span class="name__word">Ryan</span>
+          <span class="name__meaning"><Icon name="heart" weight="fill" /> His son's name</span>
+        </div>
+        <span class="name__op" data-seq-item>+</span>
+        <div class="name__card" data-seq-item>
+          <span class="name__word">Stan</span>
+          <span class="name__meaning"><Icon name="identification-badge" weight="fill" /> Short for Stanley, his middle name</span>
+        </div>
+        <span class="name__op" data-seq-item>=</span>
+        <div class="name__card name__card--result" data-seq-item>
+          <img src="/brand/monogram.svg" alt="" class="name__mono" />
+          <span class="name__meaning">A personal foundation for a professional practice, est. 2020</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VALUES ============ -->
+  <section class="section section--ink values">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Three words</span>
+        <h2 data-split>How we would like to be described.</h2>
+      </div>
+      <div class="values__grid" data-seq="0.18">
+        {values.map((v, i) => (
+          <div class="value" data-seq-item>
+            <span class="value__n">0{i + 1}</span>
+            <h3>{v.word}</h3>
+            <p>{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* ---------- OWN WORDS ---------- */
+  .words { text-align: center; }
+  .words__text { margin: 1.5rem auto 0; max-width: 34ch; font-size: clamp(1.5rem, 1rem + 2.2vw, 2.6rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.3; }
+  :global(html.js) .words__text { opacity: 0; }
+  .words__by { margin-top: 1.75rem; display: inline-flex; align-items: center; gap: 0.75rem; color: var(--grey-700); font-size: var(--fs-sm); }
+  .words__line { width: 2.5rem; height: 2px; background: var(--blue-bright); }
+
+  /* ---------- THREADS ---------- */
+  .threads { position: relative; display: grid; gap: clamp(2rem, 5vw, 4rem); }
+  .threads__line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--sand-deep); }
+  .threads__fill { display: block; width: 100%; height: 100%; background: var(--blue-bright); transform-origin: top; }
+  .thread { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 8vw, 7rem); align-items: center; }
+  .thread__node {
+    position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%);
+    display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%;
+    background: var(--blue-deep); color: #fff; box-shadow: 0 0 0 8px var(--sand);
+  }
+  .thread__node :global(svg) { width: 1.4rem; height: 1.4rem; }
+  .thread--flip .thread__photo { order: 2; }
+  .thread__photo { aspect-ratio: 4 / 3; }
+  .thread__k { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue); }
+  .thread__body h3 { margin-top: 0.6rem; font-size: var(--fs-h4); letter-spacing: -0.035em; }
+  .thread__body p { margin-top: 0.75rem; color: var(--grey-700); line-height: 1.6; max-width: 46ch; }
+  .thread__logos { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
+  .thread__logos li { height: 1.6rem; }
+  .thread__logos img { height: 100%; width: auto; filter: grayscale(1); opacity: 0.6; transition: filter 0.3s ease, opacity 0.3s ease; }
+  .thread__logos li:hover img { filter: none; opacity: 1; }
+
+  /* ---------- CREDENTIALS ---------- */
+  .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .cred { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), opacity 0.7s var(--ease); }
+  .cred:hover { transform: translateY(-4px); }
+  .cred .ic-tile { margin-bottom: 1rem; }
+  .cred strong { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.025em; }
+  .cred span:last-child { font-size: var(--fs-sm); color: var(--grey-700); }
+
+  /* ---------- R.A.C.E. ---------- */
+  .race { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .race__tile {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 300px; padding: 1.6rem;
+    border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--ring);
+    transition: background 0.5s var(--ease), color 0.5s var(--ease), transform 0.5s var(--ease), opacity 0.7s var(--ease);
+  }
+  .race__letter { font-size: clamp(4.5rem, 3rem + 4vw, 7rem); font-weight: 700; letter-spacing: -0.07em; line-height: 0.85; color: var(--blue); transition: color 0.5s var(--ease), transform 0.6s var(--ease); }
+  .race__word { margin-top: auto; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.025em; }
+  .race__head { margin-top: 0.3rem; font-size: var(--fs-sm); color: var(--grey-700); transition: color 0.5s var(--ease); }
+  .race__go { position: absolute; top: 1.25rem; right: 1.25rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 1px solid var(--grey-300); transition: background 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease); }
+  .race__go :global(svg) { width: 1rem; height: 1rem; }
+  .race__tile:hover { background: var(--blue-deep); color: #fff; transform: translateY(-6px); }
+  .race__tile:hover .race__letter { color: var(--blue-bright); transform: translateY(-4px); }
+  .race__tile:hover .race__head { color: rgba(255, 255, 255, 0.72); }
+  .race__tile:hover .race__go { background: var(--blue); border-color: var(--blue); transform: rotate(45deg); }
+
+  /* ---------- NAME ---------- */
+  .name__eq { display: grid; grid-template-columns: 1fr auto 1fr auto 1.2fr; gap: 1rem; align-items: stretch; }
+  .name__card { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: var(--sand); }
+  .name__word { font-size: clamp(2.6rem, 1.6rem + 3vw, 4.25rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.95; }
+  .name__meaning { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--fs-sm); color: var(--grey-700); }
+  .name__meaning :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--blue); flex-shrink: 0; }
+  .name__op { align-self: center; font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem); font-weight: 300; color: var(--blue); }
+  .name__card--result { background: var(--blue-deep); align-items: flex-start; }
+  .name__card--result .name__meaning { color: rgba(255, 255, 255, 0.78); }
+  .name__mono { height: clamp(3rem, 2rem + 3vw, 4.5rem); width: auto; border-radius: 0.6rem; }
+
+  /* ---------- VALUES ---------- */
+  .values__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .value { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+  .value__n { font-size: var(--fs-xs); font-weight: 700; color: var(--blue-bright); letter-spacing: 0.08em; }
+  .value h3 { margin-top: 1.5rem; font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.5rem); letter-spacing: -0.045em; }
+  .value p { margin-top: 0.6rem; color: rgba(255, 255, 255, 0.72); font-size: var(--fs-sm); line-height: 1.55; }
+
+  @media (max-width: 960px) {
+    .threads__line { left: 1.6rem; }
+    .thread, .thread--flip { grid-template-columns: 1fr; gap: 1.25rem; padding-left: 4rem; }
+    .thread--flip .thread__photo { order: 0; }
+    .thread__node { left: 1.6rem; top: 0; transform: translate(-50%, 0); }
+    .thread__photo { aspect-ratio: 16 / 9; }
+    .race { grid-template-columns: repeat(2, 1fr); }
+    .name__eq { grid-template-columns: 1fr; }
+    .name__op { justify-self: center; line-height: 1; }
+    .values__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .words__text { font-size: 1.35rem; }
+    .threads { gap: 2rem; }
+    .threads__line { left: 1.1rem; }
+    .thread, .thread--flip { padding-left: 2.85rem; gap: 0.9rem; }
+    .thread__node { left: 1.1rem; width: 2.3rem; height: 2.3rem; box-shadow: 0 0 0 5px var(--sand); }
+    .thread__node :global(svg) { width: 1.05rem; height: 1.05rem; }
+    .thread__body p { font-size: 0.95rem; }
+    .thread__logos { gap: 0.5rem 1rem; }
+    .thread__logos li { height: 1.25rem; }
+    .creds { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .cred { padding: 1rem; }
+    .cred .ic-tile { width: 2.2rem; height: 2.2rem; margin-bottom: 0.5rem; }
+    .cred strong { font-size: 0.95rem; }
+    .cred span:last-child { font-size: 0.8rem; }
+    .race { gap: 0.6rem; }
+    .race__tile { min-height: 190px; padding: 1.1rem; }
+    .race__letter { font-size: 3.6rem; }
+    .race__word { font-size: 1rem; }
+    .race__head { font-size: 0.8rem; }
+    .race__go { width: 1.9rem; height: 1.9rem; top: 0.9rem; right: 0.9rem; }
+    .name__eq { gap: 0.4rem; }
+    .name__card { padding: 1.1rem 1.25rem; gap: 0.4rem; }
+    .name__word { font-size: 2.4rem; }
+    .name__op { font-size: 1.6rem; }
+    .value { padding: 1.25rem; }
+    .value h3 { margin-top: 0.75rem; font-size: 1.6rem; }
+  }
+</style>

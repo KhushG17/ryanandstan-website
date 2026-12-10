@@ -1,0 +1,81 @@
+# ------------------------------------------------------------------
+# ryanandstan.com: server rules for Hostinger (LiteSpeed / Apache)
+# Static Astro build. This file is copied into public_html on deploy.
+# ------------------------------------------------------------------
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Always HTTPS (keeps the host, so it also works on a staging domain)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # 2. www -> non-www
+  RewriteCond %{HTTP_HOST} ^www\.ryanandstan\.com$ [NC]
+  RewriteRule ^ https://ryanandstan.com%{REQUEST_URI} [R=301,L]
+
+  # 3. Old WordPress pages -> new pages (with or without trailing slash)
+  RewriteRule ^partner/?$ /about/ [R=301,L,NC]
+  RewriteRule ^research/?$ /academics/#research [R=301,L,NC,NE]
+  RewriteRule ^strategic-resourcing/?$ /strategic-hiring/ [R=301,L,NC]
+  RewriteRule ^creating-learning-strategies/?$ /consulting/ [R=301,L,NC]
+  RewriteRule ^contact-us/?$ /contact/ [R=301,L,NC]
+  RewriteRule ^home/?$ / [R=301,L,NC]
+
+  # 4. Old research PDFs -> the publisher DOI pages (PDFs are no longer hosted)
+  RewriteRule ^wp-content/uploads/2023/06/Patrick-et-al\.-2022\.-Strategic-International-HRM.*\.pdf$ https://doi.org/10.1108/JGM-08-2022-0039 [R=301,L,NC]
+  RewriteRule ^wp-content/uploads/2023/06/Patrick-et-al\.-2023\.-Attrition-versus-Intention-to-Stay.*\.pdf$ https://doi.org/10.1108/IJOA-03-2023-3664 [R=301,L,NC]
+  RewriteRule ^wp-content/uploads/2024/04/Patrick-et-al\.-2023\.-Attachment-and-Attractiveness.*\.pdf$ https://doi.org/10.1108/EBHRM-03-2023-0067 [R=301,L,NC]
+  RewriteRule ^wp-content/uploads/2025/08/Patrick-et-al\.-2025\.-Staying-put.*\.pdf$ https://doi.org/10.1108/MRR-10-2024-0774 [R=301,L,NC]
+  RewriteRule ^wp-content/uploads/.*\.pdf$ /academics/#research [R=301,L,NC,NE]
+
+  # 5. Old WordPress system URLs
+  RewriteRule ^wp-sitemap.*\.xml$ /sitemap.xml [R=301,L,NC]
+  RewriteRule ^(feed|comments/feed)/?$ / [R=301,L,NC]
+  RewriteRule ^(category|tag|author)/ / [R=301,L,NC]
+  RewriteCond %{QUERY_STRING} (^|&)(p|page_id)=\d+ [NC]
+  RewriteRule ^(index\.php)?$ /? [R=301,L]
+  RewriteRule ^index\.php$ / [R=301,L,NC]
+  RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$ - [G,L,NC]
+  RewriteRule ^(wp-login\.php|xmlrpc\.php|wp-config\.php)$ - [G,L,NC]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Turn on once HTTPS is confirmed working on the live domain:
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # Hashed build files never change: cache for a year
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Images and icons: 30 days
+  <FilesMatch "\.(avif|webp|jpe?g|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # Pages and feeds: always check for a newer version
+  <FilesMatch "\.(html|xml|txt|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Compression (LiteSpeed also compresses automatically)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml application/manifest+json
+</IfModule>

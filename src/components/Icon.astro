@@ -1,0 +1,48 @@
+---
+/**
+ * Build-time Phosphor icon. Reads the raw SVG from @phosphor-icons/core
+ * and inlines it, so icons add no client JS and inherit currentColor.
+ * The <svg> is emitted directly (no wrapper) so CSS like `.icon-chip svg`
+ * and the `size` prop control dimensions.
+ */
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+interface Props {
+  name: string;
+  weight?: 'thin' | 'light' | 'regular' | 'bold' | 'fill' | 'duotone';
+  size?: string;
+  class?: string;
+  label?: string;
+}
+
+const { name, weight = 'regular', size, class: className, label } = Astro.props;
+
+// Phosphor: regular weight has no filename suffix; every other weight does
+// (e.g. fill/check-circle-fill.svg, bold/arrow-right-bold.svg).
+const fileName = weight === 'regular' ? name : `${name}-${weight}`;
+
+let svg = '';
+try {
+  const path = fileURLToPath(
+    new URL(`../../node_modules/@phosphor-icons/core/assets/${weight}/${fileName}.svg`, import.meta.url)
+  );
+  svg = readFileSync(path, 'utf-8');
+} catch {
+  throw new Error(`Icon not found: ${weight}/${fileName}. Check the Phosphor icon name.`);
+}
+
+const attrs = [
+  'fill="currentColor"',
+  label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"',
+  className ? `class="icon ${className}"` : 'class="icon"',
+  size ? `style="width:${size};height:${size}"` : '',
+].filter(Boolean).join(' ');
+
+// remove the original width/height so CSS/size control it, then add our attrs
+svg = svg
+  .replace(/\s(width|height)="[^"]*"/g, '')
+  .replace('<svg', `<svg ${attrs}`);
+---
+
+<Fragment set:html={svg} />

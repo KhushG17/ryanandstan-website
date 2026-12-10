@@ -1,0 +1,20 @@
+{
+  "name": "ryanandstan-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "gsap": "^3.13.0",
+    "lenis": "^1.1.20"
+  }
+}

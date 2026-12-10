@@ -1,0 +1,279 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const stages = [
+  { title: 'Role definition', icon: 'identification-card', body: 'What the role must deliver, and what that asks of the person in it.', get: 'An agreed role brief' },
+  { title: 'Competency assessment', icon: 'list-checks', body: 'The competencies that matter for this role, in this organisation, and how to test for them.', get: 'A competency and assessment plan' },
+  { title: 'Candidate evaluation', icon: 'detective', body: 'Shortlisted candidates, internal and external, evaluated against the same evidence.', get: 'Evidence-based candidate profiles' },
+  { title: 'Selection advisory', icon: 'scales', body: 'Independent advice to the decision makers on the final choice and its risks.', get: 'A recommendation, with the reasoning' },
+];
+
+// illustrative field of 16: which dots are still in play after each stage (each set is a subset of the one before)
+const keep = [
+  Array.from({ length: 16 }, (_, j) => j),
+  [0, 2, 3, 5, 6, 9, 10, 12, 15],
+  [2, 5, 10, 15],
+  [10],
+];
+
+const fiveCs = [
+  { c: 'Confidence', q: 'Can they lead with assurance when the answer is unclear?' },
+  { c: 'Competence', q: 'Have they done the work this role needs, at this scale?' },
+  { c: 'Courage', q: 'Will they make, and own, the hard calls?' },
+  { c: 'Conviction', q: 'Do they hold a clear view, and bring others with them?' },
+  { c: 'Culture', q: 'Will they strengthen how this organisation works?' },
+];
+
+const when = [
+  { icon: 'user-plus', title: 'A new leadership role', body: 'The role has not existed before, so nobody is sure what good looks like.' },
+  { icon: 'arrows-clockwise', title: 'Replacing a critical leader', body: 'The cost of getting it wrong is high, and the business cannot wait long.' },
+  { icon: 'arrows-split', title: 'Inside or outside?', body: 'An internal candidate and external options, and the board needs a fair comparison.' },
+  { icon: 'buildings', title: 'A first senior hire in a function', body: 'Building a capability the organisation has not had before.' },
+];
+---
+
+<Base
+  title="Strategic Hiring"
+  description="Advice on senior roles: defining the role, assessing competencies, evaluating candidates and supporting the final choice."
+>
+  <PageHero
+    variant="plain"
+    crumb="Strategic Hiring"
+    eyebrow="Strategic hiring"
+    title="Senior hires,<br /><em>decided</em> with evidence."
+    lead="Advice on the roles that matter most: defining the role, assessing competencies, evaluating candidates and supporting the final choice."
+    facts={[
+      { value: '4', label: 'stages from role to decision' },
+      { value: '5', label: 'Cs every candidate is weighed against' },
+      { value: '20+', label: 'years of senior people decisions' },
+    ]}
+  >
+    <a href="/contact/?topic=hiring" class="btn btn--primary">Discuss a role <Icon name="arrow-right" /></a>
+    <a href="#funnel" class="btn btn--ghost">See the process</a>
+  </PageHero>
+
+  <!-- ============ FUNNEL ============ -->
+  <section class="section" id="funnel">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>From role to decision</span>
+        <h2 data-split>Four stages. Each one narrows the choice.</h2>
+        <p class="lead" data-reveal data-reveal-delay="0.1">Every stage ends with something on paper, so the final decision rests on evidence, not impressions.</p>
+      </div>
+
+      <div class="path">
+        <ol class="path__stages" data-seq="0.45">
+          {stages.map((st, i) => (
+            <li class:list={['stage', { 'stage--last': i === stages.length - 1 }]} data-seq-item>
+              <div class="stage__field" aria-hidden="true">
+                {Array.from({ length: 16 }, (_, j) => (
+                  <span class:list={['dot', { 'dot--in': keep[i].includes(j), 'dot--pick': i === stages.length - 1 && keep[i].includes(j) }]} style={`--j:${j}`}></span>
+                ))}
+              </div>
+              <div class="stage__rail" aria-hidden="true">
+                <span class="stage__node">{String(i + 1).padStart(2, '0')}</span>
+                <span class="stage__line"><span class="stage__line-fill"></span></span>
+              </div>
+              <div class="stage__card">
+                <span class="ic-tile ic-tile--solid"><Icon name={st.icon} /></span>
+                <h3>{st.title}</h3>
+                <p>{st.body}</p>
+                <div class="stage__get">
+                  <Icon name="file-text" />
+                  <span><small>You receive</small>{st.get}</span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="path__end" data-reveal>
+          <span class="path__end-ic"><Icon name="seal-check" weight="fill" /></span>
+          <p>The right person, chosen for reasons you can explain.</p>
+          <span class="path__end-note">Dots are illustrative, not a candidate count.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 Cs ============ -->
+  <section class="section section--sand">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>What we assess against</span>
+        <h2 data-split>The 5Cs.</h2>
+        <p class="lead" data-reveal data-reveal-delay="0.1">Skills get a candidate onto the shortlist. These decide whether they will succeed in the role.</p>
+      </div>
+      <ul class="cs" data-seq="0.14">
+        {fiveCs.map((c) => (
+          <li class="c" data-seq-item tabindex="0">
+            <span class="c__ring" aria-hidden="true"></span>
+            <span class="c__letter" aria-hidden="true">C</span>
+            <strong class="c__word">{c.c}</strong>
+            <span class="c__q">{c.q}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ WHEN ============ -->
+  <section class="section">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>When to use it</span>
+        <h2 data-split>For the hires you cannot afford to get wrong.</h2>
+      </div>
+      <div class="when" data-reveal-group>
+        {when.map((w) => (
+          <article class="when__card" data-reveal-item data-spot>
+            <span class="ic-tile"><Icon name={w.icon} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="note" data-reveal>
+        <div class="note__item">
+          <span class="ic-tile ic-tile--solid"><Icon name="info" /></span>
+          <div>
+            <h3>An adviser, not an agency</h3>
+            <p>We are not a volume recruitment firm. We advise on a small number of senior decisions, where the quality of the choice matters most.</p>
+          </div>
+        </div>
+        <div class="note__item">
+          <span class="ic-tile ic-tile--solid"><Icon name="handshake" /></span>
+          <div>
+            <h3>After the decision</h3>
+            <p>A new leader's first months decide a great deal. Where it helps, we can support the transition through <a href="/executive-coaching/">executive coaching</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Have a senior role to fill?"
+    sub="Tell us about the role. We will tell you honestly whether we can help."
+    label="Discuss a role"
+    href="/contact/?topic=hiring"
+  />
+</Base>
+
+<style>
+  /* ---------- PATH (role to decision) ---------- */
+  .path__stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  .stage { display: flex; flex-direction: column; }
+  .stage__field { display: grid; grid-template-columns: repeat(4, 12px); gap: 10px; align-self: flex-start; padding: 0 0 1.4rem 0.2rem; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--grey-300); transition: background 0.5s var(--ease), transform 0.5s var(--ease), box-shadow 0.5s var(--ease); transition-delay: calc(0.35s + var(--j) * 0.03s); }
+  .dot--in { background: var(--blue); }
+  .stage:first-child .dot--in { background: color-mix(in srgb, var(--blue) 45%, var(--grey-300)); }
+  .dot--pick { background: var(--blue-bright); transform: scale(1.35); box-shadow: 0 0 0 5px rgba(3, 168, 225, 0.22), 0 0 18px rgba(3, 168, 225, 0.7); }
+  /* before a stage lights up, every dot is still in play; then the field narrows */
+  :global(html.js) .stage:not(.is-on) .dot { background: var(--blue); transform: none; box-shadow: none; }
+
+  .stage__rail { position: relative; display: flex; align-items: center; height: 2.6rem; }
+  .stage__node {
+    position: relative; z-index: 1; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex-shrink: 0; border-radius: 50%;
+    background: var(--ink); color: #fff; font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 6px var(--paper);
+  }
+  .stage__line { position: absolute; left: 2.6rem; right: -1.25rem; top: 50%; height: 2px; margin-top: -1px; background: var(--grey-200); overflow: hidden; }
+  .stage__line-fill { display: block; height: 100%; background: var(--blue-bright); transform-origin: left; transition: transform 0.6s var(--ease) 0.25s; }
+  :global(html.js) .stage:not(.is-on) .stage__line-fill { transform: scaleX(0); }
+  .stage--last .stage__node { background: var(--blue); }
+  .stage--last .stage__line { display: none; }
+
+  .stage__card {
+    flex: 1; display: flex; flex-direction: column; margin-top: 1.1rem; padding: 1.4rem 1.4rem 1.25rem;
+    border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .stage__card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .stage__card h3 { margin-top: 1.25rem; font-size: 1.25rem; letter-spacing: -0.03em; }
+  .stage__card p { margin-top: 0.45rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.55; flex: 1; }
+  .stage__get { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .stage__get :global(svg) { flex-shrink: 0; width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; color: var(--blue); }
+  .stage__get span { font-size: var(--fs-sm); font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+  .stage__get small { display: block; margin-bottom: 0.15rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-500); }
+
+  .path__end {
+    position: relative; overflow: hidden; margin-top: 1.25rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem) clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius-lg); background: var(--blue-deep); color: #fff;
+  }
+  .path__end::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 120% at 100% 50%, rgba(3, 168, 225, 0.3), transparent 70%); pointer-events: none; }
+  .path__end-ic { position: relative; display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+  .path__end-ic :global(svg) { width: 1.35rem; height: 1.35rem; }
+  .path__end p { position: relative; flex: 1; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.3rem); font-weight: 500; letter-spacing: -0.02em; }
+  .path__end-note { position: relative; font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.6); }
+
+  /* ---------- 5 Cs ---------- */
+  .cs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .c {
+    position: relative; aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 1.25rem; background: var(--paper); box-shadow: var(--ring), var(--shadow-sm); outline: none; cursor: default;
+    transition: background 0.5s var(--ease), transform 0.5s var(--ease), opacity 0.7s var(--ease);
+  }
+  .c__ring { position: absolute; inset: -6px; border-radius: 50%; border: 1.5px dashed var(--blue); opacity: 0; transition: opacity 0.4s ease; animation: spin 18s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .c__letter { font-size: clamp(2.2rem, 1.4rem + 2vw, 3.2rem); font-weight: 700; letter-spacing: -0.06em; line-height: 1; color: var(--blue); transition: transform 0.5s var(--ease), opacity 0.4s ease; }
+  .c__word { margin-top: 0.35rem; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; transition: transform 0.5s var(--ease); }
+  .c__q { position: absolute; inset: 0; display: grid; place-items: center; padding: 18%; font-size: var(--fs-xs); line-height: 1.4; color: #fff; opacity: 0; transition: opacity 0.4s ease; }
+  .c:hover, .c:focus-visible { background: var(--blue-deep); transform: translateY(-6px); }
+  .c:hover .c__ring, .c:focus-visible .c__ring { opacity: 1; }
+  .c:hover .c__letter, .c:hover .c__word, .c:focus-visible .c__letter, .c:focus-visible .c__word { opacity: 0; }
+  .c:hover .c__q, .c:focus-visible .c__q { opacity: 1; }
+
+  /* ---------- WHEN ---------- */
+  .when { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .when__card { position: relative; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .when__card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .when__card h3 { margin-top: 1.25rem; font-size: 1.15rem; letter-spacing: -0.025em; }
+  .when__card p { margin-top: 0.4rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.5; }
+  .note { margin-top: clamp(1.75rem, 4vw, 3rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius-xl); border: 1px solid var(--line); }
+  .note__item { display: flex; gap: 1rem; align-items: flex-start; }
+  .note__item h3 { font-size: 1.15rem; letter-spacing: -0.025em; }
+  .note__item p { margin-top: 0.35rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.55; }
+  .note__item a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 960px) {
+    .path__stages { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+    .stage:nth-child(2n) .stage__line { display: none; }
+    .cs { grid-template-columns: repeat(3, 1fr); }
+    .when { grid-template-columns: repeat(2, 1fr); }
+    .note { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .path__stages { grid-template-columns: 1fr; row-gap: 0.75rem; }
+    .stage { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; }
+    .stage__field { display: none; }
+    .stage__rail { grid-row: 1; flex-direction: column; height: auto; align-self: stretch; }
+    .stage__node { width: 2.2rem; height: 2.2rem; }
+    .stage:nth-child(n) .stage__line { display: block; position: static; flex: 1; width: 2px; height: auto; margin: 0.4rem 0 -0.75rem; }
+    .stage--last .stage__line { display: none !important; }
+    .stage__line-fill { width: 100%; transform-origin: top; }
+    :global(html.js) .stage:not(.is-on) .stage__line-fill { transform: scaleY(0); }
+    .stage__card { margin-top: 0; padding: 1rem 1.05rem; }
+    .stage__card .ic-tile { display: none; }
+    .stage__card h3 { margin-top: 0; font-size: 1.05rem; }
+    .stage__card p { font-size: 0.86rem; }
+    .stage__get { margin-top: 0.8rem; padding-top: 0.7rem; }
+    .cs { grid-template-columns: 1fr; gap: 0.5rem; }
+    .c { aspect-ratio: auto; border-radius: var(--radius); flex-direction: row; justify-content: flex-start; gap: 0.9rem; padding: 0.9rem 1rem; text-align: left; }
+    .c__ring { display: none; }
+    .c__letter { font-size: 1.6rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 0.7rem; background: var(--blue-tint); flex-shrink: 0; letter-spacing: 0; }
+    .c__word { margin: 0; font-size: 1rem; flex-shrink: 0; min-width: 6.5rem; }
+    .c__q { position: static; display: block; padding: 0; color: var(--grey-700); opacity: 1; font-size: 0.82rem; }
+    .c:hover, .c:focus-visible { background: var(--paper); transform: none; }
+    .c:hover .c__letter, .c:hover .c__word, .c:focus-visible .c__letter, .c:focus-visible .c__word { opacity: 1; }
+    .when { gap: 0.6rem; }
+    .when__card { padding: 1rem; }
+    .when__card .ic-tile { width: 2.2rem; height: 2.2rem; }
+    .when__card h3 { margin-top: 0.75rem; font-size: 0.98rem; }
+    .when__card p { font-size: 0.82rem; }
+    .note__item .ic-tile { width: 2.3rem; height: 2.3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .c__ring { animation: none; } }
+</style>

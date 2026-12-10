@@ -1,0 +1,182 @@
+---
+import '@fontsource-variable/inter-tight';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import Preloader from '../components/Preloader.astro';
+import { site } from '../data/site.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  wide?: boolean;
+}
+
+const { title, description, image = '/brand/og-default.jpg' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = title.includes(site.shortName) ? title : `${title} · ${site.name}`;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  description: site.description,
+  url: Astro.site?.href,
+  email: site.email,
+  telephone: site.phoneDisplay,
+  foundingDate: String(site.founded),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  founder: {
+    '@type': 'Person',
+    name: 'Dr. Warren Stanley Patrick',
+    jobTitle: 'Founder and Principal Consultant',
+    sameAs: site.linkedin,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#072a3b" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: research-informed consulting and management education`} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site).href} />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // first visit in this session, motion allowed: show the preloader
+      try {
+        if (!sessionStorage.getItem('rs-pre') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('is-preloading');
+          sessionStorage.setItem('rs-pre', '1');
+        }
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+  <body>
+    <Preloader />
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- floating widgets -->
+    <div class="floaties">
+      <button class="floaty floaty--top" type="button" aria-label="Back to top" data-scroll-top>
+        <Icon name="arrow-up" weight="bold" />
+      </button>
+      <a
+        class="floaty floaty--wa"
+        href={site.whatsapp}
+        target="_blank"
+        rel="noopener"
+        aria-label="Chat on WhatsApp"
+      >
+        <Icon name="whatsapp-logo" weight="fill" />
+      </a>
+    </div>
+
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector('[data-scroll-top]');
+        if (!btn) return;
+        var show = function () {
+          if (window.scrollY > 600) btn.classList.add('is-visible');
+          else btn.classList.remove('is-visible');
+        };
+        window.addEventListener('scroll', show, { passive: true });
+        show();
+        btn.addEventListener('click', function () {
+          var w = window;
+          if (w.__lenis && typeof w.__lenis.scrollTo === 'function') w.__lenis.scrollTo(0);
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      })();
+    </script>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 200;
+        background: var(--ink);
+        color: #fff;
+        padding: 0.6rem 1rem;
+        border-radius: var(--radius-sm);
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus { top: 1rem; }
+
+      .floaties {
+        position: fixed;
+        right: clamp(1rem, 3vw, 1.75rem);
+        bottom: clamp(1rem, 3vw, 1.75rem);
+        z-index: 120;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      .floaty {
+        display: grid;
+        place-items: center;
+        width: 3.25rem;
+        height: 3.25rem;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 12px 30px -10px rgba(20, 20, 20, 0.4);
+        transition: transform 0.3s var(--ease), opacity 0.3s var(--ease), background 0.3s var(--ease);
+      }
+      .floaty :global(svg) { width: 1.5rem; height: 1.5rem; }
+      .floaty--wa { background: #25d366; color: #fff; }
+      .floaty--wa:hover { transform: translateY(-3px) scale(1.04); }
+      .floaty--top {
+        background: var(--ink);
+        color: #fff;
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+      }
+      .floaty--top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+      .floaty--top:hover { background: var(--blue); transform: translateY(-3px); }
+    </style>
+  </body>
+</html>

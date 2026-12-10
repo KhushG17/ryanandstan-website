@@ -1,0 +1,22 @@
+---
+interface Props { updated: string }
+const { updated } = Astro.props;
+---
+
+<section class="section prose-sec">
+  <div class="container container--narrow">
+    <p class="prose__updated">Last updated: {updated}</p>
+    <div class="prose"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .prose__updated { font-size: var(--fs-xs); color: var(--grey-500); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .prose { margin-top: 1.5rem; color: var(--grey-700); line-height: 1.7; }
+  .prose :global(h2) { margin-top: 2.5rem; font-size: 1.45rem; letter-spacing: -0.03em; color: var(--ink); }
+  .prose :global(p), .prose :global(ul) { margin-top: 0.9rem; }
+  .prose :global(ul) { padding-left: 1.2rem; list-style: disc; }
+  .prose :global(li) { margin-top: 0.35rem; }
+  .prose :global(a) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(strong) { color: var(--ink); font-weight: 600; }
+</style>

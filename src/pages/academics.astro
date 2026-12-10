@@ -1,0 +1,395 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { papers, courseAreas, dossiers } from '../data/site.ts';
+
+const schools = dossiers.filter((d) => d.cat === 'education');
+
+const courseBuild = [
+  { title: 'Curriculum design', body: 'Course outline, readings and cases built around what the programme needs its graduates to do.', icon: 'note-pencil' },
+  { title: 'Case-based learning', body: 'Real organisational decisions, many drawn from two decades in corporate HR, discussed and argued in class.', icon: 'books' },
+  { title: 'Classroom engagement', body: 'Exercises, role plays and debate, so the ideas are used and not only heard.', icon: 'chats-circle' },
+  { title: 'Assessment and evaluation', body: 'Assessment that tests judgement and application, with clear feedback to students.', icon: 'exam' },
+];
+
+const photos = [
+  { src: '/photos/classroom-teaching.jpeg', alt: 'Teaching a management cohort' },
+  { src: '/photos/lecture-hall.jpeg', alt: 'Addressing a full lecture hall' },
+  { src: '/milestones/teaching-classroom.jpeg', alt: 'In the classroom' },
+  { src: '/photos/auditorium.jpeg', alt: 'Addressing a full auditorium' },
+  { src: '/photos/classroom-recent.jpeg', alt: 'With a management cohort' },
+];
+
+const invite = [
+  { icon: 'envelope-simple', title: 'Share the brief', body: 'The course, the programme level, cohort size and the term you have in mind.' },
+  { icon: 'note-pencil', title: 'Agree the outline', body: 'A course outline, readings and assessment plan, aligned with your programme team.' },
+  { icon: 'chalkboard-teacher', title: 'Teach and review', body: 'Delivery, assessment and a short review of what worked for the next run.' },
+];
+
+const scholarly = papers.map((p) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: p.title,
+  datePublished: String(p.year),
+  isPartOf: { '@type': 'Periodical', name: p.journal },
+  sameAs: p.doi,
+  author: { '@type': 'Person', name: 'Warren Stanley Patrick' },
+}));
+---
+
+<Base
+  title="Academics"
+  description="Management education and peer-reviewed research. Full courses for MBA, PGDM and executive programmes at IMT Ghaziabad, MDI Gurugram and IIM Raipur."
+>
+  <PageHero
+    crumb="Academics"
+    eyebrow="Academics"
+    title="Teaching that keeps<br />the <em>thinking</em> sharp."
+    lead="Full courses for MBA, PGDM and executive programmes, and peer-reviewed research on why people stay. The classroom and the boardroom inform each other."
+    image="/photos/lecture-hall.jpeg"
+    imagePos="50% 40%"
+    facts={[
+      { value: '700+', label: 'hours of MBA and executive teaching' },
+      { value: '3', label: 'leading business schools' },
+      { value: '4', label: 'peer-reviewed papers' },
+    ]}
+  >
+    <a href="#courses" class="btn btn--primary">See the courses <Icon name="arrow-down" /></a>
+    <a href="#research" class="btn btn--ghost">Read the research</a>
+  </PageHero>
+
+  <!-- ============ INSTITUTIONS ============ -->
+  <section class="section section--sand insts">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Where we teach</span>
+        <h2 data-split>In the classrooms of leading business schools.</h2>
+      </div>
+      <div class="insts__grid" data-reveal-group>
+        {schools.map((s) => (
+          <article class="inst" data-reveal-item data-spot>
+            <span class="inst__logo"><img src={s.logo} alt={s.name} loading="lazy" /></span>
+            <h3 class="inst__name">{s.name}</h3>
+            <p class="inst__scope">{s.scope}</p>
+            <span class="tag"><Icon name={s.icon} /> {s.nature}</span>
+          </article>
+        ))}
+        <article class="inst inst--alma" data-reveal-item data-spot>
+          <span class="inst__logo inst__logo--light"><img src="/logos/xlri.svg" alt="XLRI Jamshedpur" loading="lazy" /></span>
+          <h3 class="inst__name">XLRI Jamshedpur</h3>
+          <p class="inst__scope">Where the research began: a Ph.D. (EFPM) on why people stay with organisations.</p>
+          <span class="tag tag--dark"><Icon name="graduation-cap" /> Ph.D. (EFPM)</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COURSE CATALOGUE ============ -->
+  <section class="section" id="courses">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Course catalogue</span>
+        <h2 data-split>Ten subject areas, taught as full courses.</h2>
+        <p class="lead" data-reveal data-reveal-delay="0.1">For MBA, PGDM and executive programmes. Each can be shaped to the programme, the cohort and the term.</p>
+      </div>
+      <ol class="catalogue" data-seq="0.07">
+        {courseAreas.map((c, i) => (
+          <li class="course" data-seq-item data-spot>
+            <div class="course__top">
+              <span class="course__code">HR {String(i + 1).padStart(2, '0')}</span>
+              <span class="ic-tile"><Icon name={c.icon} /></span>
+            </div>
+            <h3 class="course__title">{c.title}</h3>
+            <span class="course__levels">MBA · PGDM · Executive</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ HOW A COURSE IS BUILT ============ -->
+  <section class="section section--sand build">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>How a course is built</span>
+        <h2 data-split>Real decisions, not only theory.</h2>
+      </div>
+      <ProcessSteps steps={courseBuild} />
+    </div>
+    <div class="strip-wrap">
+      <div class="strip" data-reveal-group>
+        {photos.map((p) => (
+          <button type="button" class="strip__item" data-lightbox={p.src} data-reveal-item aria-label={`Open photo: ${p.alt}`}>
+            <img src={p.src} alt={p.alt} loading="lazy" />
+            <span class="strip__zoom" aria-hidden="true"><Icon name="arrows-out" /></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH ============ -->
+  <section class="section research" id="research">
+    {scholarly.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Research</span>
+        <h2 data-split>Why do people stay?</h2>
+        <p class="lead" data-reveal data-reveal-delay="0.1">
+          Most retention work asks why people leave. Our research asks the opposite question, and tests what
+          organisations can do about the answer.
+        </p>
+      </div>
+
+      <figure class="fig" data-seq="0.18">
+        <svg class="fig__svg" viewBox="0 0 600 420" role="img" aria-labelledby="fig-title fig-desc">
+          <title id="fig-title">Factors our research studies in relation to the intention to stay</title>
+          <desc id="fig-desc">Psychological empowerment, psychological well-being, attachment and attractiveness each point to the intention to stay, set in a context of resignations, layoffs and moonlighting.</desc>
+
+          <g class="fig__links">
+            <path id="l1" d="M200 92 Q262 92 248 162" />
+            <path id="l2" d="M400 92 Q338 92 352 162" />
+            <path id="l3" d="M200 332 Q262 332 248 262" />
+            <path id="l4" d="M400 332 Q338 332 352 262" />
+            <path id="l5" class="fig__ctx-line" d="M300 46 L300 128" />
+          </g>
+          <g class="fig__dots" aria-hidden="true">
+            <circle r="3.5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#l1" /></animateMotion></circle>
+            <circle r="3.5"><animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite"><mpath href="#l2" /></animateMotion></circle>
+            <circle r="3.5"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#l3" /></animateMotion></circle>
+            <circle r="3.5"><animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#l4" /></animateMotion></circle>
+          </g>
+
+          <g class="fig__core" data-seq-item>
+            <circle class="fig__pulse" cx="300" cy="212" r="82" />
+            <circle class="fig__center" cx="300" cy="212" r="78" />
+            <text x="300" y="206" text-anchor="middle" class="fig__center-t">Intention</text>
+            <text x="300" y="230" text-anchor="middle" class="fig__center-t">to stay</text>
+          </g>
+
+          <g class="fig__node" data-seq-item>
+            <rect x="10" y="60" width="190" height="64" rx="14" />
+            <text x="105" y="88" text-anchor="middle" class="fig__t">Psychological</text>
+            <text x="105" y="108" text-anchor="middle" class="fig__t">empowerment</text>
+          </g>
+          <g class="fig__node" data-seq-item>
+            <rect x="400" y="60" width="190" height="64" rx="14" />
+            <text x="495" y="98" text-anchor="middle" class="fig__t">Attachment</text>
+          </g>
+          <g class="fig__node" data-seq-item>
+            <rect x="10" y="300" width="190" height="64" rx="14" />
+            <text x="105" y="328" text-anchor="middle" class="fig__t">Psychological</text>
+            <text x="105" y="348" text-anchor="middle" class="fig__t">well-being</text>
+          </g>
+          <g class="fig__node" data-seq-item>
+            <rect x="400" y="300" width="190" height="64" rx="14" />
+            <text x="495" y="338" text-anchor="middle" class="fig__t">Attractiveness</text>
+          </g>
+          <g class="fig__ctx" data-seq-item>
+            <rect x="160" y="6" width="280" height="40" rx="20" />
+            <text x="300" y="31" text-anchor="middle" class="fig__ctx-t">Resignations · layoffs · moonlighting</text>
+          </g>
+        </svg>
+        <figcaption><strong>Fig. 1.</strong> What our papers study in relation to the intention to stay. A map of the questions, not a statistical result.</figcaption>
+      </figure>
+
+      <div class="papers">
+        {papers.map((p, i) => (
+          <article class="paper" data-switch data-reveal>
+            <div class="paper__meta">
+              <span class="paper__year">{p.year}</span>
+              <span class="tag">{p.theme}</span>
+            </div>
+            <div class="paper__main">
+              <h3 class="paper__title">{p.title}</h3>
+              <span class="paper__journal">{p.journal}</span>
+
+              <div class="paper__toggle" role="tablist" aria-label="Summary style">
+                <button role="tab" id={`pa-${i}-0`} aria-controls={`pp-${i}-0`} aria-selected="false" tabindex="-1" data-switch-btn>Academic</button>
+                <button role="tab" id={`pa-${i}-1`} aria-controls={`pp-${i}-1`} aria-selected="true" tabindex="0" data-switch-btn>Plain English</button>
+              </div>
+              <div class="paper__panel" role="tabpanel" id={`pp-${i}-0`} aria-labelledby={`pa-${i}-0`} data-switch-panel data-active="false">
+                <p class="paper__cite">{p.authors} ({p.year}). {p.title}. <em>{p.journal}</em>.</p>
+              </div>
+              <div class="paper__panel" role="tabpanel" id={`pp-${i}-1`} aria-labelledby={`pa-${i}-1`} data-switch-panel data-active="true">
+                <p class="paper__plain">{p.plain}</p>
+              </div>
+            </div>
+            <a href={p.doi} target="_blank" rel="noopener" class="paper__doi">
+              <span>Read via DOI</span> <Icon name="arrow-up-right" />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOR PROGRAMME CHAIRS ============ -->
+  <section class="section section--sand chairs">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>For programme chairs</span>
+        <h2 data-split>Inviting a full course is simple.</h2>
+        <p class="lead" data-reveal>Visiting faculty for MBA, PGDM and executive programmes, in any of the ten subject areas above.</p>
+      </div>
+      <div class="invite" role="list" data-seq="0.25">
+        <span class="invite__line" aria-hidden="true"><span class="invite__fill" data-draw="y"></span></span>
+        {invite.map((s, i) => (
+          <div class="invite__step" role="listitem" data-seq-item>
+            <span class="invite__dot">{i + 1}</span>
+            <div class="invite__card">
+              <span class="ic-tile"><Icon name={s.icon} /></span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="chairs__more" data-reveal>
+        <a href="/contact/?topic=academics" class="btn btn--dark">Invite for a course <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Bring research into your classroom."
+    sub="Full courses, executive sessions and guest lectures, planned well ahead of the term."
+    label="Invite Dr. Patrick"
+    href="/contact/?topic=academics"
+  />
+</Base>
+
+<style>
+  /* ---------- INSTITUTIONS ---------- */
+  .insts__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .inst {
+    position: relative; display: flex; flex-direction: column; gap: 0.6rem; padding: 1.5rem;
+    border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--ring); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .inst:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .inst__logo { display: flex; align-items: center; height: 4rem; margin-bottom: 0.75rem; }
+  .inst__logo img { max-height: 100%; max-width: 80%; width: auto; object-fit: contain; }
+  .inst__name { font-size: 1.25rem; letter-spacing: -0.03em; }
+  .inst__scope { font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.5; flex: 1; }
+  .inst .tag { align-self: flex-start; }
+  .inst--alma { background: var(--blue-deep); color: #fff; box-shadow: none; }
+  .inst--alma .inst__name { color: #fff; }
+  .inst--alma .inst__scope { color: rgba(255, 255, 255, 0.72); }
+  .inst__logo--light img { background: #fff; padding: 0.5rem 0.75rem; border-radius: 0.6rem; }
+  .tag--dark { color: var(--blue-tint); }
+
+  /* ---------- CATALOGUE ---------- */
+  .catalogue { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+  .course {
+    position: relative; display: flex; flex-direction: column; padding: 1.3rem 1.3rem 1.2rem; min-height: 200px;
+    background: var(--sand); border-radius: var(--radius-lg);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), opacity 0.7s var(--ease);
+  }
+  .course:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .course__top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .course__code { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; color: var(--blue); padding-top: 0.25rem; }
+  .course__title { margin-top: 1.25rem; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; flex: 1; }
+  .course__levels { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--grey-400); font-size: 0.72rem; color: var(--grey-500); letter-spacing: 0.02em; }
+
+  /* ---------- BUILD + STRIP ---------- */
+  .strip-wrap { margin-top: clamp(2.5rem, 5vw, 4rem); width: 100%; }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 24vw); gap: 0.9rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 0 clamp(1.25rem, 5vw, 2.5rem) 0.5rem; scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip__item { position: relative; scroll-snap-align: start; border: 0; padding: 0; background: none; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); cursor: zoom-in; }
+  .strip__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+  .strip__item:hover img { transform: scale(1.05); }
+  .strip__zoom { position: absolute; top: 0.7rem; right: 0.7rem; display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgba(18, 28, 38, 0.5); backdrop-filter: blur(6px); color: #fff; opacity: 0; transition: opacity 0.3s var(--ease); }
+  .strip__zoom :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .strip__item:hover .strip__zoom { opacity: 1; }
+  @media (hover: none) { .strip__zoom { opacity: 1; } }
+
+  /* ---------- FIGURE ---------- */
+  .fig { max-width: 780px; margin: 0 auto clamp(2.5rem, 5vw, 4rem); padding: clamp(1rem, 3vw, 2rem); background: var(--paper); border-radius: var(--radius-xl); box-shadow: var(--ring), var(--shadow-sm); }
+  .fig__svg { width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+  .fig__links path { fill: none; stroke: var(--blue-bright); stroke-width: 2; stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 1.4s var(--ease) 0.5s; }
+  .fig__links .fig__ctx-line { stroke: var(--grey-400); stroke-dasharray: 5 6; stroke-dashoffset: 0; opacity: 0; transition: opacity 1s var(--ease) 1s; }
+  .fig.is-on .fig__links path { stroke-dashoffset: 0; }
+  .fig.is-on .fig__links .fig__ctx-line { opacity: 1; }
+  .fig__dots circle { fill: var(--blue); opacity: 0; transition: opacity 0.6s ease 1.8s; }
+  .fig.is-on .fig__dots circle { opacity: 1; }
+  .fig__node rect { fill: var(--sand); stroke: var(--line); }
+  .fig__t { font-size: 16px; font-weight: 600; fill: var(--ink); letter-spacing: -0.02em; }
+  .fig__center { fill: var(--blue-deep); }
+  .fig__pulse { fill: none; stroke: var(--blue-bright); stroke-width: 2; opacity: 0.5; transform-origin: 300px 212px; animation: pulse 2.8s ease-out infinite; }
+  @keyframes pulse { from { transform: scale(1); opacity: 0.55; } to { transform: scale(1.35); opacity: 0; } }
+  .fig__center-t { font-size: 19px; font-weight: 600; fill: #fff; letter-spacing: -0.02em; }
+  .fig__ctx rect { fill: var(--paper); stroke: var(--grey-400); stroke-dasharray: 4 4; }
+  .fig__ctx-t { font-size: 13.5px; fill: var(--grey-700); font-weight: 500; }
+  .fig figcaption { margin-top: 1rem; text-align: center; font-size: var(--fs-xs); color: var(--grey-700); }
+  .fig figcaption strong { color: var(--blue); }
+
+  /* ---------- PAPERS ---------- */
+  .papers { display: grid; gap: 1rem; }
+  .paper {
+    display: grid; grid-template-columns: 130px 1fr auto; gap: clamp(1rem, 3vw, 2.25rem); align-items: start;
+    padding: clamp(1.25rem, 2.5vw, 1.9rem); background: var(--paper); border-radius: var(--radius-lg); box-shadow: var(--ring);
+  }
+  .paper__meta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  .paper__year { font-size: 2rem; font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--blue); }
+  .paper__title { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.025em; }
+  .paper__journal { display: block; margin-top: 0.35rem; font-size: var(--fs-sm); color: var(--grey-500); font-style: italic; }
+  .paper__toggle { display: inline-flex; margin-top: 1.1rem; padding: 0.25rem; border-radius: var(--radius-pill); background: var(--sand); }
+  .paper__toggle button { border: 0; background: transparent; padding: 0.45rem 0.95rem; border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: 600; color: var(--grey-700); transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+  .paper__toggle button[aria-selected='true'] { background: var(--ink); color: #fff; }
+  .paper__panel { margin-top: 0.9rem; }
+  .paper__plain, .paper__cite { font-size: var(--fs-sm); line-height: 1.6; color: var(--grey-700); max-width: 70ch; }
+  .paper__plain { padding-left: 1rem; border-left: 2px solid var(--blue-bright); }
+  .paper__doi {
+    display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; padding: 0.6rem 1rem; border-radius: var(--radius-pill);
+    border: 1px solid var(--grey-400); font-size: var(--fs-xs); font-weight: 600; transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .paper__doi :global(svg) { width: 1rem; height: 1rem; }
+  .paper__doi:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* ---------- CHAIRS ---------- */
+  .chairs__more { margin-top: 2rem; text-align: center; }
+  .invite { max-width: 760px; margin-inline: auto; position: relative; list-style: none; padding: 0; display: grid; gap: 1.1rem; }
+  .invite__line { position: absolute; left: 1.2rem; top: 1.5rem; bottom: 1.5rem; width: 2px; background: var(--grey-200); }
+  .invite__fill { display: block; width: 100%; height: 100%; background: var(--blue-bright); transform-origin: top; }
+  .invite__step { position: relative; display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; align-items: center; }
+  .invite__dot { position: relative; z-index: 1; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 600; font-size: var(--fs-sm); box-shadow: 0 0 0 6px var(--sand); }
+  .invite__card { display: flex; gap: 1rem; align-items: flex-start; padding: 1.2rem 1.35rem; border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--ring); }
+  .invite__card h3 { font-size: 1.15rem; letter-spacing: -0.025em; }
+  .invite__card p { margin-top: 0.3rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.5; }
+
+  @media (max-width: 1100px) { .catalogue { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 960px) {
+    .insts__grid { grid-template-columns: repeat(2, 1fr); }
+    .paper { grid-template-columns: 1fr; gap: 0.9rem; }
+    .paper__meta { flex-direction: row; align-items: center; }
+    .paper__doi { justify-self: start; }
+  }
+  @media (max-width: 560px) {
+    .insts__grid { gap: 0.6rem; }
+    .inst { padding: 1rem; gap: 0.4rem; }
+    .inst__logo { height: 2.6rem; margin-bottom: 0.35rem; }
+    .inst__name { font-size: 1rem; }
+    .inst__scope { font-size: 0.82rem; }
+    .inst .tag { display: none; }
+    .catalogue { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .course { min-height: 0; padding: 0.95rem; }
+    .course .ic-tile { width: 2.1rem; height: 2.1rem; }
+    .course__title { margin-top: 0.75rem; font-size: 0.92rem; }
+    .course__levels { display: none; }
+    .strip { grid-auto-columns: 62vw; gap: 0.6rem; padding: 0 1.15rem 0.25rem; }
+    .fig { padding: 0.75rem; border-radius: var(--radius-lg); }
+    .paper { padding: 1.1rem; }
+    .paper__year { font-size: 1.4rem; }
+    .paper__title { font-size: 1rem; }
+    .invite__card { padding: 0.95rem 1rem; }
+    .invite__card .ic-tile { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fig__dots, .fig__pulse { display: none; }
+  }
+</style>

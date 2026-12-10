@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { papers, site } from '../data/site.ts';
+
+const [featured, ...rest] = papers;
+
+---
+
+<Base
+  title="Insights"
+  description="Plain-English notes on peer-reviewed research about why people stay with organisations, with a link to every original paper."
+>
+  <PageHero
+    variant="plain"
+    crumb="Insights"
+    eyebrow="Insights"
+    title="Evidence, written for<br /><em>practitioners</em>."
+    lead="Plain-English notes on our peer-reviewed papers about why people stay with organisations. Short enough to read between meetings, with a link to every original."
+  >
+    <a href="#research-notes" class="btn btn--primary">Read the research notes <Icon name="arrow-down" /></a>
+    <a href={site.linkedin} target="_blank" rel="noopener" class="btn btn--ghost">Follow on LinkedIn</a>
+  </PageHero>
+
+  <!-- ============ RESEARCH NOTES ============ -->
+  <section class="section" id="research-notes">
+    <div class="container container--wide">
+      <div class="sec-head sec-head--left notes__head">
+        <span class="eyebrow" data-reveal>Research notes</span>
+        <h2 data-split>Our papers, in plain English.</h2>
+      </div>
+
+      <article class="feature" data-reveal data-spot>
+        <div class="feature__art" aria-hidden="true">
+          <span class="feature__year">{featured.year}</span>
+          <span class="feature__dots"></span>
+        </div>
+        <div class="feature__body">
+          <div class="feature__meta">
+            <span class="tag"><Icon name="star" weight="fill" /> Latest paper</span>
+            <span class="feature__read"><Icon name="clock" /> 1 min read</span>
+          </div>
+          <h3 class="feature__title">{featured.title}</h3>
+          <p class="feature__journal">{featured.journal}</p>
+          <p class="feature__plain">{featured.plain}</p>
+          <a href={featured.doi} target="_blank" rel="noopener" class="btn btn--dark">Read the paper <Icon name="arrow-up-right" /></a>
+        </div>
+      </article>
+
+      <div class="notes" data-reveal-group>
+        {rest.map((p) => (
+          <article class="note" data-reveal-item data-spot>
+            <div class="note__meta">
+              <span class="note__year">{p.year}</span>
+              <span class="tag">{p.theme}</span>
+            </div>
+            <h3 class="note__title">{p.title}</h3>
+            <p class="note__plain">{p.plain}</p>
+            <a href={p.doi} target="_blank" rel="noopener" class="note__link">Read via DOI <Icon name="arrow-up-right" /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Want to discuss a finding?" sub="Questions on the research, or how it applies to your organisation, are welcome." />
+</Base>
+
+<style>
+  .notes__head { margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
+
+  .feature {
+    position: relative; display: grid; grid-template-columns: 0.85fr 1.15fr; overflow: hidden;
+    border-radius: var(--radius-xl); background: var(--sand);
+  }
+  .feature__art { position: relative; min-height: 340px; background: var(--blue-deep); overflow: hidden; }
+  .feature__year { position: absolute; left: 1.5rem; bottom: 0.5rem; font-size: clamp(5rem, 3rem + 7vw, 9rem); font-weight: 700; letter-spacing: -0.07em; line-height: 0.85; color: var(--blue-bright); }
+  .feature__dots {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.6px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(70% 70% at 70% 30%, #000, transparent 75%);
+    mask-image: radial-gradient(70% 70% at 70% 30%, #000, transparent 75%);
+    animation: dots 20s linear infinite;
+  }
+  @keyframes dots { to { background-position: 220px 110px; } }
+  .feature__body { padding: clamp(1.5rem, 4vw, 3rem); display: flex; flex-direction: column; align-items: flex-start; }
+  .feature__meta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .feature__read { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--fs-xs); color: var(--grey-500); }
+  .feature__read :global(svg) { width: 1rem; height: 1rem; }
+  .feature__title { margin-top: 1.1rem; font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2rem); letter-spacing: -0.035em; line-height: 1.15; }
+  .feature__journal { margin-top: 0.5rem; font-size: var(--fs-sm); font-style: italic; color: var(--grey-500); }
+  .feature__plain { margin: 1rem 0 1.6rem; color: var(--grey-700); line-height: 1.65; max-width: 58ch; }
+
+  .notes { margin-top: 1.1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .note {
+    position: relative; display: flex; flex-direction: column; padding: 1.5rem; border-radius: var(--radius-lg);
+    background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .note:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .note__meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .note__year { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.05em; color: var(--blue); }
+  .note__title { margin-top: 1rem; font-size: 1.08rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+  .note__plain { margin-top: 0.6rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.55; flex: 1; }
+  .note__link { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--fs-sm); font-weight: 600; color: var(--blue); }
+  .note__link :global(svg) { width: 1rem; height: 1rem; transition: transform 0.3s var(--ease); }
+  .note__link:hover :global(svg) { transform: translate(2px, -2px); }
+
+  @media (max-width: 960px) {
+    .feature { grid-template-columns: 1fr; }
+    .feature__art { min-height: 180px; }
+    .notes { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .feature__art { min-height: 130px; }
+    .feature__year { font-size: 4.5rem; left: 1rem; }
+    .feature__body { padding: 1.25rem; }
+    .feature__title { font-size: 1.2rem; }
+    .feature__plain { font-size: 0.95rem; }
+    .notes { gap: 0.7rem; }
+    .note { padding: 1.15rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .feature__dots { animation: none; } }
+</style>

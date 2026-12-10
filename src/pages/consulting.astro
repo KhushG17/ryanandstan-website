@@ -1,0 +1,523 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { approach, dossiers, employers } from '../data/site.ts';
+
+// Problem picker: what we would look at, and what the work could involve.
+// Framed as an approach, never as a promised result.
+const problems = [
+  {
+    label: 'Losing good people',
+    icon: 'user-minus',
+    lookAt: [
+      'Who is leaving, at what point, and why, compared with who stays',
+      'What the people you most want to keep say about their reasons to stay',
+      'How managers, roles and rewards shape those reasons',
+    ],
+    involve: ['Exit and retention data review', 'Stay conversations', 'Manager workshops', 'Retention priorities for leadership'],
+    note: 'Draws directly on our peer-reviewed research on intention to stay.',
+    href: '#strategic-hr',
+  },
+  {
+    label: 'Thin leadership bench',
+    icon: 'stairs',
+    lookAt: [
+      'Which roles are truly critical to the strategy',
+      'How ready the likely successors are, and for what',
+      'How leaders are developed today, and what that misses',
+    ],
+    involve: ['Critical role mapping', 'Talent review', 'A leadership development journey'],
+    note: 'Built on two decades of running leadership development inside leading banks.',
+    href: '#leadership',
+  },
+  {
+    label: 'Restructuring or a merger',
+    icon: 'git-merge',
+    lookAt: [
+      'What the new structure has to make easier, and for whom',
+      'Where roles, reporting lines and decisions will be unclear',
+      'The people issues that tend to derail integration',
+    ],
+    involve: ['Organisation design options', 'Role mapping', 'Leadership alignment sessions', 'Change conversations'],
+    note: 'Organisation design and people issues in mergers are also subjects we teach.',
+    href: '#strategic-hr',
+  },
+  {
+    label: 'Performance culture',
+    icon: 'gauge',
+    lookAt: [
+      'How goals are set, and whether people believe them',
+      'What actually happens in performance conversations',
+      'What the organisation rewards in practice, not on paper',
+    ],
+    involve: ['Performance management review', 'Manager capability workshops', 'Feedback and review design'],
+    note: 'Performance management is one of our core consulting areas.',
+    href: '#strategic-hr',
+  },
+  {
+    label: 'Managers promoted without preparation',
+    icon: 'user-plus',
+    lookAt: [
+      'Which new manager moments go wrong most often',
+      'What the role now asks of them that the old one did not',
+      'How their own managers support, or do not support, the change',
+    ],
+    involve: ['Management development programme', 'Case discussions', 'Practical exercises', 'Action planning'],
+    note: 'Designed for the decisions your managers actually face.',
+    href: '#leadership',
+  },
+];
+
+const services = [
+  {
+    id: 'strategic-hr',
+    title: 'Strategic HR and Organisational Consulting',
+    body: 'Diagnosis of people and organisation issues, followed by solution design and leadership alignment. We start from the business problem and work back to the people decisions that sit underneath it.',
+    areas: ['Talent management', 'Performance management', 'Organisation design', 'Organisational effectiveness', 'Capability building'],
+    scope: ['Diagnosis and stakeholder discussions', 'Solution design shaped to your context', 'Leadership alignment before anything starts', 'A clear review of what changed'],
+    photo: '/photos/workshop-1.jpeg',
+    alt: 'A consulting workshop in progress',
+    icon: 'compass',
+  },
+  {
+    id: 'leadership',
+    title: 'Leadership and Management Development',
+    body: 'Custom workshops and programmes for leaders and managers. No off-the-shelf content: each programme is built around the decisions your people face, using cases, exercises and action planning.',
+    areas: ['Leadership effectiveness', 'First-time managers', 'Team building for high performance', 'Conflict management', 'Strategic priorities'],
+    scope: ['Customised workshops of one or more days', 'Case discussions and experiential exercises', 'Action planning and feedback', 'Follow-through with the sponsor'],
+    photo: '/photos/classroom-recent.jpeg',
+    alt: 'A leadership development session with a cohort',
+    icon: 'users-three',
+  },
+];
+
+const anatomy = [
+  { icon: 'crosshair', label: 'Scope', value: 'Agreed in writing', body: 'The problem, the people involved and what you will receive, settled before work begins.' },
+  { icon: 'clock-countdown', label: 'Duration', value: 'Days to months', body: 'Workshops run for one or more days. Consulting assignments may run for several weeks or months.' },
+  { icon: 'user-circle-gear', label: 'Who', value: 'Founder-led', body: 'Dr. Patrick leads every engagement, with academic or professional collaborators where needed.' },
+  { icon: 'calendar-blank', label: 'Capacity', value: '~4 days a month', body: 'A small number of engagements at a time, so each one gets full attention.' },
+];
+
+const sectors = [
+  { name: 'Manufacturing', icon: 'factory' },
+  { name: 'Automotive', icon: 'car' },
+  { name: 'Technology', icon: 'cpu' },
+  { name: 'Professional services', icon: 'briefcase' },
+  { name: 'Education', icon: 'graduation-cap' },
+  { name: 'Government', icon: 'bank' },
+];
+
+const faqs = [
+  {
+    q: 'What kind of organisations do you work with?',
+    a: 'Medium to large organisations where leadership, talent and organisation decisions carry real business weight. Banking, financial services and insurance come first, followed by manufacturing, automotive, technology, professional services, education and government.',
+  },
+  {
+    q: 'Who actually does the work?',
+    a: 'Engagements are founder-led by Dr. Warren Stanley Patrick. Academic or professional collaborators join where an assignment needs them. We do not hand your work to a junior team.',
+  },
+  {
+    q: 'How long does an engagement take?',
+    a: 'It depends on scope. Workshops run for one or more days. Consulting assignments may extend across several weeks or months.',
+  },
+  {
+    q: 'Do you run standard training programmes?',
+    a: 'No. Every programme is designed for the business problem and context in front of us, using case discussion, practical exercises and action planning. We are a consulting practice, not a training vendor.',
+  },
+  {
+    q: 'How many engagements do you take on?',
+    a: 'Capacity is about four consulting days a month, alongside teaching and research. We keep the number of engagements small so each one gets full attention.',
+  },
+  {
+    q: 'How do we begin?',
+    a: 'Send a short note on the challenge. We will set up a conversation to understand the real problem before proposing anything.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const corporate = dossiers.filter((d) => d.cat !== 'education');
+---
+
+<Base
+  title="Consulting"
+  description="Research-informed consulting on strategic HR, organisation design and leadership development. Founder-led, with two decades of corporate leadership behind it."
+>
+  <PageHero
+    crumb="Consulting"
+    eyebrow="Consulting"
+    title="Bring us the problem,<br />not the <em>programme</em>."
+    lead="Strategic HR and leadership work for organisations whose people decisions shape whether strategy succeeds. We diagnose first, then design with you."
+    image="/photos/workshop-2.jpeg"
+    imagePos="50% 35%"
+    facts={[
+      { value: '20+', label: 'years inside leading banks' },
+      { value: '4', label: 'peer-reviewed papers behind the work' },
+      { value: 'BFSI', label: 'first sector, and six more' },
+    ]}
+  >
+    <a href="#picker" class="btn btn--primary">Start with your challenge <Icon name="arrow-down" /></a>
+    <a href="/contact/" class="btn btn--ghost">Talk to us</a>
+  </PageHero>
+
+  <!-- ============ PROBLEM PICKER ============ -->
+  <section class="section section--sand picker" id="picker">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Start with the challenge</span>
+        <h2 data-split>What is getting in the way?</h2>
+        <p class="lead" data-reveal data-reveal-delay="0.1">Pick the one that sounds most familiar. Here is how we would approach it.</p>
+      </div>
+
+      <div class="picker__wrap" data-switch data-reveal>
+        <div class="picker__list" role="tablist" aria-label="Common challenges">
+          {problems.map((p, i) => (
+            <button
+              class="picker__btn"
+              role="tab"
+              id={`pb-${i}`}
+              aria-controls={`pp-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? '0' : '-1'}
+              data-switch-btn
+            >
+              <span class="picker__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="picker__label">{p.label}</span>
+              <span class="picker__arrow"><Icon name="arrow-right" /></span>
+            </button>
+          ))}
+        </div>
+
+        <div class="picker__panels">
+          {problems.map((p, i) => (
+            <article
+              class="picker__panel"
+              role="tabpanel"
+              id={`pp-${i}`}
+              aria-labelledby={`pb-${i}`}
+              data-switch-panel
+              data-active={i === 0 ? 'true' : 'false'}
+            >
+              <div class="picker__panel-glow" aria-hidden="true"></div>
+              <div class="picker__panel-head">
+                <span class="picker__panel-ic"><Icon name={p.icon} /></span>
+                <h3>{p.label}</h3>
+              </div>
+              <div class="picker__cols">
+                <div>
+                  <span class="picker__k"><Icon name="magnifying-glass" /> What we would look at</span>
+                  <ul class="picker__look">
+                    {p.lookAt.map((l) => <li><Icon name="check" weight="bold" /> {l}</li>)}
+                  </ul>
+                </div>
+                <div>
+                  <span class="picker__k"><Icon name="puzzle-piece" /> What the work could involve</span>
+                  <ul class="linelist linelist--dark linelist--one">
+                    {p.involve.map((c) => <li>{c}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <div class="picker__foot">
+                <span class="picker__note"><Icon name="lightbulb-filament" /> {p.note}</span>
+                <a href={p.href} class="picker__more">See the service <Icon name="arrow-right" /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TWO SERVICES ============ -->
+  <section class="section services">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Two services</span>
+        <h2 data-split>Where we spend our consulting time.</h2>
+      </div>
+
+      <div class="services__list">
+        {services.map((s, i) => (
+          <article class:list={['svc', { 'svc--flip': i % 2 === 1 }]} id={s.id}>
+            <figure class="svc__photo photo-frame" data-reveal>
+              <img src={s.photo} alt={s.alt} loading="lazy" />
+              <figcaption><Icon name={s.icon} /> Service {String(i + 1).padStart(2, '0')}</figcaption>
+            </figure>
+            <div class="svc__body">
+              <span class="svc__n" data-reveal>{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="svc__title" data-split>{s.title}</h3>
+              <p class="svc__text" data-reveal>{s.body}</p>
+              <ul class="linelist svc__areas" data-reveal-group>
+                {s.areas.map((a) => <li data-reveal-item>{a}</li>)}
+              </ul>
+              <div class="svc__scope" data-reveal>
+                <span class="svc__k">Typical scope</span>
+                <ul class="checks">
+                  {s.scope.map((c) => <li><Icon name="check-circle" weight="fill" /> {c}</li>)}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENGAGEMENT ANATOMY ============ -->
+  <section class="section section--sand anatomy">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>How an engagement runs</span>
+        <h2 data-split>From the real problem to what changes.</h2>
+      </div>
+
+      <ProcessSteps steps={approach.map((s, i) => ({ title: s.step, body: s.body, icon: ['magnifying-glass', 'chart-line-up', 'pen-nib', 'arrows-clockwise'][i] }))} />
+
+      <div class="anatomy__grid" data-seq="0.15">
+        {anatomy.map((a) => (
+          <div class="anat" data-seq-item>
+            <span class="ic-tile"><Icon name={a.icon} /></span>
+            <span class="anat__label">{a.label}</span>
+            <strong class="anat__value">{a.value}</strong>
+            <p class="anat__body">{a.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTORS ============ -->
+  <section class="section sectors">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Sectors</span>
+        <h2 data-split>Banking first. Then wherever people decisions matter.</h2>
+      </div>
+
+      <div class="sectors__wrap">
+        <div class="sector-lead" data-reveal data-spot>
+          <span class="sector-lead__k"><span class="sector-lead__n">01</span> Primary sector</span>
+          <h3>Banking, financial services and insurance</h3>
+          <p>Two decades leading HR, learning and leadership development from the inside, at:</p>
+          <ul class="linelist linelist--dark">
+            {employers.map((e) => <li>{e}</li>)}
+          </ul>
+          <span class="sector-lead__big" aria-hidden="true">BFSI</span>
+        </div>
+        <ul class="sectors__grid" data-seq="0.1">
+          {sectors.map((s, i) => (
+            <li class="sector" data-seq-item data-spot>
+              <span class="sector__top">
+                <span class="ic-tile"><Icon name={s.icon} /></span>
+                <span class="sector__n">{String(i + 2).padStart(2, '0')}</span>
+              </span>
+              <span class="sector__name">{s.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED ENGAGEMENTS ============ -->
+  <section class="section section--sand clients">
+    <div class="container container--wide">
+      <div class="clients__head">
+        <div class="sec-head sec-head--left">
+          <span class="eyebrow" data-reveal>Selected engagements</span>
+          <h2 data-split>Recent consulting work.</h2>
+        </div>
+        <a href="/engagements/" class="btn btn--ghost" data-reveal>All engagements <Icon name="arrow-right" /></a>
+      </div>
+      <div class="clients__grid" data-reveal-group>
+        {corporate.map((d) => (
+          <a href="/engagements/" class="client" data-reveal-item data-spot>
+            <span class="client__logo"><img src={d.logo} alt={d.short} loading="lazy" /></span>
+            <span class="client__nature">{d.nature}</span>
+            <span class="client__sector">{d.sector}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <div class="container faqwrap">
+      <div class="sec-head sec-head--left faqwrap__head">
+        <span class="eyebrow" data-reveal>Questions</span>
+        <h2 data-split>Before we talk.</h2>
+        <p class="lead" data-reveal>Short answers to what people usually ask first.</p>
+      </div>
+      <div class="faq" data-reveal>
+        {faqs.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}<span class="faq__plus" aria-hidden="true"></span></summary>
+            <p class="faq__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Tell us what is getting in the way." />
+</Base>
+
+<style>
+  /* ---------- PROBLEM PICKER ---------- */
+  .picker__wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1rem, 2.5vw, 2rem); align-items: stretch; }
+  .picker__list { display: grid; gap: 0.6rem; align-content: start; }
+  .picker__btn {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; text-align: left;
+    padding: 1.15rem 1.25rem; border: 1px solid var(--line-paper); border-radius: var(--radius);
+    background: var(--paper); color: var(--ink); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em;
+    transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .picker__btn:hover { border-color: var(--grey-400); transform: translateX(4px); }
+  .picker__n { font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--grey-500); font-weight: 600; }
+  .picker__arrow { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--sand); color: var(--grey-700); transition: background 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease); }
+  .picker__arrow :global(svg) { width: 1rem; height: 1rem; }
+  .picker__btn[aria-selected='true'] { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateX(6px); }
+  .picker__btn[aria-selected='true'] .picker__n { color: var(--blue-bright); }
+  .picker__btn[aria-selected='true'] .picker__arrow { background: var(--blue); color: #fff; }
+
+  .picker__panels { position: relative; }
+  .picker__panel {
+    position: relative; overflow: hidden; height: 100%;
+    display: flex; flex-direction: column; gap: 1.5rem;
+    background: var(--blue-deep); color: #fff; border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .picker__panel + .picker__panel { margin-top: 1rem; }
+  :global(html.js) .picker__panel + .picker__panel { margin-top: 0; }
+  .picker__panel-glow { position: absolute; right: -20%; top: -40%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(3, 168, 225, 0.35), transparent 65%); pointer-events: none; }
+  .picker__panel-head { position: relative; display: flex; align-items: center; gap: 1rem; }
+  .picker__panel-head h3 { color: #fff; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.1rem); letter-spacing: -0.035em; }
+  .picker__panel-ic { display: inline-grid; place-items: center; width: 3.25rem; height: 3.25rem; flex-shrink: 0; border-radius: 1rem; background: var(--blue); color: #fff; }
+  .picker__panel-ic :global(svg) { width: 1.6rem; height: 1.6rem; }
+  .picker__cols { position: relative; display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.75rem; }
+  .picker__k { display: inline-flex; align-items: center; gap: 0.45rem; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue-tint); font-weight: 600; margin-bottom: 0.9rem; }
+  .picker__k :global(svg) { width: 1rem; height: 1rem; }
+  .picker__look { display: grid; gap: 0.75rem; }
+  .picker__look li { display: flex; gap: 0.6rem; font-size: var(--fs-sm); line-height: 1.5; color: rgba(255, 255, 255, 0.85); }
+  .picker__look :global(svg) { flex-shrink: 0; width: 1rem; height: 1rem; margin-top: 0.2rem; color: var(--blue-bright); }
+  .picker__foot { position: relative; margin-top: auto; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .picker__note { display: inline-flex; align-items: flex-start; gap: 0.5rem; font-size: var(--fs-sm); color: rgba(255, 255, 255, 0.72); max-width: 46ch; }
+  .picker__note :global(svg) { flex-shrink: 0; width: 1.1rem; height: 1.1rem; color: var(--blue-bright); margin-top: 0.15rem; }
+  .picker__more { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); font-weight: 600; color: #fff; }
+  .picker__more :global(svg) { width: 1rem; height: 1rem; transition: transform 0.3s var(--ease); }
+  .picker__more:hover :global(svg) { transform: translateX(4px); }
+
+  /* ---------- SERVICES ---------- */
+  .services__list { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+  .svc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; scroll-margin-top: 100px; }
+  .svc--flip .svc__photo { order: 2; }
+  .svc__photo { aspect-ratio: 5 / 4; }
+  .svc__n { display: block; font-size: clamp(3rem, 2rem + 3vw, 5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
+  .svc__title { margin-top: 1rem; font-size: var(--fs-h3); letter-spacing: -0.04em; max-width: 26ch; }
+  .svc__text { margin-top: 1rem; color: var(--grey-700); font-size: 1.08rem; line-height: 1.6; max-width: 52ch; }
+  .svc__areas { margin-top: 1.4rem; max-width: 34rem; }
+  .svc__scope { margin-top: 1.6rem; padding: 1.25rem 1.4rem; background: var(--sand); border-radius: var(--radius); }
+  .svc__k { display: block; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: var(--grey-500); margin-bottom: 0.85rem; }
+
+  /* ---------- ANATOMY ---------- */
+  .anatomy__grid { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .anat { padding: 1.4rem 1.5rem; border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--ring); border-top: 3px solid var(--blue); }
+  .anat__label { display: block; margin-top: 1rem; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--grey-500); font-weight: 600; }
+  .anat__value { display: block; margin-top: 0.2rem; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.03em; }
+  .anat__body { margin-top: 0.45rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.5; }
+
+  /* ---------- SECTORS (lead panel + even 2x3 grid, equal heights) ---------- */
+  .sectors__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+  .sector-lead {
+    position: relative; display: flex; flex-direction: column; gap: 1rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: var(--blue-deep); color: #fff;
+  }
+  .sector-lead__k { display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-tint); }
+  .sector-lead__n { color: var(--blue-bright); font-variant-numeric: tabular-nums; }
+  .sector-lead h3 { color: #fff; font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); letter-spacing: -0.035em; max-width: 18ch; }
+  .sector-lead p { color: rgba(255, 255, 255, 0.72); font-size: var(--fs-sm); max-width: 44ch; }
+  .sector-lead .linelist { position: relative; z-index: 1; margin-top: auto; }
+  .sector-lead__big { position: absolute; right: -0.05em; top: -0.18em; font-size: clamp(5rem, 3rem + 7vw, 9rem); font-weight: 700; letter-spacing: -0.07em; line-height: 1; color: rgba(255, 255, 255, 0.05); pointer-events: none; }
+  .sectors__grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 1rem; }
+  .sector {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
+    padding: 1.35rem 1.4rem; background: var(--sand); border-radius: var(--radius-lg);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), opacity 0.7s var(--ease);
+  }
+  .sector:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .sector__top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .sector__n { font-size: var(--fs-xs); font-weight: 600; color: var(--grey-500); font-variant-numeric: tabular-nums; }
+  .sector__name { font-weight: 600; font-size: 1.15rem; letter-spacing: -0.025em; }
+
+  /* ---------- CLIENTS ---------- */
+  .clients__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 2.25rem; }
+  .clients__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .client {
+    position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 1.4rem;
+    border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--ring); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .client:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .client__logo { display: flex; align-items: center; height: 3.25rem; margin-bottom: 1.1rem; }
+  .client__logo img { max-height: 100%; max-width: 70%; width: auto; object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: filter 0.4s var(--ease), opacity 0.4s var(--ease); }
+  .client:hover .client__logo img { filter: none; opacity: 1; }
+  .client__nature { font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+  .client__sector { font-size: var(--fs-xs); color: var(--grey-500); }
+
+  /* ---------- FAQ ---------- */
+  .faqwrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .faqwrap__head { position: sticky; top: 110px; margin-bottom: 0; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 960px) {
+    .picker__wrap { grid-template-columns: 1fr; }
+    .picker__list { grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); overflow-x: auto; scrollbar-width: none; padding-bottom: 0.25rem; }
+    .picker__list::-webkit-scrollbar { display: none; }
+    .picker__btn:hover, .picker__btn[aria-selected='true'] { transform: none; }
+    .svc, .svc--flip { grid-template-columns: 1fr; }
+    .svc--flip .svc__photo { order: 0; }
+    .svc__photo { aspect-ratio: 16 / 10; }
+    .anatomy__grid { grid-template-columns: repeat(2, 1fr); }
+    .sectors__wrap { grid-template-columns: 1fr; }
+    .clients__grid { grid-template-columns: repeat(2, 1fr); }
+    .clients__head { flex-direction: column; align-items: flex-start; }
+    .faqwrap { grid-template-columns: 1fr; gap: 1.5rem; }
+    .faqwrap__head { position: static; }
+  }
+  @media (max-width: 560px) {
+    .picker__list { grid-auto-columns: 72%; gap: 0.5rem; }
+    .picker__btn { grid-template-columns: auto 1fr; padding: 0.85rem 1rem; font-size: 0.92rem; gap: 0.6rem; }
+    .picker__arrow { display: none; }
+    .picker__panel { padding: 1.25rem; gap: 1.1rem; }
+    .picker__panel-ic { width: 2.6rem; height: 2.6rem; border-radius: 0.8rem; }
+    .picker__panel-head h3 { font-size: 1.3rem; }
+    .picker__cols { grid-template-columns: 1fr; gap: 1.1rem; }
+    .picker__foot { flex-direction: column; align-items: flex-start; }
+    .svc__n { font-size: 2.5rem; }
+    .svc__text { font-size: 1rem; }
+    .svc__scope { padding: 1rem 1.1rem; }
+    .anatomy__grid { gap: 0.6rem; }
+    .anat { padding: 1rem; }
+    .anat .ic-tile { width: 2.2rem; height: 2.2rem; }
+    .anat__label { margin-top: 0.7rem; }
+    .anat__value { font-size: 1.05rem; }
+    .anat__body { font-size: 0.82rem; }
+    .sectors__grid { gap: 0.6rem; }
+    .sector { padding: 1rem; gap: 0.9rem; }
+    .sector .ic-tile { width: 2.2rem; height: 2.2rem; }
+    .sector__name { font-size: 0.95rem; }
+    .sector-lead { padding: 1.35rem; gap: 0.9rem; }
+    .clients__grid { gap: 0.6rem; }
+    .client { padding: 1rem; }
+    .client__logo { height: 2.4rem; margin-bottom: 0.6rem; }
+    .client__nature { font-size: 0.9rem; }
+  }
+</style>

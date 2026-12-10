@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base title="Page not found" description="This page could not be found.">
+  <PageHero
+    variant="plain"
+    crumb="Not found"
+    eyebrow="404"
+    title="This page did<br />not <em>stay</em>."
+    lead="We study why people stay with organisations. Pages, it seems, are less loyal. Here are a few that did stay."
+  >
+    <a href="/" class="btn btn--primary">Back to home <Icon name="arrow-right" /></a>
+    <a href="/consulting/" class="btn btn--ghost">Consulting</a>
+    <a href="/academics/" class="btn btn--ghost">Academics</a>
+    <a href="/contact/" class="btn btn--ghost">Contact</a>
+  </PageHero>
+</Base>

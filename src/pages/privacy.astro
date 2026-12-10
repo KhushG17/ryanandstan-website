@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Prose from '../components/Prose.astro';
+import { site } from '../data/site.ts';
+// Draft for review. Have it checked against the Digital Personal Data Protection Act, 2023 before launch.
+---
+
+<Base title="Privacy Policy" description="How Ryan and Stan Partners LLP collects, uses and protects personal data.">
+  <PageHero variant="plain" crumb="Privacy Policy" eyebrow="Legal" title="Privacy Policy" lead="What we collect, why we collect it, and the choices you have." />
+  <Prose updated="December 2026">
+    <p>
+      {site.name} ("we", "us") respects your privacy. This policy explains how we handle personal data when you
+      use this website or contact us, in line with the Digital Personal Data Protection Act, 2023.
+    </p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li>Details you choose to send us: your name, email address, organisation, role and the content of your message.</li>
+      <li>Basic technical data, such as pages visited and browser type, used only to keep the website working and secure.</li>
+    </ul>
+
+    <h2>Why we use it</h2>
+    <p>
+      We use your details only to reply to your enquiry and, if we work together, to manage that engagement.
+      We do not sell your data and we do not use it for unrelated marketing.
+    </p>
+
+    <h2>Consent</h2>
+    <p>
+      When you send us an enquiry, you consent to us using your details for that purpose. You can withdraw your
+      consent at any time by writing to us, and we will stop using your data for that purpose.
+    </p>
+
+    <h2>How long we keep it</h2>
+    <p>We keep enquiry details only as long as needed to respond and for any engagement that follows, unless the law requires longer.</p>
+
+    <h2>Cookies and visit statistics</h2>
+    <p>
+      This website does not use advertising or tracking cookies, and does not use third-party analytics tools.
+      Our hosting provider records basic, aggregated visit statistics (such as page views) to keep the site running
+      well. Your browser may also store a small setting for the current visit only, so the opening animation is not
+      shown again on every page. It is removed when you close the browser.
+    </p>
+
+    <h2>Booking a call</h2>
+    <p>
+      If you choose to book a call, you will use Calendly, a third-party scheduling service. The details you enter
+      there are handled under Calendly's own privacy policy.
+    </p>
+
+    <h2>Sharing</h2>
+    <p>
+      We share data only with service providers that help us run this website and our email (such as our hosting
+      and email provider), and only as needed for those services, or where the law requires it.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You may ask to see, correct or erase the personal data we hold about you, and you may raise a grievance with us.
+      Write to <a href={`mailto:${site.email}`}>{site.email}</a> and we will respond within a reasonable time.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      {site.name}<br />
+      {site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}, India<br />
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+  </Prose>
+</Base>
