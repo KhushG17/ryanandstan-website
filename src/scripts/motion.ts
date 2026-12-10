@@ -8,6 +8,11 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDesktop = window.matchMedia('(min-width: 768px)').matches;
 
+// play when an element scrolls into view from either direction, rewind once it is fully off-screen,
+// so animations replay scrolling down and scrolling back up
+const BOTH_WAYS = 'restart reset restart reset';
+const both = (trigger: Element, start: string) => ({ trigger, start, end: 'bottom top', toggleActions: BOTH_WAYS });
+
 /* ---- Lenis smooth scroll (desktop, motion allowed) ---- */
 function initSmoothScroll() {
   if (reduceMotion || !isDesktop) return;
@@ -56,7 +61,7 @@ function initReveals() {
         delay,
         ease: 'power3.out',
         onStart: () => el.classList.add('is-in'),
-        scrollTrigger: { trigger: el, start: 'top 94%', once: true },
+        scrollTrigger: both(el, 'top 94%'),
       }
     );
   });
@@ -73,7 +78,7 @@ function initReveals() {
         duration: 0.6,
         ease: 'power3.out',
         stagger: 0.07,
-        scrollTrigger: { trigger: group, start: 'top 90%', once: true },
+        scrollTrigger: both(group, 'top 90%'),
       }
     );
   });
@@ -136,7 +141,7 @@ function initSplitHeadlines() {
           duration: 0.9,
           ease: 'power3.out',
           stagger: 0.12,
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          scrollTrigger: both(el, 'top 88%'),
         });
       },
     });
@@ -165,7 +170,7 @@ function initCounters() {
       v: target,
       duration: 1.2,
       ease: 'power1.out',
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      scrollTrigger: both(el, 'top 90%'),
       onUpdate: () => {
         const cur = hasDecimal ? obj.v.toFixed(1) : Math.floor(obj.v).toLocaleString();
         el.textContent = prefix + cur + suffix;
@@ -201,7 +206,8 @@ function initProcess() {
     gsap.set(steps, { y: 40, opacity: 0 });
     gsap.set(fills, { scaleX: 0 });
 
-    const tl = gsap.timeline({ scrollTrigger: { trigger: list, start: 'top 80%', once: true } });
+    const off = () => steps.forEach((s) => s.classList.remove('is-on'));
+    const tl = gsap.timeline({ scrollTrigger: { ...both(list, 'top 80%'), onLeave: off, onLeaveBack: off } });
     tl.to(steps, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.12, clearProps: 'transform' });
     steps.forEach((step, i) => {
       tl.call(() => step.classList.add('is-on'), undefined, i === 0 ? '-=0.35' : '>');
@@ -217,14 +223,26 @@ function initSequences() {
     const done = () => { wrap.classList.add('is-on'); items.forEach((it) => it.classList.add('is-on')); };
     if (reduceMotion) { done(); return; }
     const step = parseFloat(wrap.dataset.seq || '') || 0.2;
+    let timers: number[] = [];
+    const play = () => {
+      timers.forEach(clearTimeout);
+      wrap.classList.add('is-on');
+      timers = items.map((it, i) => window.setTimeout(() => it.classList.add('is-on'), i * step * 1000));
+    };
+    const reset = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+      wrap.classList.remove('is-on');
+      items.forEach((it) => it.classList.remove('is-on'));
+    };
     ScrollTrigger.create({
       trigger: wrap,
       start: 'top 80%',
-      once: true,
-      onEnter: () => {
-        wrap.classList.add('is-on');
-        items.forEach((it, i) => window.setTimeout(() => it.classList.add('is-on'), i * step * 1000));
-      },
+      end: 'bottom top',
+      onEnter: play,
+      onEnterBack: play,
+      onLeave: reset,
+      onLeaveBack: reset,
     });
   });
 }

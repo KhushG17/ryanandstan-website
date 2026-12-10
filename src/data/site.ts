@@ -59,7 +59,7 @@ export const academics = [
   {
     title: 'Teaching and Executive Education',
     body: 'Full courses for MBA, PGDM and executive programmes in Strategic HRM, Talent Management, Organisation Design and Change, HR Consulting and more.',
-    href: '/academics/#teaching',
+    href: '/academics/#courses',
   },
   {
     title: 'Research and Publications',

@@ -13,19 +13,19 @@
   --sand: #eef4f7;        /* cool cyan-tinted section bg (logo-family neutral) */
   --sand-deep: #dde8ee;
   --grey-700: #566069;
-  --grey-500: #86929b;
+  --grey-500: #5e6a73;     /* AA contrast for small text on white and sand */
   --grey-400: #bcc7cd;
   --grey-300: #dde6ea;
   --grey-200: #e9eef1;
   --line: #d5e2e8;        /* cool hairline on tinted bg */
   --line-paper: #e6ebee;  /* cool hairline on white */
 
-  --blue: #0989c0;          /* logo cyan, deepened for legible fills/links */
+  --blue: #0a7099;          /* logo cyan, deepened to AA contrast for text, links and buttons */
   --blue-bright: #03a8e1;   /* pure logo cyan — graphics, shapes, glow */
   --blue-dark: #0a5a7e;
   --blue-deep: #072a3b;     /* near-black teal for dark bands / hero */
   --blue-tint: #e6f5fb;
-  --blue-600: #0a7099;      /* hover */
+  --blue-600: #085a7c;      /* hover */
   --red: #ec1c24;           /* logo red — sparing micro-accent */
 
   /* ---- type ---- */
@@ -412,3 +412,17 @@ p { text-wrap: pretty; }
   display: grid; place-items: center; transition: background 0.2s ease;
 }
 .lightbox__close:hover { background: rgba(255, 255, 255, 0.24); }
+
+/* Touch screens: give small text links a comfortable 40px tap area without changing their look */
+@media (pointer: coarse) {
+  .footer__col a,
+  .footer a[href^="mailto:"],
+  .footer a[href^="tel:"],
+  .phero nav a,
+  .cta__mail,
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}

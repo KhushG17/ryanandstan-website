@@ -1,0 +1,48 @@
+// Plain-text summary for AI search tools (https://llmstxt.org). Built from site.ts so facts stay in one place.
+import type { APIRoute } from 'astro';
+import { site, consulting, academics, complementary, engagements, papers, credentials, employers } from '../data/site';
+
+export const GET: APIRoute = ({ site: base }) => {
+  const url = (p: string) => new URL(p, base).href;
+  const lines = [
+    `# ${site.name}`,
+    '',
+    `> ${site.tagline}. ${site.description}`,
+    '',
+    `Founded in ${site.founded} by Dr. Warren Stanley Patrick and based in ${site.address.city}, ${site.address.region}, India. ` +
+      `Consulting and Academics are the core practices; Executive Coaching and Strategic Hiring are complementary.`,
+    '',
+    '## Dr. Warren Stanley Patrick',
+    ...credentials.map((c) => `- ${c.value}: ${c.label}`),
+    `- Earlier corporate career with ${employers.join(', ')}`,
+    '- ICF Associate Certified Coach (ACC)',
+    '',
+    '## Services',
+    ...[...consulting, ...academics, ...complementary].map((s) => `- [${s.title}](${url(s.href)}): ${s.body}`),
+    '',
+    '## Selected engagements',
+    ...[...engagements.corporate, ...engagements.academic].map((e) => `- ${e.name}: ${e.nature}`),
+    '',
+    '## Peer-reviewed research (Emerald)',
+    ...papers.map((p) => `- ${p.authors} (${p.year}). ${p.title}. ${p.journal}. ${p.doi}`),
+    '',
+    '## Pages',
+    `- [Home](${url('/')})`,
+    `- [Consulting](${url('/consulting/')})`,
+    `- [Academics](${url('/academics/')})`,
+    `- [Executive Coaching](${url('/executive-coaching/')})`,
+    `- [Strategic Hiring](${url('/strategic-hiring/')})`,
+    `- [About](${url('/about/')})`,
+    `- [Selected Engagements](${url('/engagements/')})`,
+    `- [Insights](${url('/insights/')})`,
+    `- [Contact](${url('/contact/')})`,
+    '',
+    '## Contact',
+    `- Email: ${site.email}`,
+    `- Phone and WhatsApp: ${site.phoneDisplay}`,
+    `- LinkedIn: ${site.linkedin}`,
+    ...(site.calendly ? [`- Book a call: ${site.calendly}`] : []),
+    '',
+  ];
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

@@ -24,6 +24,12 @@ const orgSchema = {
   name: site.name,
   description: site.description,
   url: Astro.site?.href,
+  logo: new URL('/brand/logo-square.jpg', Astro.site).href,
+  image: new URL('/brand/og-default.jpg', Astro.site).href,
+  sameAs: [site.linkedin],
+  slogan: site.tagline,
+  areaServed: [{ '@type': 'City', name: 'Gurugram' }, { '@type': 'Country', name: 'India' }],
+  knowsAbout: ['Strategic HR consulting', 'Organisation design', 'Talent management', 'Leadership development', 'Executive coaching', 'Management education', 'Employee retention research'],
   email: site.email,
   telephone: site.phoneDisplay,
   foundingDate: String(site.founded),
@@ -177,6 +183,13 @@ const orgSchema = {
       }
       .floaty--top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
       .floaty--top:hover { background: var(--blue); transform: translateY(-3px); }
+      /* phones: smaller, side by side, so they cover less of the content */
+      @media (max-width: 640px) {
+        .floaties { flex-direction: row-reverse; gap: 0.5rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
+        .floaty { width: 2.75rem; height: 2.75rem; }
+        .floaty :global(svg) { width: 1.25rem; height: 1.25rem; }
+        .floaty--top { background: rgba(20, 20, 20, 0.82); }
+      }
     </style>
   </body>
 </html>

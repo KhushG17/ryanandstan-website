@@ -7,6 +7,7 @@ Everything below goes to Dr. Patrick in one email, with the live staging link (s
 
 Approvals
 - [ ] Clearance for the group photos on inner pages (workshop-1/2, classroom-recent, yes-school-banking, lecture-hall, auditorium)
+- [ ] Approval of every logo shown (employers, institutions, clients). Without written permission, set `permitted: false` in `src/data/site.ts` and the site shows the name as text
 - [ ] Copy approvals: plain-English paper summaries (Academics); confidentiality promises (Coaching); 5Cs questions and "adviser, not an agency" (Hiring); problem-picker copy (Consulting); "By blood group, a positivist..." quote (About); the Hiring path lead line; shortened CTA lines
 - [ ] Legal review of the draft Privacy Policy (DPDP Act 2023) and Terms
 

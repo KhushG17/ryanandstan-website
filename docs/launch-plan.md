@@ -94,7 +94,7 @@ Owners: **Us** = Khush / dev, **Sir** = Dr. Patrick, **STAB** = Digital STAB (ou
 
 ## 3. Needed from Sir
 
-1. Approval of photos (group photos especially), page copy, legal pages, merged pages.
+1. Approval of photos (group photos especially), logos, page copy, legal pages, merged pages.
 2. LLPIN.
 3. GoDaddy access or customer number.
 4. Calendly link.
