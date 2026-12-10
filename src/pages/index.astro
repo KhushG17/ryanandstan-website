@@ -84,6 +84,9 @@ const stripPhotos = [
           </span><br />
           problems.
         </h1>
+        <p class="hero__lead" data-reveal data-reveal-delay="0.12">
+          Consulting, management education and executive coaching, built on two decades of corporate HR leadership and peer-reviewed research.
+        </p>
         <div class="hero__actions" data-reveal data-reveal-delay="0.2">
           <a href="/contact/" class="btn btn--primary">Start a conversation <Icon name="arrow-up-right" /></a>
           <a href="/consulting/" class="btn btn--ghost">See how we work</a>
@@ -308,6 +311,54 @@ const stripPhotos = [
   <CtaBand />
 </Base>
 
+<script>
+  // Logo marquee: scrolls on its own, and can be swiped or dragged either way (with a little momentum).
+  const vp = document.querySelector<HTMLElement>('.marquee__viewport');
+  const track = vp?.querySelector<HTMLElement>('.marquee__track');
+  if (vp && track && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vp.classList.add('is-drag');
+    const SPEED = 0.045; // px per ms, about the old 42s loop
+    let x = 0, half = track.scrollWidth / 2, last = performance.now();
+    let dragging = false, startX = 0, startOff = 0, vel = 0, lastMoveX = 0, lastMoveT = 0, hover = false;
+    const wrap = () => { if (half > 0) { x = ((x % half) + half) % half; } };
+    const tick = (t: number) => {
+      const dt = Math.min(t - last, 64); last = t;
+      if (!dragging) {
+        if (Math.abs(vel) > 0.01) { x += vel * dt; vel *= Math.pow(0.94, dt / 16); }
+        else if (!hover) x += SPEED * dt;
+      }
+      wrap();
+      track.style.transform = `translate3d(${-x}px,0,0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    window.addEventListener('resize', () => { half = track.scrollWidth / 2; });
+    window.addEventListener('load', () => { half = track.scrollWidth / 2; });
+    vp.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    vp.addEventListener('pointerleave', () => { hover = false; });
+    vp.addEventListener('pointerdown', (e) => {
+      dragging = true; startX = lastMoveX = e.clientX; startOff = x; vel = 0; lastMoveT = performance.now();
+      vp.classList.add('is-dragging');
+      vp.setPointerCapture(e.pointerId);
+    });
+    vp.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const now = performance.now();
+      x = startOff - (e.clientX - startX);
+      if (now > lastMoveT) vel = -(e.clientX - lastMoveX) / (now - lastMoveT);
+      lastMoveX = e.clientX; lastMoveT = now;
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; vp.classList.remove('is-dragging');
+      if (performance.now() - lastMoveT > 80) vel = 0;
+      vel = Math.max(-2.5, Math.min(2.5, vel));
+    };
+    vp.addEventListener('pointerup', end);
+    vp.addEventListener('pointercancel', end);
+  }
+</script>
+
 <style>
   /* ---------- shared centered section head ---------- */
 
@@ -344,6 +395,8 @@ const stripPhotos = [
     text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
   }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2.2rem; }
+  /* supporting line: tablet and phone only (the desktop hero stays as it is) */
+  .hero__lead { display: none; }
 
   .hero__rotate { position: relative; display: inline-block; vertical-align: top; overflow: hidden; height: 1.02em; transition: width 0.45s var(--ease); }
   .hero__rotate-list { position: relative; display: block; width: 100%; height: 100%; }
@@ -385,6 +438,11 @@ const stripPhotos = [
   }
   .marquee__item:hover .marquee__logo { filter: grayscale(0); opacity: 1; }
   @keyframes marquee-scroll { to { transform: translateX(-50%); } }
+  /* swipeable: once the script runs it drives the track (auto-scroll + drag), so the CSS loop is switched off */
+  .marquee__viewport.is-drag { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .marquee__viewport.is-drag .marquee__track { animation: none; will-change: transform; }
+  .marquee__viewport.is-dragging { cursor: grabbing; }
+  .marquee__viewport img { -webkit-user-drag: none; pointer-events: none; }
   @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; flex-wrap: wrap; justify-content: center; } }
 
   /* ---------- THE PRACTICE: statement + numbers + strip ---------- */
@@ -532,7 +590,9 @@ const stripPhotos = [
     .hero__inner { grid-template-columns: 1fr; align-items: end; }
     .hero__copy { max-width: none; }
     .hero__card { grid-column: 1; align-self: start; justify-self: start; max-width: 100%; margin-top: 0.5rem; }
-    .hero__title { max-width: 14ch; }
+    .hero__title { max-width: 18ch; font-size: clamp(2.3rem, 1rem + 4vw, 3.3rem); }
+    .hero__lead { display: block; margin-top: 1.1rem; max-width: 44ch; font-size: var(--fs-lead); line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
+    .hero__actions { margin-top: 1.6rem; }
     .statement__stats { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.5rem; }
     .disciplines__scroll { min-height: 0; }
     .tabs { position: static; top: auto; }
@@ -553,19 +613,25 @@ const stripPhotos = [
     .sec-head { margin-bottom: 1.75rem; }
     .sec-head h2 { margin-top: 0.6rem; }
 
-    /* hero: face clear in the upper half, copy anchored at the bottom */
-    .hero { margin: 0.5rem; border-radius: 1.1rem; min-height: min(720px, calc(100svh - 84px)); }
-    .hero__bg { object-position: 68% 0%; }
-    .hero__scrim {
-      background: linear-gradient(180deg, rgba(5, 32, 45, 0.05) 0%, rgba(5, 32, 45, 0.12) 30%, rgba(5, 32, 45, 0.8) 55%, rgba(5, 32, 45, 0.97) 78%);
-    }
-    .hero__inner { padding-top: 0; padding-bottom: 1.1rem; gap: 0.9rem; }
-    .hero__chip { display: none; }
-    .hero__title { font-size: 1.95rem; margin-top: 0; max-width: none; }
-    .hero__actions { margin-top: 1.2rem; gap: 0.55rem; }
+    /* hero: the portrait as a clear photo band (face fully in frame, name card as its caption),
+       then the copy on deep blue below it */
+    .hero { display: block; min-height: 0; margin: 0.5rem; border-radius: 1.1rem; }
+    .hero__media { position: relative; inset: auto; height: min(21rem, 46svh); }
+    .hero__bg { object-position: 71% 16%; }
+    .hero__scrim { background: linear-gradient(180deg, rgba(5, 32, 45, 0) 45%, rgba(5, 32, 45, 0.55) 78%, var(--blue-deep) 100%); }
+    .hero__inner { display: block; padding-top: 0.35rem; padding-bottom: 1.5rem; }
+    .hero__chip { display: inline-flex; }
+    /* sized so the three desktop lines also fit a phone, even with the longest rotating word */
+    .hero__title { font-size: clamp(1.7rem, 8vw, 2.1rem); margin-top: 0.75rem; max-width: none; text-wrap: nowrap; }
+    .hero__lead { margin-top: 0.85rem; font-size: 1rem; }
+    .hero__actions { margin-top: 1.35rem; gap: 0.55rem; }
     .hero__actions :global(.btn) { flex: 1 1 100%; justify-content: center; }
-    .hero__card { padding: 0.65rem 0.9rem; gap: 0.65rem; }
-    .hero__card-ic :global(svg) { width: 1.4rem; height: 1.4rem; }
+    .hero__card {
+      position: absolute; left: 1.15rem; bottom: calc(100% + 0.9rem); margin: 0;
+      padding: 0.6rem 0.9rem; gap: 0.6rem; border-radius: 0.9rem;
+      background: rgba(10, 24, 33, 0.62);
+    }
+    .hero__card-ic :global(svg) { width: 1.35rem; height: 1.35rem; }
     .hero__card-name { font-size: 0.875rem; }
 
     .statement__text { font-size: 1.3rem; }
