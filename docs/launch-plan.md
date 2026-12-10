@@ -14,6 +14,7 @@ Owners: **Us** = Khush / dev, **Sir** = Dr. Patrick, **STAB** = Digital STAB (ou
 | Analytics and cookies | No GA4, no cookie banner. Basic visit statistics from the Hostinger dashboard. GA4 is a paid extra. |
 | Google Business Profile | Not covered. Paid extra. |
 | Email | One new mailbox on Hostinger. Google Workspace is not managed by us. |
+| Hosting | Hostinger account in Sir's name, paid by Sir. Maintenance no longer includes hosting. |
 | Link previews | Part of SEO, in scope. Done. |
 | Career dates and job titles | Not adding. |
 | Reply time on Contact | Not shown. |
@@ -67,6 +68,7 @@ Owners: **Us** = Khush / dev, **Sir** = Dr. Patrick, **STAB** = Digital STAB (ou
 - [ ] Add Sir's Calendly link to `site.calendly` in `src/data/site.ts`, rebuild, test on phone and desktop.
 
 ### 2.5 Domain and hosting
+- [ ] Sir buys a Hostinger plan in his name and gives us access.
 - [ ] GoDaddy access from Sir. Lower the TTL to 300 s a day before launch.
 - [ ] Point the domain to Hostinger, turn on free SSL, confirm `www` → non-www and HTTPS.
 - [ ] Turn on HSTS in `.htaccess` once HTTPS is confirmed.
@@ -103,7 +105,7 @@ Owners: **Us** = Khush / dev, **Sir** = Dr. Patrick, **STAB** = Digital STAB (ou
 
 ## 4. Open question for us
 
-- **Hosting between launch and 1 Feb 2027.** Maintenance (which covers hosting) starts 1 Feb 2027. The T&C does not say who pays for hosting before that. Decide and tell Sir.
+- **Hosting (resolved 10 Dec).** Sir buys and pays for Hostinger in his own name. We need access to set it up.
 
 ---
 
@@ -132,4 +134,4 @@ GA4 with cookie consent, Google Business Profile, ongoing SEO and articles, soci
 
 - **Week 1:** Search Console errors, 404s from old links, form test every two days, Hostinger statistics working. Short launch note to Sir.
 - **Weeks 2 to 4:** DMARC to `p=quarantine`, indexing of all pages, AI search baseline.
-- **From 1 Feb 2027 (maintenance):** hosting, uptime monitoring, backups (GitHub), up to 2 hours a month of edits, quarterly report, domain renewal reminder.
+- **From 1 Feb 2027 (maintenance):** uptime monitoring, backups (GitHub), up to 2 hours a month of edits, quarterly report, domain renewal reminder.
