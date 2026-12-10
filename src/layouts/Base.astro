@@ -186,12 +186,13 @@ const orgSchema = {
       }
       .floaty--top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
       .floaty--top:hover { background: var(--blue); transform: translateY(-3px); }
-      /* phones: smaller, side by side, so they cover less of the content */
+      .floaties { transition: opacity 0.3s var(--ease); }
+      /* phones: WhatsApp only (back-to-top adds clutter on a small screen), tucked into the corner */
       @media (max-width: 640px) {
-        .floaties { flex-direction: row-reverse; gap: 0.5rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); }
-        .floaty { width: 2.75rem; height: 2.75rem; }
-        .floaty :global(svg) { width: 1.25rem; height: 1.25rem; }
-        .floaty--top { background: rgba(20, 20, 20, 0.82); }
+        .floaties { right: 0.85rem; bottom: calc(0.85rem + env(safe-area-inset-bottom)); }
+        .floaty { width: 3rem; height: 3rem; }
+        .floaty :global(svg) { width: 1.4rem; height: 1.4rem; }
+        .floaty--top { display: none; }
       }
     </style>
   </body>

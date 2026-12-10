@@ -25,23 +25,36 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
         Start a conversation
         <Icon name="arrow-right" />
       </a>
-      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
+      <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-nav-toggle>
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 
-  <div class="nav__mobile" data-nav-mobile hidden>
+  <div class="nav__mobile" data-nav-mobile id="mobile-menu" aria-hidden="true">
     <nav class="nav__mobile-links" aria-label="Mobile">
-      {nav.map((item) => (
-        <a href={item.href} class:list={['nav__mobile-link', { 'is-active': isActive(item.href) }]}>
+      {nav.map((item, i) => (
+        <a href={item.href} class:list={['nav__mobile-link', { 'is-active': isActive(item.href) }]} style={`--i:${i}`}>
+          <span class="nav__mobile-n">{String(i + 1).padStart(2, '0')}</span>
           {item.label}
+          <Icon name="arrow-right" />
         </a>
       ))}
+      <a href="/engagements/" class:list={['nav__mobile-link', { 'is-active': isActive('/engagements/') }]} style={`--i:${nav.length}`}>
+        <span class="nav__mobile-n">{String(nav.length + 1).padStart(2, '0')}</span>
+        Engagements
+        <Icon name="arrow-right" />
+      </a>
+    </nav>
+    <div class="nav__mobile-foot">
       <a href="/contact/" class="btn btn--primary nav__mobile-cta">
         Start a conversation <Icon name="arrow-right" />
       </a>
-    </nav>
+      <div class="nav__mobile-contact">
+        <a href={`mailto:${site.email}`}><Icon name="envelope-simple" /> {site.email}</a>
+        <a href={`tel:${site.phoneHref}`}><Icon name="phone" /> {site.phoneDisplay}</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -69,6 +82,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   .brand { display: inline-flex; align-items: center; }
   .brand__logo { height: 32px; width: auto; }
   @media (max-width: 520px) { .brand__logo { height: 26px; } }
+  @media (max-width: 640px) { .nav { --nav-h: 62px; } .nav__inner { height: 62px; } .nav__toggle { width: 42px; height: 42px; } }
 
   .nav__links { display: flex; align-items: center; gap: 0.35rem; }
   .nav__link {
@@ -106,20 +120,40 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   .nav__toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
   .nav__toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+  /* phone and tablet menu: a full-height panel under the bar, not a list that pushes the page down */
   .nav__mobile {
-    border-top: 1px solid var(--line-paper);
+    position: fixed; left: 0; right: 0; top: var(--nav-h, 74px); bottom: 0; z-index: 99;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
+    overflow-y: auto; overscroll-behavior: contain;
     background: var(--paper);
-    padding: 1rem clamp(1.25rem, 5vw, 2.5rem) 1.5rem;
+    padding: 0.5rem clamp(1.15rem, 5vw, 2.5rem) calc(1.5rem + env(safe-area-inset-bottom));
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0s linear 0.3s;
   }
-  .nav__mobile-links { display: flex; flex-direction: column; gap: 0.25rem; }
+  .nav.is-open .nav__mobile { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  /* backdrop-filter would make the fixed panel position against the bar, so it is dropped while open */
+  .nav.is-open { background: var(--paper); border-color: var(--line-paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav__mobile-links { display: flex; flex-direction: column; }
   .nav__mobile-link {
-    padding: 0.85rem 0.5rem;
-    font-size: 1.1rem;
-    font-weight: 500;
+    display: flex; align-items: center; gap: 0.9rem;
+    padding: 1rem 0.15rem;
+    font-size: 1.45rem; font-weight: 500; letter-spacing: -0.03em;
     border-bottom: 1px solid var(--line-paper);
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), color 0.2s ease;
   }
+  .nav.is-open .nav__mobile-link { opacity: 1; transform: none; transition-delay: calc(0.04s * var(--i, 0) + 0.05s), calc(0.04s * var(--i, 0) + 0.05s), 0s; }
+  .nav__mobile-n { font-size: 0.8rem; font-weight: 600; letter-spacing: 0; color: var(--grey-500); font-variant-numeric: tabular-nums; min-width: 1.4rem; }
+  .nav__mobile-link :global(svg) { margin-left: auto; width: 1.1rem; height: 1.1rem; color: var(--grey-400); }
   .nav__mobile-link.is-active { color: var(--blue); }
-  .nav__mobile-cta { margin-top: 1rem; justify-content: center; }
+  .nav__mobile-link.is-active .nav__mobile-n, .nav__mobile-link.is-active :global(svg) { color: var(--blue); }
+  .nav__mobile-foot { display: grid; gap: 1.1rem; }
+  .nav__mobile-cta { justify-content: center; padding-block: 1.05em; }
+  .nav__mobile-contact { display: grid; gap: 0.2rem; justify-items: center; }
+  .nav__mobile-contact a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; font-size: var(--fs-sm); color: var(--grey-700); }
+  .nav__mobile-contact :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--blue); }
+  :global(html.menu-open) { overflow: hidden; }
+  :global(html.menu-open .floaties) { opacity: 0; pointer-events: none; }
 
   @media (max-width: 960px) {
     .nav__links { display: none; }
@@ -136,12 +170,21 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   const toggle = document.querySelector('[data-nav-toggle]');
   const mobile = document.querySelector('[data-nav-mobile]');
 
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-    if (mobile) (mobile as HTMLElement).hidden = open;
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    mobile?.setAttribute('aria-hidden', String(!open));
+    if (mobile) (mobile as HTMLElement).inert = !open;
+    nav?.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+  };
+  if (mobile) (mobile as HTMLElement).inert = true;
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  mobile?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav?.classList.contains('is-open')) { setOpen(false); (toggle as HTMLElement)?.focus(); }
   });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
 
   const onScroll = () => {
     if (window.scrollY > 10) nav?.classList.add('is-scrolled');

@@ -575,10 +575,10 @@ const stripPhotos = [
     .strip { grid-auto-columns: 58vw; gap: 0.6rem; padding: 0 1.15rem 0.25rem; }
     .strip__item img { aspect-ratio: 1 / 1; }
 
-    /* R.A.C.E. tabs: one row, number above label */
-    .tabs__bar { gap: 0.2rem; padding: 0.3rem; border-radius: var(--radius-lg); margin-bottom: 1.25rem; }
-    .tabs__tab { flex-direction: column; gap: 0.3rem; padding: 0.55rem 0.2rem; font-size: 0.72rem; line-height: 1.15; text-align: center; border-radius: 0.8rem; }
-    .tabs__tab-n { width: 1.3rem; height: 1.3rem; font-size: 0.68rem; }
+    /* R.A.C.E. tabs: a 2 x 2 grid so every label is full size and easy to tap */
+    .tabs__bar { grid-template-columns: 1fr 1fr; gap: 0.35rem; padding: 0.35rem; border-radius: var(--radius-lg); margin-bottom: 1.25rem; }
+    .tabs__tab { justify-content: flex-start; gap: 0.55rem; min-height: 48px; padding: 0.6rem 0.75rem; font-size: 0.9rem; line-height: 1.15; text-align: left; border-radius: 0.8rem; }
+    .tabs__tab-n { width: 1.4rem; height: 1.4rem; font-size: 0.72rem; }
     .tabs__panel { gap: 1.1rem; }
     .tabs__title { margin-top: 0; font-size: 1.45rem; }
     .tabs__body { margin-top: 0.6rem; font-size: 1rem; }
@@ -601,5 +601,9 @@ const stripPhotos = [
     .research__title { font-size: 1rem; }
     .research__journal { font-size: var(--fs-xs); }
     .research__doi { width: 2.3rem; height: 2.3rem; }
+
+    /* "Taught at": label on its own line, then the three schools */
+    .education__insts { gap: 0.5rem 0.75rem; }
+    .education__insts-label { flex-basis: 100%; }
   }
 </style>
