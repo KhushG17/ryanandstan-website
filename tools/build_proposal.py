@@ -304,7 +304,7 @@ bullets([
     "A short two-step enquiry form, delivered to the Client's new mailbox, with spam protection.",
 ])
 
-doc.add_heading("2.4 Basic SEO (goodwill)", level=2)
+doc.add_heading("2.4 Basic SEO", level=2)
 p("The following basic search set-up is provided as goodwill, at no extra cost. Ongoing SEO work is not included.")
 bullets([
     "Page titles, descriptions and structured data, so search engines and AI assistants read the Website correctly.",
@@ -428,12 +428,21 @@ doc.add_heading("Acceptance", level=1)
 p("By signing below, both parties agree to the terms set out in this document.")
 sig = doc.add_table(rows=4, cols=2)
 vals = [["Dr. Warren Stanley Patrick", "Khush Goyal"], ["Ryan and Stan Partners LLP", "Developer"],
-        ["Signature: ____________________", "Signature: ____________________"], ["Date: _______________", "Date: _______________"]]
+        ["Signature: ____________________", "Signature: ____________________"], ["Date: _______________", "Date: 20 Nov, 2027"]]
 for r, row in enumerate(vals):
     for c, v in enumerate(row):
         sig.rows[r].cells[c].text = v
         if r == 0:
             sig.rows[r].cells[c].paragraphs[0].runs[0].bold = True
+
+# Developer's signature image (kept outside the repo, in 04-admin/)
+SIGN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "04-admin", "signature-khush.jpg")
+if os.path.exists(SIGN):
+    cell = sig.rows[2].cells[1]
+    cell.text = ""
+    para = cell.paragraphs[0]
+    para.add_run("Signature: ")
+    para.add_run().add_picture(SIGN, height=Cm(1.3))
 
 doc.save(OUT)
 print("saved", OUT)
