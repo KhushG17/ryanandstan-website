@@ -5,3 +5,8 @@ dist/
 npm-debug.log*
 .env
 .env.*
+
+# Not website files: kept locally only, never pushed
+docs/
+tools/
+originals/
