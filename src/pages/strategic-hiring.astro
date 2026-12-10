@@ -249,6 +249,7 @@ const when = [
     .path__stages { grid-template-columns: 1fr; row-gap: 0.75rem; }
     .stage { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; }
     .stage__field { display: none; }
+    .path__end-note { display: none; } /* the dot field is hidden on phones, so its note goes too */
     .stage__rail { grid-row: 1; flex-direction: column; height: auto; align-self: stretch; }
     .stage__node { width: 2.2rem; height: 2.2rem; }
     .stage:nth-child(n) .stage__line { display: block; position: static; flex: 1; width: 2px; height: auto; margin: 0.4rem 0 -0.75rem; }

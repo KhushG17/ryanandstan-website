@@ -313,6 +313,17 @@ function initFilters() {
         });
         if (!reduceMotion) gsap.fromTo(shown, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 });
         ScrollTrigger.refresh();
+        // the bar is pinned under the header: if it is stuck, bring the start of the list back under it
+        const bar = chip.parentElement;
+        if (bar) {
+          const stick = parseFloat(getComputedStyle(bar).top) || 0;
+          if (bar.getBoundingClientRect().top <= stick + 1) {
+            const y = root.getBoundingClientRect().top + window.scrollY - stick;
+            const w = window as unknown as { __lenis?: { scrollTo: (y: number) => void } };
+            if (w.__lenis) w.__lenis.scrollTo(y);
+            else window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+          }
+        }
       })
     );
   });

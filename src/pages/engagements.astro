@@ -77,7 +77,13 @@ const catLabel: Record<string, string> = { corporate: 'Corporate', government: '
 
 <style>
   /* filter: underlined text tabs on a hairline (no chips) */
-  .chips { display: flex; justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: clamp(1.75rem, 4vw, 2.75rem); border-bottom: 1px solid var(--line-paper); }
+  /* the filter stays pinned under the header while the list scrolls */
+  .chips {
+    position: sticky; top: 75px; z-index: 5;
+    display: flex; justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+    background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-paper);
+  }
   .chip {
     position: relative; display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.9rem 0.1rem; margin-bottom: -1px;
     border: 0; border-bottom: 2px solid transparent; background: none; font-size: var(--fs-sm); font-weight: 500; color: var(--grey-700);
@@ -113,10 +119,12 @@ const catLabel: Record<string, string> = { corporate: 'Corporate', government: '
   .policy p { margin-top: 0.4rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.6; }
 
   @media (max-width: 960px) { .dossiers { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .chips { top: 63px; } }
   @media (max-width: 560px) {
-    .chips { gap: 1.25rem; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -1.15rem; padding-inline: 1.15rem; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip { flex-shrink: 0; padding: 0.75rem 0.1rem; }
+    /* four equal tabs that fit the screen, no sideways scrolling */
+    .chips { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0.5rem; margin-inline: -1.15rem; padding-inline: 1.15rem; margin-bottom: 1.25rem; }
+    .chip { justify-content: center; min-height: 46px; padding: 0.75rem 0.1rem; font-size: 0.9rem; }
+    .chip :global(svg) { display: none; }
     .dossiers { grid-template-columns: 1fr; gap: 0.7rem; }
     .dossier { padding: 1.15rem; }
     .dossier__logo { height: 2.6rem; }
