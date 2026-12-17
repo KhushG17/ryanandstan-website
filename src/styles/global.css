@@ -90,6 +90,12 @@ body {
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
+/* clip (not hidden) keeps sticky sections and scrolling reliable in Safari */
+@supports (overflow: clip) { body { overflow-x: clip; } }
+/* Lenis drives the smooth scroll; native smooth scrolling on top of it makes Safari stutter */
+html.lenis, html.lenis body { height: auto; }
+html.lenis, html.lenis-smooth { scroll-behavior: auto !important; }
+.lenis-stopped { overflow: hidden; }
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; text-decoration: none; }
@@ -426,3 +432,9 @@ p { text-wrap: pretty; }
     min-height: 40px;
   }
 }
+
+/* photo strips turned into a marquee by motion.ts (auto-scroll + drag) */
+.strip-wrap:has(.is-marquee) { overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.strip-wrap.is-dragging { cursor: grabbing; }
+.strip-wrap .strip.is-marquee { overflow: visible; scroll-snap-type: none; width: max-content; padding-inline: 0; will-change: transform; }
+.strip-wrap .strip.is-marquee img { -webkit-user-drag: none; pointer-events: none; }

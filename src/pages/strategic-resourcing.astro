@@ -8,6 +8,14 @@ import Quote from '../components/Quote.astro';
 import ReadMore from '../components/ReadMore.astro';
 import { quotes, logos } from '../data/site.ts';
 
+const fiveC = [
+  { word: 'Confidence', icon: 'shield-check' },
+  { word: 'Competence', icon: 'medal' },
+  { word: 'Courage', icon: 'lightning' },
+  { word: 'Conviction', icon: 'anchor' },
+  { word: 'Culture', icon: 'users-three' },
+];
+
 const stages = [
   { title: 'Role definition', icon: 'identification-card', body: 'What the role must deliver, and what that asks of the person in it.', get: 'An agreed role brief' },
   { title: 'Competency assessment', icon: 'list-checks', body: 'The competencies that matter for this role, in this organisation, and how to test for them.', get: 'A competency and assessment plan' },
@@ -67,23 +75,37 @@ const when = [
 
   <!-- ============ INTRO (old site wording) ============ -->
   <section class="section srintro">
-    <div class="container srintro__wrap" data-reveal>
-      <span class="eyebrow">Strategic Resourcing</span>
-      <ReadMore>
-        <p class="srintro__lead">
-          At Ryan and Stan Partners, we know what great employees can achieve, underpinned by our 5C's philosophy
-          of sourcing human capital with the confidence, competence, courage, conviction and culture, customised to
-          the objectives and dynamics of your needs. Our commitment to you does not end when we place a candidate;
-          it extends to the long-term business impact that great human capital can have.
-        </p>
-        <Fragment slot="more">
-          <p>
-            Our strategic resourcing practice is based on a relationship-based approach, which lets us execute a
-            search with speed and precision. After a successful placement, we also offer clients the consultative
-            expertise to help the new leader thrive and fit the culture.
+    <div class="container container--wide srintro__grid">
+      <div class="srintro__copy" data-reveal>
+        <span class="eyebrow">Strategic Resourcing</span>
+        <ReadMore>
+          <p class="srintro__lead">
+            At Ryan and Stan Partners, we know what great employees can achieve, underpinned by our 5C's philosophy
+            of sourcing human capital with the confidence, competence, courage, conviction and culture, customised to
+            the objectives and dynamics of your needs. Our commitment to you does not end when we place a candidate;
+            it extends to the long-term business impact that great human capital can have.
           </p>
-        </Fragment>
-      </ReadMore>
+          <Fragment slot="more">
+            <p>
+              Our strategic resourcing practice is based on a relationship-based approach, which lets us execute a
+              search with speed and precision. After a successful placement, we also offer clients the consultative
+              expertise to help the new leader thrive and fit the culture.
+            </p>
+          </Fragment>
+        </ReadMore>
+      </div>
+
+      <div class="fivec" data-reveal data-reveal-delay="0.1">
+        <span class="fivec__k">The 5C's</span>
+        <ol class="fivec__list" data-reveal-group>
+          {fiveC.map((c) => (
+            <li class="fivec__item" data-reveal-item>
+              <span class="fivec__ic"><Icon name={c.icon} /></span>
+              <span class="fivec__word">{c.word}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
@@ -199,10 +221,26 @@ const when = [
 
 <style>
   .srintro { padding-bottom: 0; }
-  .srintro__wrap { max-width: 54rem; text-align: center; }
-  .srintro__wrap :global(.rm) { margin-top: 1.25rem; color: var(--grey-700); line-height: 1.65; }
-  .srintro__wrap :global(.rm__toggle) { margin-inline: auto; }
+  .srintro__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .srintro__copy :global(.rm) { margin-top: 1.25rem; color: var(--grey-700); line-height: 1.65; }
+  .srintro__copy :global(.rm__body) { font-size: 1.05rem; }
   .srintro__lead { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem); color: var(--ink); line-height: 1.5; letter-spacing: -0.015em; }
+  .fivec { background: var(--blue-deep); color: #fff; padding: clamp(1.5rem, 3vw, 2.25rem); border-top: 3px solid var(--blue-bright); }
+  .fivec__k { display: block; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-bright); margin-bottom: 1rem; }
+  .fivec__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .fivec__item { display: flex; align-items: center; gap: 1rem; padding: 0.85rem 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  .fivec__ic { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; flex-shrink: 0; background: rgba(255, 255, 255, 0.08); color: var(--blue-bright); }
+  .fivec__ic :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .fivec__word { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); font-weight: 600; letter-spacing: -0.02em; }
+  @media (max-width: 960px) {
+    .srintro__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .fivec__list { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+    .fivec__item { gap: 0.6rem; padding: 0.7rem 0; }
+    .fivec__ic { width: 2rem; height: 2rem; }
+    .fivec__word { font-size: 1rem; }
+  }
 
   /* ---------- PATH (role to decision) ---------- */
   .path__stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }

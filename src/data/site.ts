@@ -223,9 +223,9 @@ export const dossiers = [
     sector: 'Government',
     nature: 'Executive education and leadership development',
     scope:
-      'Workshops for multiple batches of Indian Revenue Service officers on emotions and moods, conflict management and team building for high performance, including the Mid-Career Training Programme in January 2025.',
+      'Four workshops for each of multiple batches in the month-long Mid-Career Training Programme (MCTP), covering the entire batch of Additional Commissioners and Deputy Commissioners of the Indian Revenue Service (IRS), pan-India, over a one-year engagement. Themes included emotions and moods, conflict management and team building for high performance.',
     icon: 'bank',
-    photo: { src: '/photos/cbdt-batch-5.jpeg', pos: '47% 40%', caption: 'Income Tax Commissioners, one of eight batches (2024 to 2025)' },
+    photo: { src: '/photos/cbdt-batch-5.jpeg', pos: '47% 40%', caption: 'Additional and Deputy Commissioners, IRS, Mid-Career Training Programme' },
   },
   {
     name: 'Mahindra Finance',
@@ -283,7 +283,7 @@ export const dossiers = [
     nature: 'Management and executive education',
     scope: 'Management education and executive learning.',
     icon: 'chalkboard-teacher',
-    photo: { src: '/photos/mdi-gurugram-podium.jpeg', pos: '76% 30%', caption: 'Speaking at MDI Gurugram' },
+    photo: { src: '/photos/mdi-gurugram-executive-batch.jpeg', pos: '50% 55%', caption: 'Executive batch, MDI Gurugram' },
   },
   {
     name: 'IIM Raipur',
@@ -294,6 +294,7 @@ export const dossiers = [
     nature: 'MBA and executive education',
     scope: 'MBA and executive management education.',
     icon: 'student',
+    photo: { src: '/photos/iim-raipur-emba-batch.jpeg', pos: '50% 45%', caption: 'Executive MBA batch, IIM Raipur' },
   },
 ];
 

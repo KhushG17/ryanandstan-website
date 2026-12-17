@@ -6,7 +6,7 @@ import ProofStrip from '../components/ProofStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quote from '../components/Quote.astro';
 import ReadMore from '../components/ReadMore.astro';
-import { papers, site, quotes, publications } from '../data/site.ts';
+import { papers, site, quotes } from '../data/site.ts';
 
 const [featured, ...rest] = papers;
 
@@ -35,7 +35,6 @@ const [featured, ...rest] = papers;
     label="Published research"
     chips={[
       { icon: 'article', text: '4 peer-reviewed papers', sub: 'Published by Emerald', href: '#research-notes' },
-      ...[...new Set(publications.map((p) => p.journal))].map((j) => ({ icon: 'book-open', text: j })),
       { icon: 'graduation-cap', text: 'Google Scholar', href: site.scholar, ext: true },
       { icon: 'book-open-text', text: 'ResearchGate', href: site.researchgate, ext: true },
     ]}

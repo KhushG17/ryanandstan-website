@@ -7,6 +7,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isDesktop = window.matchMedia('(min-width: 768px)').matches;
+// Safari (Mac and iPad) already has smooth, momentum scrolling; adding Lenis on top makes it feel laggy
+const isSafari = /^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(navigator.userAgent);
+
+// iPhone/iPad: the address bar showing and hiding resizes the viewport; do not recalculate every trigger
+// (that made animations jump mid-scroll in Safari)
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // play when an element scrolls into view from either direction, rewind once it is fully off-screen,
 // so animations replay scrolling down and scrolling back up
@@ -23,7 +29,7 @@ const both = (trigger: Element, start: string) => ({ trigger: scope(trigger), st
 
 /* ---- Lenis smooth scroll (desktop, motion allowed) ---- */
 function initSmoothScroll() {
-  if (reduceMotion || !isDesktop) return;
+  if (reduceMotion || !isDesktop || isSafari) return;
 
   const lenis = new Lenis({
     duration: 0.8,
@@ -449,19 +455,81 @@ function initLightbox() {
     lenis()?.start();
   };
 
-  triggers.forEach((t) =>
-    t.addEventListener('click', () => {
-      const src = t.getAttribute('data-lightbox') || '';
-      const inner = t.querySelector('img');
-      open(src, inner?.getAttribute('alt') || '');
-    })
-  );
+  // delegated, so photos cloned by the marquee open too; a drag is not a click
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox]');
+    if (!t) return;
+    if (t.closest('[data-marquee]')?.hasAttribute('data-dragged')) return;
+    const src = t.getAttribute('data-lightbox') || '';
+    const inner = t.querySelector('img');
+    open(src, inner?.getAttribute('alt') || '');
+  });
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) close();
   });
   closeBtn.addEventListener('click', close);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && overlay.classList.contains('is-open')) close();
+  });
+}
+
+/* ---- photo strips: auto-scroll like a marquee, and can be dragged or swiped either way ---- */
+function initPhotoMarquee() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((track) => {
+    const items = Array.from(track.children) as HTMLElement[];
+    if (!items.length) return;
+    items.forEach((it) => {
+      const c = it.cloneNode(true) as HTMLElement;
+      c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('tabindex', '-1');
+      track.appendChild(c);
+    });
+    track.classList.add('is-marquee');
+    const vp = track.parentElement as HTMLElement;
+    const SPEED = 0.04; // px per ms
+    let x = 0, loop = 0, last = performance.now();
+    let dragging = false, moved = 0, startX = 0, startOff = 0, vel = 0, lastX = 0, lastT = 0, hover = false;
+    const measure = () => { loop = (track.children[items.length] as HTMLElement).offsetLeft - items[0].offsetLeft; };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    const tick = (t: number) => {
+      const dt = Math.min(t - last, 64); last = t;
+      if (!dragging) {
+        if (Math.abs(vel) > 0.01) { x += vel * dt; vel *= Math.pow(0.94, dt / 16); }
+        else if (!hover) x += SPEED * dt;
+      }
+      if (loop > 0) x = ((x % loop) + loop) % loop;
+      track.style.transform = `translate3d(${-x}px,0,0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    vp.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+    vp.addEventListener('pointerleave', () => { hover = false; });
+    vp.addEventListener('pointerdown', (e) => {
+      dragging = true; moved = 0; startX = lastX = e.clientX; startOff = x; vel = 0; lastT = performance.now();
+      track.removeAttribute('data-dragged');
+    });
+    vp.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const now = performance.now();
+      moved = Math.max(moved, Math.abs(e.clientX - startX));
+      if (moved > 6) { track.setAttribute('data-dragged', ''); vp.classList.add('is-dragging'); }
+      x = startOff - (e.clientX - startX);
+      if (now > lastT) vel = -(e.clientX - lastX) / (now - lastT);
+      lastX = e.clientX; lastT = now;
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false; vp.classList.remove('is-dragging');
+      if (performance.now() - lastT > 80) vel = 0;
+      vel = Math.max(-2.5, Math.min(2.5, vel));
+      setTimeout(() => track.removeAttribute('data-dragged'), 0);
+    };
+    vp.addEventListener('pointerup', end);
+    vp.addEventListener('pointercancel', end);
+    vp.addEventListener('pointerleave', end);
   });
 }
 
@@ -481,8 +549,21 @@ function init() {
     initSpotlight();
     initHeroRotator();
     initTabs();
+    initPhotoMarquee();
     initLightbox();
     ScrollTrigger.refresh();
+    // images and web fonts change heights after first paint; re-measure once they are in
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    // opening or closing a Read more changes the page height: re-measure so everything below still animates
+    // at the right place (otherwise sections below stay hidden or jump, worst in Safari)
+    document.addEventListener('toggle', (e) => {
+      if (!(e.target as HTMLElement).matches?.('details')) return;
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        (window as unknown as { __lenis?: { resize: () => void } }).__lenis?.resize();
+      });
+    }, true);
   } catch (err) {
     console.error('motion init failed, revealing content', err);
     revealAllFallback();

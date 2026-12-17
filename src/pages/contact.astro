@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import ProofStrip from '../components/ProofStrip.astro';
-import { site, workLogos } from '../data/site.ts';
+import { site } from '../data/site.ts';
 
 const topics = [
   { key: 'consulting', label: 'Consulting', icon: 'compass' },
@@ -20,6 +19,9 @@ const channels = [
   { icon: 'phone', label: 'Phone', value: site.phoneDisplay, href: `tel:${site.phoneHref}` },
   { icon: 'whatsapp-logo', label: 'WhatsApp', value: 'Message us', href: site.whatsapp, ext: true },
   { icon: 'linkedin-logo', label: 'LinkedIn', value: 'Warren Stanley Patrick', href: site.linkedin, ext: true },
+  { icon: 'graduation-cap', label: 'Google Scholar', value: 'Publications and citations', href: site.scholar, ext: true },
+  { icon: 'book-open-text', label: 'ResearchGate', value: 'Research profile', href: site.researchgate, ext: true },
+  { icon: 'chalkboard-teacher', label: 'IMT Ghaziabad', value: 'Faculty profile', href: site.imtProfile, ext: true },
 ];
 ---
 
@@ -33,11 +35,6 @@ const channels = [
     eyebrow="Contact"
     title="Let's start with a<br /><em>conversation</em>."
     lead="Tell us about the challenge. Dr. Patrick reads and answers every message."
-  />
-
-  <ProofStrip
-    label="Worked with"
-    logos={workLogos}
   />
 
   <section class="section contact">

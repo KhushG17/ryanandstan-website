@@ -16,6 +16,12 @@ export const photoSize: Record<string, { w: number; h: number }> = {
   '/photos/xlri-convocation.jpeg': { w: 576, h: 576 },
   '/photos/yes-bank-transformation-series.jpeg': { w: 800, h: 450 },
   '/photos/yes-school-banking.jpeg': { w: 680, h: 471 },
+  '/photos/imt-ghaziabad-mba-cohort-a.jpeg': { w: 1280, h: 960 },
+  '/photos/imt-ghaziabad-mba-cohort-b.jpeg': { w: 1600, h: 1200 },
+  '/photos/imt-ghaziabad-mba-cohort-c.jpeg': { w: 1600, h: 1200 },
+  '/photos/iim-raipur-emba-batch.jpeg': { w: 1600, h: 1200 },
+  '/photos/iim-raipur-emba-selfie.jpeg': { w: 1600, h: 1200 },
+  '/photos/mdi-gurugram-executive-batch.jpeg': { w: 1600, h: 1189 },
   '/milestones/teaching-classroom.jpeg': { w: 390, h: 740 },
   '/milestones/xlri-phd-graduation.jpeg': { w: 720, h: 720 },
 };

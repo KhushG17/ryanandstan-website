@@ -21,8 +21,11 @@ const courseBuild = [
 
 // `pos` keeps his face in frame when the strip crops each photo.
 const photos = [
-  { src: '/photos/mdi-gurugram-podium.jpeg', pos: '76% 30%', alt: 'Speaking at MDI Gurugram' },
-  { src: '/photos/imt-ghaziabad-hrm-cohort.jpeg', pos: '55% 50%', alt: 'With the HRM cohort at IMT Ghaziabad' },
+  { src: '/photos/iim-raipur-emba-batch.jpeg', pos: '50% 45%', alt: 'With the Executive MBA batch at IIM Raipur' },
+  { src: '/photos/imt-ghaziabad-mba-cohort-a.jpeg', pos: '50% 50%', alt: 'With an MBA cohort at IMT Ghaziabad' },
+  { src: '/photos/mdi-gurugram-executive-batch.jpeg', pos: '50% 55%', alt: 'With an executive batch at MDI Gurugram' },
+  { src: '/photos/imt-ghaziabad-mba-cohort-c.jpeg', pos: '50% 55%', alt: 'With an MBA cohort at IMT Ghaziabad' },
+  { src: '/photos/iim-raipur-emba-selfie.jpeg', pos: '30% 45%', alt: 'A selfie with the Executive MBA batch at IIM Raipur' },
   { src: '/milestones/teaching-classroom.jpeg', pos: '60% 35%', alt: 'In the classroom' },
   { src: '/photos/mdi-gurugram-lecture-hall.jpeg', pos: '86% 40%', alt: 'A full lecture hall at MDI Gurugram' },
   { src: '/photos/classroom-teaching.jpeg', pos: '88% 55%', alt: 'Teaching a management cohort' },
@@ -177,10 +180,10 @@ const scholarly = papers.map((p) => ({
       </div>
       <ProcessSteps steps={courseBuild} />
     </div>
-    <div class="strip-wrap">
-      <div class="strip" data-reveal-group>
+    <div class="strip-wrap" data-reveal>
+      <div class="strip" data-marquee>
         {photos.map((p) => (
-          <button type="button" class="strip__item" style={`--ar:${ratio(p.src)}`} data-lightbox={p.src} data-reveal-item aria-label={`Open photo: ${p.alt}`}>
+          <button type="button" class="strip__item" style={`--ar:${ratio(p.src)}`} data-lightbox={p.src} aria-label={`Open photo: ${p.alt}`}>
             <img src={p.src} alt={p.alt} loading="lazy" style={`object-position:${p.pos}`} />
             <span class="strip__zoom" aria-hidden="true"><Icon name="arrows-out" /></span>
           </button>
@@ -265,9 +268,9 @@ const scholarly = papers.map((p) => ({
               <h3 class="paper__title">{p.title}</h3>
               <span class="paper__journal">{p.journal}</span>
 
-              <div class="paper__toggle" role="tablist" aria-label="Summary style">
-                <button role="tab" id={`pa-${i}-0`} aria-controls={`pp-${i}-0`} aria-selected="false" tabindex="-1" data-switch-btn>Academic</button>
-                <button role="tab" id={`pa-${i}-1`} aria-controls={`pp-${i}-1`} aria-selected="true" tabindex="0" data-switch-btn>Plain English</button>
+              <div class="paper__toggle" role="tablist" aria-label="View">
+                <button role="tab" id={`pa-${i}-0`} aria-controls={`pp-${i}-0`} aria-selected="false" tabindex="-1" data-switch-btn>Citation</button>
+                <button role="tab" id={`pa-${i}-1`} aria-controls={`pp-${i}-1`} aria-selected="true" tabindex="0" data-switch-btn>Summary</button>
               </div>
               <div class="paper__panel" role="tabpanel" id={`pp-${i}-0`} aria-labelledby={`pa-${i}-0`} data-switch-panel data-active="false">
                 <p class="paper__cite">{p.authors} ({p.year}). {p.title}. <em>{p.journal}</em>.</p>

@@ -47,7 +47,7 @@ const threads = [
     body: 'A founder-led practice that brings the three together: research-informed consulting and management education, with executive coaching and strategic resourcing alongside.',
     photo: '/photos/cbdt-batch-5.jpeg',
     pos: '47% 40%',
-    alt: 'With Indian Revenue Service officers, CBDT leadership programme',
+    alt: 'With Additional and Deputy Commissioners of the Indian Revenue Service, CBDT Mid-Career Training Programme',
   },
 ];
 
@@ -56,7 +56,7 @@ const credentialList = [
   { icon: 'function', title: 'BA (Hons) Mathematics', where: "St. Stephen's College, University of Delhi" },
   { icon: 'presentation-chart', title: 'Postgraduate Diploma', where: 'Marketing Management' },
   { icon: 'article', title: 'Peer-reviewed research', where: 'Four papers published by Emerald' },
-  ...(verified.icfAcc ? [{ icon: 'seal-check', badge: '/brand/icf-acc-badge-white.png', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
+  ...(verified.icfAcc ? [{ icon: 'seal-check', badge: '/brand/icf-acc-badge.png', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
 ];
 
 const values = [
@@ -82,6 +82,12 @@ const person = {
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'Associate Certified Coach (ACC)', recognizedBy: { '@type': 'Organization', name: 'International Coaching Federation' } },
   ],
 };
+const partnerRoles = [
+  { k: 'a Researcher', icon: 'flask', body: 'Warren has published four peer-reviewed papers with Emerald.', href: '/research/', link: 'See the research' },
+  { k: 'an Academician', icon: 'chalkboard-teacher', body: 'Warren teaches full courses (30 hours per course) at premier business schools.', href: '/academics/#courses', link: 'See the courses' },
+  { k: 'a Consultant', icon: 'compass', body: 'Warren helps firms (global ed-tech firms, MNCs, and private and public sector enterprises) solve business problems by proposing fact-based, structured and hypothesis-driven solutions.', href: '/consulting/', link: 'See consulting' },
+  { k: 'an Executive Coach', icon: 'user-focus', body: 'Warren coaches CXO-level professionals using a brain-based approach to coaching, helping them learn how to think better and transform their leadership performance by applying neuroscientific domains.', href: '/executive-coaching/', link: 'See coaching' },
+];
 ---
 
 <Base
@@ -126,14 +132,10 @@ const person = {
   <section class="section intro">
     <div class="container">
       <span class="eyebrow" data-reveal>About us</span>
-      <p class="intro__text" data-reveal>
+      <p class="intro__text" data-fill>
         At Ryan and Stan Partners, we value that people or organisations who are striving to solve a
         problem or improve outcomes are not just looking around. They know what they want to achieve
         and direct their thoughts accordingly.
-      </p>
-      <p class="intro__sub muted" data-reveal data-reveal-delay="0.1">
-        Ryan and Stan helps people and organisations by integrating research, academics, consulting and
-        executive coaching to improve outcomes by visualising the future, and bringing the future to the present.
       </p>
     </div>
   </section>
@@ -142,36 +144,49 @@ const person = {
   <section class="section section--sand partner" id="partner">
     <div class="container container--wide partner__grid">
       <figure class="partner__photo" data-reveal>
-        <img src="/photos/with-prof-ram-charan.jpeg" alt="Dr. Warren Stanley Patrick with Prof. Ram Charan" loading="lazy" style="object-position:24% 30%" />
+        <div class="partner__frame photo-frame" style={`aspect-ratio:${ratio('/photos/with-prof-ram-charan.jpeg')}`}>
+          <img src="/photos/with-prof-ram-charan.jpeg" alt="Dr. Warren Stanley Patrick with Prof. Ram Charan" loading="lazy" style="object-position:24% 30%" />
+        </div>
         <figcaption>Co-facilitating a workshop for the top 100 leaders at YES BANK with Prof. Ram Charan</figcaption>
       </figure>
-      <div class="partner__body" data-reveal>
-        <span class="eyebrow">Partner</span>
-        <h2 class="partner__name">Warren Stanley Patrick, Ph.D.</h2>
-        <p class="partner__role">Partner, Ryan and Stan Partners</p>
-        <ReadMore>
-          <p>
-            Warren Stanley Patrick is a Researcher, Academician, Consultant and an Executive Coach
-            (Ph.D., XLRI | ACC, ICF).
-          </p>
-          <p>
-            Warren has more than two decades of experience in developing people and leadership in large
-            Indian organisations and Fortune 500 MNCs, including HSBC, Standard Chartered, Edelweiss,
-            ICICI Bank and YES BANK.
-          </p>
-          <Fragment slot="more">
-            <p>
-              By blood group, he is a positivist, by inclination a pragmatist, by temperament a perfectionist,
-              by practice a democrat; by faith Christianity, educated in Jesuit schools, born in Chennai, raised
-              in Delhi, hardened in the corporate world and softened once more by academics; psychoanalysed,
-              naturalised, denatured; in short, an Indian corporate professional turned entrepreneur.
-            </p>
-            <p><strong>As a Researcher,</strong> Warren has published four peer-reviewed papers with Emerald. <a href="/research/">See the research</a>.</p>
-            <p><strong>As an Academician,</strong> Warren teaches full courses (30 hours per course) at premier business schools. <a href="/academics/#courses">See the courses</a>.</p>
-            <p><strong>As a Consultant,</strong> Warren helps firms (global ed-tech firms, MNCs, and private and public sector enterprises) solve business problems by proposing fact-based, structured and hypothesis-driven solutions.</p>
-            <p><strong>As an Executive Coach,</strong> Warren coaches CXO-level professionals using a brain-based approach to coaching, helping them learn how to think better and transform their leadership performance by applying neuroscientific domains.</p>
-          </Fragment>
-        </ReadMore>
+      <div class="partner__body">
+        <div data-reveal>
+          <span class="eyebrow">Partner</span>
+          <h2 class="partner__name">Warren Stanley Patrick, Ph.D.</h2>
+          <p class="partner__role">Partner, Ryan and Stan Partners</p>
+          <ul class="partner__tags">
+            <li>Ph.D., XLRI</li>
+            <li>ACC, ICF</li>
+          </ul>
+          <div class="partner__intro">
+            <ReadMore>
+              <p>
+                Warren Stanley Patrick is a Researcher, Academician, Consultant and an Executive Coach.
+                He has more than two decades of experience in developing people and leadership in large
+                Indian organisations and Fortune 500 MNCs, including HSBC, Standard Chartered, Edelweiss,
+                ICICI Bank and YES BANK.
+              </p>
+              <Fragment slot="more">
+                <p>
+                  By blood group, he is a positivist, by inclination a pragmatist, by temperament a perfectionist,
+                  by practice a democrat; by faith Christianity, educated in Jesuit schools, born in Chennai, raised
+                  in Delhi, hardened in the corporate world and softened once more by academics; psychoanalysed,
+                  naturalised, denatured; in short, an Indian corporate professional turned entrepreneur.
+                </p>
+              </Fragment>
+            </ReadMore>
+          </div>
+        </div>
+        <ul class="roles" data-reveal-group>
+          {partnerRoles.map((r) => (
+            <li class="role" data-reveal-item>
+              <span class="role__ic"><Icon name={r.icon} /></span>
+              <strong class="role__k">As {r.k}</strong>
+              <p>{r.body}</p>
+              {r.href && <a href={r.href} class="role__link">{r.link} <Icon name="arrow-right" /></a>}
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
@@ -333,16 +348,27 @@ const person = {
   /* ---------- ABOUT US + PARTNER ---------- */
   .intro { text-align: center; }
   .intro__text { margin: 1.5rem auto 0; max-width: 38ch; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.35; }
-  .intro__sub { margin: 1.25rem auto 0; max-width: 60ch; font-size: var(--fs-lead); line-height: 1.6; }
-  .partner__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-  .partner__photo { position: relative; margin: 0; }
-  .partner__photo img { width: 100%; height: auto; display: block; }
-  .partner__photo figcaption { margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--grey-700); }
+  .js .intro__text { opacity: 0; }
+  .intro__text :global(.fill-word) { will-change: opacity; }
+  .partner__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  /* the photo stays in view while the text (and an opened Read more) scrolls past */
+  .partner__photo { position: sticky; top: 110px; margin: 0; }
+  .partner__frame img { object-fit: cover; }
+  .partner__photo figcaption { margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--grey-700); max-width: 52ch; }
   .partner__name { margin-top: 0.6rem; font-size: var(--fs-h3); letter-spacing: -0.04em; }
   .partner__role { margin-top: 0.3rem; color: var(--blue); font-weight: 600; font-size: var(--fs-sm); }
-  .partner__body :global(.rm) { margin-top: 1.4rem; color: var(--grey-700); line-height: 1.65; }
-  .partner__body :global(.rm a) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
-  .partner__body :global(.rm strong) { color: var(--ink); font-weight: 600; }
+  .partner__tags { list-style: none; padding: 0; margin: 0.9rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .partner__tags li { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.02em; padding: 0.35rem 0.7rem; background: var(--paper); box-shadow: var(--ring); }
+  .partner__intro :global(.rm) { margin-top: 1.25rem; color: var(--grey-700); line-height: 1.65; font-size: 1.05rem; }
+  .roles { list-style: none; padding: 0; margin: clamp(1.75rem, 3vw, 2.25rem) 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .role { display: flex; flex-direction: column; gap: 0.55rem; padding: 1.25rem 1.3rem; background: var(--paper); border-top: 2px solid var(--blue); }
+  .role__ic { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; background: var(--blue-tint); color: var(--blue); }
+  .role__ic :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .role__k { font-size: 1.05rem; letter-spacing: -0.02em; color: var(--ink); }
+  .role p { font-size: var(--fs-sm); line-height: 1.55; color: var(--grey-700); flex: 1; }
+  .role__link { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--fs-xs); font-weight: 600; color: var(--blue); }
+  .role__link :global(svg) { width: 0.95rem; height: 0.95rem; transition: transform 0.3s var(--ease); }
+  .role__link:hover :global(svg) { transform: translateX(3px); }
 
   /* ---------- RECOGNITION ---------- */
   .awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -432,6 +458,7 @@ const person = {
 
   @media (max-width: 960px) {
     .partner__grid { grid-template-columns: 1fr; }
+    .partner__photo { position: static; max-width: 640px; }
     .awards { grid-template-columns: 1fr 1fr; }
     .threads__line { left: 1.6rem; }
     .thread, .thread--flip { grid-template-columns: 1fr; gap: 1.25rem; padding-left: 4rem; }
@@ -444,6 +471,8 @@ const person = {
     .values__grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
+    .roles { grid-template-columns: 1fr; gap: 0.75rem; }
+    .role { padding: 1rem 1.05rem; }
     .awards { grid-template-columns: 1fr; }
     .intro__text { font-size: 1.25rem; }
     .words__text { font-size: 1.35rem; }
