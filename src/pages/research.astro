@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { papers, site } from '../data/site.ts';
+import Quote from '../components/Quote.astro';
+import ReadMore from '../components/ReadMore.astro';
+import { papers, site, quotes } from '../data/site.ts';
 
 const [featured, ...rest] = papers;
 
@@ -14,15 +16,51 @@ const [featured, ...rest] = papers;
   description="Plain-English notes on peer-reviewed research about why people stay with organisations, with a link to every original paper."
 >
   <PageHero
-    variant="plain"
+    variant="split"
     crumb="Research"
     eyebrow="Research"
     title="Evidence, written for<br /><em>practitioners</em>."
     lead="Plain-English notes on our peer-reviewed research, each linked to the original."
+    image="/milestones/xlri-phd-graduation.jpeg"
+    imageAlt="Dr. Warren Stanley Patrick at XLRI Jamshedpur, on completing the Ph.D. (EFPM)"
+    imagePos="50% 30%"
+    card={{ name: 'Ph.D. (EFPM)', role: 'XLRI Jamshedpur' }}
   >
     <a href="#research-notes" class="btn btn--primary">Read the research notes <Icon name="arrow-down" /></a>
     <a href={site.linkedin} target="_blank" rel="noopener" class="btn btn--ghost">Follow on LinkedIn</a>
   </PageHero>
+
+  <!-- ============ WHY RESEARCH (old site wording) ============ -->
+  <section class="section section--sand why">
+    <div class="container why__grid">
+      <div class="why__head">
+        <span class="eyebrow" data-reveal>Our approach</span>
+        <h2 data-split>Research as a puzzle with rules.</h2>
+      </div>
+      <div class="why__body" data-reveal>
+        <ReadMore>
+          <p>
+            At Ryan and Stan, research is a strenuous and devoted attempt, done through an interactive
+            process, where we exert deliberate effort and take responsibility for its success by leading all
+            stakeholders in the process. Doing research is essentially like solving a puzzle, which has rules
+            and generally has predetermined solutions.
+          </p>
+          <Fragment slot="more">
+            <h3 class="why__q">So why do research?</h3>
+            <p>
+              Because, as Max Planck observed, new scientific truths do not triumph by convincing opponents and
+              making them see the light, but rather by transitioning to a new paradigm, because opponents
+              eventually die and a new generation grows up that is familiar with it.
+            </p>
+            <p>
+              Our conclusions, though sometimes oblique and contradictory, can be read as pleas for more balance
+              in weighing the theoretical versus empirical sides of research.
+            </p>
+          </Fragment>
+        </ReadMore>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ RESEARCH NOTES ============ -->
   <section class="section" id="research-notes">
@@ -65,10 +103,18 @@ const [featured, ...rest] = papers;
     </div>
   </section>
 
+  <Quote text={quotes.research.text} author={quotes.research.author} tone="sand" />
+
   <CtaBand title="Want to discuss a finding?" sub="Questions on the research, or how it applies to your organisation, are welcome." />
 </Base>
 
 <style>
+  .why__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
+  .why__body { color: var(--grey-700); font-size: var(--fs-lead); line-height: 1.65; }
+  .why__q { font-size: 1.25rem; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.75rem; }
+  @media (max-width: 960px) { .why__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .why__body { font-size: 1rem; } }
+
   .notes__head { margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
 
   .feature {

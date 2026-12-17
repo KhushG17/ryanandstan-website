@@ -48,6 +48,12 @@ const catLabel: Record<string, string> = { corporate: 'Corporate', government: '
               <span class="dossier__logo"><img src={d.logo} alt={d.name} loading="lazy" /></span>
               <span class="dossier__code">No. {String(i + 1).padStart(2, '0')}</span>
             </div>
+            {d.photo && (
+              <button type="button" class="dossier__photo" data-lightbox={d.photo.src} aria-label={`Open photo: ${d.photo.caption}`}>
+                <img src={d.photo.src} alt={`${d.short}: ${d.photo.caption}`} loading="lazy" style={`object-position:${d.photo.pos}`} />
+                <span class="dossier__cap">{d.photo.caption}</span>
+              </button>
+            )}
             <h2 class="dossier__name">{d.name}</h2>
             <span class="dossier__nature"><Icon name={d.icon} /> {d.nature}</span>
             <p class="dossier__scope">{d.scope}</p>
@@ -107,6 +113,10 @@ const catLabel: Record<string, string> = { corporate: 'Corporate', government: '
   .dossier__logo { display: flex; align-items: center; height: 3.2rem; padding: 0.5rem 0.8rem; background: var(--paper); border-radius: 0; }
   .dossier__logo img { height: 100%; width: auto; max-width: 150px; object-fit: contain; }
   .dossier__code { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; color: var(--grey-500); font-variant-numeric: tabular-nums; }
+  .dossier__photo { position: relative; display: block; margin-top: 1.2rem; padding: 0; border: 0; background: none; overflow: hidden; cursor: zoom-in; }
+  .dossier__photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+  .dossier__photo:hover img { transform: scale(1.04); }
+  .dossier__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4rem 0.75rem 0.5rem; font-size: var(--fs-xs); color: #fff; text-align: left; background: linear-gradient(transparent, rgba(5, 32, 45, 0.85)); }
   .dossier__name { margin-top: 1.4rem; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1.15; }
   .dossier__nature { display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.5rem; font-size: var(--fs-sm); font-weight: 600; color: var(--blue-dark); }
   .dossier__nature :global(svg) { width: 1.05rem; height: 1.05rem; }

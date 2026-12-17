@@ -1,0 +1,41 @@
+---
+/**
+ * "Read more": the default slot is always visible; the "more" slot opens on click.
+ * Built on <details>, so it works without JavaScript and is keyboard and screen-reader friendly.
+ */
+interface Props { label?: string; less?: string }
+const { label = 'Read more', less = 'Read less' } = Astro.props;
+---
+
+<div class="rm">
+  <div class="rm__lead"><slot /></div>
+  <details class="rm__details">
+    <summary class="rm__toggle">
+      <span class="rm__more">{label}</span><span class="rm__less">{less}</span>
+      <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z" fill="currentColor" /></svg>
+    </summary>
+    <div class="rm__body"><slot name="more" /></div>
+  </details>
+</div>
+
+<style>
+  .rm__lead :global(p + p), .rm__body :global(p + p) { margin-top: 1rem; }
+  .rm__details { margin-top: 1rem; }
+  /* the hidden text shows above the toggle once open */
+  .rm__details[open] { display: flex; flex-direction: column-reverse; }
+  .rm__body { padding-bottom: 1rem; }
+  .rm__body :global(p) { color: inherit; }
+  .rm__toggle {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem; width: fit-content;
+    padding: 0.55rem 1.1rem; border: 1px solid var(--grey-400); border-radius: var(--radius-pill);
+    font-size: var(--fs-sm); font-weight: 600; color: var(--ink);
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .rm__toggle::-webkit-details-marker { display: none; }
+  .rm__toggle:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .rm__toggle svg { width: 0.95rem; height: 0.95rem; transition: transform 0.3s var(--ease); }
+  .rm__less { display: none; }
+  .rm__details[open] .rm__more { display: none; }
+  .rm__details[open] .rm__less { display: inline; }
+  .rm__details[open] .rm__toggle svg { transform: rotate(180deg); }
+</style>

@@ -4,7 +4,9 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { verified } from '../data/site.ts';
+import Quote from '../components/Quote.astro';
+import ReadMore from '../components/ReadMore.astro';
+import { verified, quotes } from '../data/site.ts';
 
 const forWhom = [
   { icon: 'stairs', title: 'Stepping into a bigger role', body: 'A new CXO or business head role, a wider span, new peers and a board that expects results quickly.' },
@@ -19,7 +21,7 @@ const movements = [
   { title: 'Review', body: 'The commitment you leave with, and what we look at next time.', icon: 'arrows-clockwise' },
 ];
 
-const domains = ['Awareness', 'Reflection', 'Insight', 'Attention', 'Habit', 'Expectations', 'Emotions', 'Empathy', 'Social intelligence'];
+const domains = ['Awareness', 'Reflection', 'Insight', 'Attention', 'Working memory and habit', 'Expectations', 'Emotions', 'Empathy', 'Social intelligence'];
 
 const engagement = [
   { title: 'A first conversation', body: 'A confidential, no-obligation conversation to see whether coaching, and this coach, is right for you.', icon: 'chats-circle' },
@@ -117,11 +119,27 @@ const engagement = [
     <div class="container container--wide brain__wrap">
       <div class="brain__copy">
         <span class="eyebrow" data-reveal>The approach</span>
-        <h2 data-split>Notice how you think, then choose how to act.</h2>
-        <p class="lead" data-reveal>
-          We use a brain-based approach to coaching. It helps leaders see the habits, expectations and
-          emotions behind their decisions, so they can change what they do and not only what they say.
-        </p>
+        <h2 data-split>What style of coaching do we use and why?</h2>
+        <div class="brain__text" data-reveal>
+          <ReadMore>
+            <p class="lead">
+              Using a brain-based approach to coaching, we help individuals learn how to think better and transform
+              their leadership performance by applying neuroscientific domains such as awareness, reflection,
+              insight, attention, working memory and habit, expectations, emotions, empathy and social intelligence.
+            </p>
+            <Fragment slot="more">
+              <p>
+                By using a scientific and objective approach, we are able to draw out key areas of strength as well
+                as areas of development, and through a non-directive form of development, help individuals and their
+                organisations achieve business improvement through their people.
+              </p>
+              <p>
+                Ryan and Stan coaches are qualified, industry cum academic veterans, experienced in the strategic,
+                leading, relevant and commercial dimensions of organisational realities.
+              </p>
+            </Fragment>
+          </ReadMore>
+        </div>
       </div>
       <ul class="domains" data-seq="0.08" aria-label="What the approach works on">
         {domains.map((d, i) => (
@@ -169,6 +187,8 @@ const engagement = [
     </div>
   </section>
 
+  <Quote text={quotes.coaching.text} author={quotes.coaching.author} tone="sand" />
+
   <CtaBand
     title="Start with a confidential conversation."
     sub="Tell us about the role and what you want to work on. We will suggest a time."
@@ -178,6 +198,9 @@ const engagement = [
 </Base>
 
 <style>
+  .brain__text { margin-top: 1.25rem; }
+  .brain__text :global(.rm__body) { color: var(--grey-700); line-height: 1.65; }
+
   /* ---------- WHO ---------- */
   .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .who__card { position: relative; padding: clamp(1.5rem, 3vw, 2.1rem); border-radius: 0; background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }

@@ -1,0 +1,47 @@
+---
+/**
+ * Pull-quote band: one quote per page, author named underneath.
+ *  - tone "paper" (default) sits on white, "sand" on the light band, "ink" on deep blue.
+ */
+interface Props {
+  text: string;
+  author?: string;
+  tone?: 'paper' | 'sand' | 'ink';
+}
+const { text, author, tone = 'paper' } = Astro.props;
+---
+
+<section class:list={['quote', `quote--${tone}`]}>
+  <div class="container">
+    <figure class="quote__fig" data-reveal>
+      <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+      <blockquote class="quote__text"><p>{text}</p></blockquote>
+      {author && <figcaption class="quote__by">{author}</figcaption>}
+    </figure>
+  </div>
+</section>
+
+<style>
+  .quote { padding-block: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--line-paper); }
+  .quote--sand { background: var(--sand); }
+  .quote--ink { background: var(--blue-deep); color: #fff; border-top: 0; }
+  .quote__fig { position: relative; max-width: 50rem; margin-inline: auto; text-align: center; }
+  .quote__mark {
+    display: block; font-size: clamp(4.5rem, 3rem + 5vw, 7rem); line-height: 0.6; height: 0.45em;
+    font-weight: 600; color: var(--blue-bright); font-family: Georgia, 'Times New Roman', serif;
+  }
+  .quote__text p {
+    font-size: clamp(1.45rem, 1rem + 1.9vw, 2.25rem); font-weight: 500; line-height: 1.3;
+    letter-spacing: -0.03em; text-wrap: balance;
+  }
+  .quote__by {
+    margin-top: 1.4rem; display: inline-flex; align-items: center; gap: 0.75rem;
+    font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.02em; color: var(--blue);
+  }
+  .quote__by::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
+  .quote--ink .quote__by { color: var(--blue-bright); }
+  @media (max-width: 560px) {
+    .quote { padding-block: 2.75rem; }
+    .quote__text p { font-size: 1.3rem; }
+  }
+</style>

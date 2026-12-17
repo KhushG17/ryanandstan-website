@@ -4,7 +4,9 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { papers, courseAreas, dossiers } from '../data/site.ts';
+import Quote from '../components/Quote.astro';
+import ReadMore from '../components/ReadMore.astro';
+import { papers, courseAreas, dossiers, quotes } from '../data/site.ts';
 
 const schools = dossiers.filter((d) => d.cat === 'education');
 
@@ -15,12 +17,14 @@ const courseBuild = [
   { title: 'Assessment and evaluation', body: 'Assessment that tests judgement and application, with clear feedback to students.', icon: 'exam' },
 ];
 
+// `pos` keeps his face in frame when the strip crops each photo.
 const photos = [
-  { src: '/photos/classroom-teaching.jpeg', alt: 'Teaching a management cohort' },
-  { src: '/photos/lecture-hall.jpeg', alt: 'Addressing a full lecture hall' },
-  { src: '/milestones/teaching-classroom.jpeg', alt: 'In the classroom' },
-  { src: '/photos/auditorium.jpeg', alt: 'Addressing a full auditorium' },
-  { src: '/photos/classroom-recent.jpeg', alt: 'With a management cohort' },
+  { src: '/photos/mdi-gurugram-podium.jpeg', pos: '76% 30%', alt: 'Speaking at MDI Gurugram' },
+  { src: '/photos/imt-ghaziabad-hrm-cohort.jpeg', pos: '55% 50%', alt: 'With the HRM cohort at IMT Ghaziabad' },
+  { src: '/milestones/teaching-classroom.jpeg', pos: '60% 35%', alt: 'In the classroom' },
+  { src: '/photos/mdi-gurugram-lecture-hall.jpeg', pos: '86% 40%', alt: 'A full lecture hall at MDI Gurugram' },
+  { src: '/photos/classroom-teaching.jpeg', pos: '88% 55%', alt: 'Teaching a management cohort' },
+  { src: '/photos/lecture-hall.jpeg', pos: '60% 50%', alt: 'Addressing a full lecture hall' },
 ];
 
 const invite = [
@@ -49,8 +53,8 @@ const scholarly = papers.map((p) => ({
     eyebrow="Academics"
     title="Teaching that keeps<br />the <em>thinking</em> sharp."
     lead="Full courses for MBA, PGDM and executive programmes, backed by peer-reviewed research."
-    image="/photos/lecture-hall.jpeg"
-    imagePos="50% 40%"
+    image="/photos/mdi-gurugram-podium.jpeg"
+    imagePos="76% 30%"
     facts={[
       { value: '700+', label: 'hours of MBA and executive teaching' },
       { value: '3', label: 'leading business schools' },
@@ -60,6 +64,48 @@ const scholarly = papers.map((p) => ({
     <a href="#courses" class="btn btn--primary">See the courses <Icon name="arrow-down" /></a>
     <a href="#research" class="btn btn--ghost">Read the research</a>
   </PageHero>
+
+  <!-- ============ CURRENT ROLE + PEDAGOGY (old site wording) ============ -->
+  <section class="section role">
+    <div class="container container--wide role__grid">
+      <figure class="role__photo" data-reveal>
+        <img src="/photos/imt-ghaziabad-hrm-cohort.jpeg" alt="With the HRM cohort at IMT Ghaziabad" loading="lazy" style="object-position:55% 50%" />
+        <figcaption>HRM cohort, IMT Ghaziabad</figcaption>
+      </figure>
+      <div class="role__body" data-reveal>
+        <span class="eyebrow">IMT Ghaziabad</span>
+        <h2 class="role__title">Adjunct Associate Professor of HRM, and Chairperson, Placements and Career Readiness.</h2>
+        <ReadMore>
+          <p>
+            Dr. Warren Stanley Patrick is Adjunct Associate Professor of Human Resource Management and
+            Chairperson, Placements and Career Readiness at IMT Ghaziabad. He works across academia and
+            consulting, focusing on careers, work and organisational choices, while leading placement strategy
+            and preparing students for roles across India and international markets.
+          </p>
+          <p>
+            He brings over two decades of corporate experience across HSBC, Standard Chartered, YES BANK, ICICI
+            Bank, Edelweiss, Kotak Life, ICICI Prudential and PepsiCo, and has led Learning, Leadership
+            Development and Strategic HR functions for large workforces. His teaching spans MBA and executive
+            programmes at IMT Ghaziabad, MDI Gurugram and IIM Raipur.
+          </p>
+          <Fragment slot="more">
+            <h3 class="role__q">The faceless face of teaching: new pedagogical approaches in the new normal after Covid-19</h3>
+            <p>
+              Changes in society, student expectations and technology were already motivating university and
+              college faculty to rethink pedagogy and teaching methods before the pandemic. What is clear is that
+              major changes in the way we teach students have been triggered by the sudden immersion into online
+              learning as a result of Covid-19 and the new technologies, leading to the emergence of a new pedagogy.
+            </p>
+            <p>
+              Student learning is a key component of an emerging pedagogy, with their success as the goal of all
+              efforts. Hence, aligning pedagogy, subject matter, assessment, student access and appropriate
+              technologies will be an ongoing challenge.
+            </p>
+          </Fragment>
+        </ReadMore>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ INSTITUTIONS ============ -->
   <section class="section section--sand insts">
@@ -123,7 +169,7 @@ const scholarly = papers.map((p) => ({
       <div class="strip" data-reveal-group>
         {photos.map((p) => (
           <button type="button" class="strip__item" data-lightbox={p.src} data-reveal-item aria-label={`Open photo: ${p.alt}`}>
-            <img src={p.src} alt={p.alt} loading="lazy" />
+            <img src={p.src} alt={p.alt} loading="lazy" style={`object-position:${p.pos}`} />
             <span class="strip__zoom" aria-hidden="true"><Icon name="arrows-out" /></span>
           </button>
         ))}
@@ -256,6 +302,8 @@ const scholarly = papers.map((p) => ({
     </div>
   </section>
 
+  <Quote text={quotes.academics.text} author={quotes.academics.author} />
+
   <CtaBand
     title="Bring research into your classroom."
     sub="Full courses, executive sessions and guest lectures, planned well ahead of the term."
@@ -265,6 +313,16 @@ const scholarly = papers.map((p) => ({
 </Base>
 
 <style>
+  /* ---------- CURRENT ROLE ---------- */
+  .role__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .role__photo { margin: 0; }
+  .role__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .role__photo figcaption { margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--grey-700); }
+  .role__title { margin-top: 0.6rem; font-size: var(--fs-h4); letter-spacing: -0.035em; line-height: 1.2; }
+  .role__body :global(.rm) { margin-top: 1.25rem; color: var(--grey-700); line-height: 1.65; }
+  .role__q { font-size: 1.15rem; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.75rem; line-height: 1.3; }
+  @media (max-width: 960px) { .role__grid { grid-template-columns: 1fr; } }
+
   /* ---------- INSTITUTIONS ---------- */
   .insts__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .inst {

@@ -198,6 +198,7 @@ export const dossiers = [
     scope:
       "Worked with senior leadership and CXOs on business strategy, leadership effectiveness and organisational priorities, set against the company's growth ambitions.",
     icon: 'film-strip',
+    photo: { src: '/photos/ufo-moviez-cxo-strategy-meet.jpeg', pos: '45% 40%', caption: 'Strategy meet for CXOs' },
   },
   {
     name: 'Better Cotton India',
@@ -220,6 +221,7 @@ export const dossiers = [
     scope:
       'Workshops for multiple batches of Indian Revenue Service officers on emotions and moods, conflict management and team building for high performance, including the Mid-Career Training Programme in January 2025.',
     icon: 'bank',
+    photo: { src: '/photos/cbdt-batch-5.jpeg', pos: '47% 40%', caption: 'Income Tax Commissioners, one of eight batches (2024 to 2025)' },
   },
   {
     name: 'Mahindra Finance',
@@ -231,6 +233,7 @@ export const dossiers = [
     scope:
       "A leadership workshop for Chairman's Club members, focused on leadership capabilities and professional effectiveness.",
     icon: 'chart-line-up',
+    photo: { src: '/photos/mahindra-finance-chairmans-club.jpeg', pos: '48% 35%', caption: "Chairman's Club workshop" },
   },
   // Coursera and ELSA added after the client review of 17 Dec 2026. Wording follows the old site
   // ("leadership, behavioural and strategy interventions"); no outcome claims.
@@ -265,6 +268,7 @@ export const dossiers = [
     nature: 'Teaching, curriculum and research',
     scope: 'MBA and PGDM teaching, curriculum development, research and academic leadership.',
     icon: 'graduation-cap',
+    photo: { src: '/photos/imt-ghaziabad-hrm-cohort.jpeg', pos: '55% 50%', caption: 'HRM cohort, Term II (2025 to 2027 batch)' },
   },
   {
     name: 'MDI Gurugram',
@@ -275,6 +279,7 @@ export const dossiers = [
     nature: 'Management and executive education',
     scope: 'Management education and executive learning.',
     icon: 'chalkboard-teacher',
+    photo: { src: '/photos/mdi-gurugram-podium.jpeg', pos: '76% 30%', caption: 'Speaking at MDI Gurugram' },
   },
   {
     name: 'IIM Raipur',
@@ -372,4 +377,55 @@ export const logos: Record<'employers' | 'clients' | 'institutions', LogoItem[]>
     { name: 'IIM Raipur', mark: '/logos/iim-raipur.png', permitted: true },
     { name: 'XLRI Jamshedpur', mark: '/logos/xlri.svg', permitted: true },
   ],
+};
+
+// Recognition for the YES BANK learning function (YES School of Banking) that Dr. Patrick led.
+// Years and titles from his own deck (Session 00. Intro - WSP.ppt, awards timeline slide).
+// These are organisational awards, never present them as personal awards.
+export const awards = [
+  {
+    year: '2018',
+    title: 'Golden Peacock National Training Award',
+    note: 'Presented at the World Congress on Leadership for Business Excellence and Innovation, Dubai.',
+    photo: '/photos/award-golden-peacock.jpeg',
+    pos: '62% 40%',
+  },
+  {
+    year: '2017',
+    title: "Great Place to Work: India's Best Companies to Work For",
+    note: 'YES BANK, 2017.',
+    photo: '/photos/award-gptw-2017.jpeg',
+    pos: '45% 30%',
+  },
+  {
+    year: '2016 and 2017',
+    title: 'ISO 9001 and ISO 29990 certification',
+    note: 'Dual certification of the learning and development function (ISO 9001:2008 and ISO 29990:2010 in 2016, upgraded to ISO 9001:2015 in 2017).',
+  },
+  {
+    year: '2015',
+    title: 'BML Munjal Award, Learning and Development',
+    note: 'In appreciation of commitment towards learning and development to achieve business excellence.',
+    photo: '/photos/award-bml-munjal-2015.jpeg',
+    pos: '88% 35%',
+  },
+  {
+    year: '2014',
+    title: 'CII National HR Excellence Award',
+    note: 'Special recognition for learning and development.',
+  },
+];
+
+// Quotes carried over from the earlier ryanandstan.com, with the author named.
+// Several lines from the old site are Thomas Kuhn's (The Structure of Scientific Revolutions).
+export const quotes = {
+  home: { text: 'Failure of existing goals, strategies and action is the prelude to a search for new ones.', author: 'After Thomas Kuhn' },
+  homeClose: { text: 'If you can DREAM IT... you can DO IT.', author: '' },
+  aboutHead: { text: 'What must the world be like in order that people may know it?', author: 'Thomas Kuhn' },
+  about: { text: 'Novelty emerges only with difficulty, manifested by resistance, against a background provided by expectation.', author: 'Thomas Kuhn' },
+  aboutBand: { text: 'Leading people through turbulent times: from resilience to reinvention.', author: 'Ryan and Stan Partners' },
+  research: { text: 'If we knew what it was we were doing, it would not be called research, would it?', author: 'Albert Einstein' },
+  academics: { text: "The more I learn, the more I realize how much I don't know.", author: 'Albert Einstein' },
+  consulting: { text: 'We will either find a way or make one.', author: 'Hannibal' },
+  coaching: { text: "Coaching is unlocking people's potential to maximize their own performance.", author: 'Sir John Whitmore' },
 };

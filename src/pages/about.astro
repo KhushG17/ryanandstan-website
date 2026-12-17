@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, race, logos, verified } from '../data/site.ts';
+import Quote from '../components/Quote.astro';
+import ReadMore from '../components/ReadMore.astro';
+import { site, race, logos, verified, awards, quotes } from '../data/site.ts';
 
 // Four threads of one career. Deliberately undated (career dates and titles
 // are still to be confirmed by Dr. Patrick), so this is not a chronology.
@@ -14,7 +16,8 @@ const threads = [
     title: 'Two decades inside leading banks',
     body: 'Leading HR, learning and leadership development for large workforces in Indian organisations and global banks. This is where the practical questions come from.',
     photo: '/photos/yes-school-banking.jpeg',
-    alt: 'At the YES School of Banking',
+    pos: '48% 45%',
+    alt: 'With an international group at the YES School of Banking',
     logos: logos.employers,
   },
   {
@@ -23,23 +26,26 @@ const threads = [
     title: 'A Ph.D. on why people stay',
     body: 'Doctoral research (EFPM) at XLRI Jamshedpur, followed by four peer-reviewed papers with Emerald on attrition, intention to stay and international HRM.',
     photo: '/milestones/xlri-phd-graduation.jpeg',
-    alt: 'At the XLRI Ph.D. graduation',
+    pos: '50% 30%',
+    alt: 'At XLRI Jamshedpur, on completing the Ph.D. (EFPM)',
   },
   {
     k: 'Teaching',
     icon: 'chalkboard-teacher',
     title: 'Over 700 hours in the classroom',
     body: 'Full courses for MBA, PGDM and executive programmes at IMT Ghaziabad, MDI Gurugram and IIM Raipur, built around real cases and real decisions.',
-    photo: '/photos/classroom-teaching.jpeg',
-    alt: 'Teaching a management cohort',
+    photo: '/photos/mdi-gurugram-podium.jpeg',
+    pos: '76% 30%',
+    alt: 'Speaking at MDI Gurugram',
   },
   {
     k: 'The practice',
     icon: 'compass',
     title: 'Ryan and Stan Partners, since 2020',
-    body: 'A founder-led practice that brings the three together: research-informed consulting and management education, with executive coaching and strategic hiring alongside.',
-    photo: '/photos/workshop-2.jpeg',
-    alt: 'Leading a corporate workshop',
+    body: 'A founder-led practice that brings the three together: research-informed consulting and management education, with executive coaching and strategic resourcing alongside.',
+    photo: '/photos/cbdt-batch-5.jpeg',
+    pos: '47% 40%',
+    alt: 'With Indian Revenue Service officers, CBDT leadership programme',
   },
 ];
 
@@ -62,7 +68,7 @@ const person = {
   '@type': 'Person',
   name: 'Warren Stanley Patrick',
   honorificPrefix: 'Dr.',
-  jobTitle: 'Founder and Principal Consultant',
+  jobTitle: 'Partner, Ryan and Stan Partners LLP',
   worksFor: { '@type': 'Organization', name: site.name },
   alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'XLRI Jamshedpur' }, { '@type': 'CollegeOrUniversity', name: "St. Stephen's College, University of Delhi" }],
   url: new URL('/about/', Astro.site).href,
@@ -85,13 +91,13 @@ const person = {
   <PageHero
     variant="split"
     crumb="About"
-    eyebrow="About the founder"
-    title="A researcher who has sat in the <em>corporate</em> chair."
-    lead="Two decades leading HR and leadership development, now joined with research, teaching and consulting."
+    eyebrow="Ryan and Stan Partners"
+    title="What must the world be like in order that people may <em>know</em> it?"
+    cite={quotes.aboutHead.author}
     image="/brand/warren-studio-1.jpg"
     imageAlt="Dr. Warren Stanley Patrick"
     imagePos="50% 18%"
-    card={{ name: 'Dr. Warren Stanley Patrick', role: 'Founder & Principal Consultant' }}
+    card={{ name: 'Dr. Warren Stanley Patrick', role: 'Partner, Ryan and Stan Partners LLP' }}
     facts={[
       { value: '20+', label: 'years in corporate leadership roles' },
       { value: '700+', label: 'hours of MBA and executive teaching' },
@@ -103,17 +109,61 @@ const person = {
     <a href="/contact/" class="btn btn--ghost">Start a conversation</a>
   </PageHero>
 
-  <!-- ============ IN HIS OWN WORDS ============ -->
-  <section class="section words">
+  <!-- ============ ABOUT US (old site wording) ============ -->
+  <section class="section intro">
     <div class="container">
-      <span class="eyebrow words__eyebrow" data-reveal>In his own words</span>
-      <p class="words__text" data-fill>
-        By blood group, a positivist. By inclination, a pragmatist. By temperament, a perfectionist. By practice,
-        a democrat. Hardened in the corporate world, and softened once more by academics.
+      <span class="eyebrow" data-reveal>About us</span>
+      <p class="intro__text" data-reveal>
+        At Ryan and Stan Partners, we value that people or organisations who are striving to solve a
+        problem or improve outcomes are not just looking around. They know what they want to achieve
+        and direct their thoughts accordingly.
       </p>
-      <p class="words__by" data-reveal><span class="words__line" aria-hidden="true"></span> Dr. Warren Stanley Patrick</p>
+      <p class="intro__sub muted" data-reveal data-reveal-delay="0.1">
+        Ryan and Stan helps people and organisations by integrating research, academics, consulting and
+        executive coaching to improve outcomes by visualising the future, and bringing the future to the present.
+      </p>
     </div>
   </section>
+
+  <!-- ============ PARTNER ============ -->
+  <section class="section section--sand partner" id="partner">
+    <div class="container container--wide partner__grid">
+      <figure class="partner__photo" data-reveal>
+        <img src="/photos/with-prof-ram-charan.jpeg" alt="Dr. Warren Stanley Patrick with Prof. Ram Charan" loading="lazy" style="object-position:24% 30%" />
+        <figcaption>Co-facilitating a workshop for the top 100 leaders at YES BANK with Prof. Ram Charan</figcaption>
+      </figure>
+      <div class="partner__body" data-reveal>
+        <span class="eyebrow">Partner</span>
+        <h2 class="partner__name">Warren Stanley Patrick, Ph.D.</h2>
+        <p class="partner__role">Partner, Ryan and Stan Partners</p>
+        <ReadMore>
+          <p>
+            Warren Stanley Patrick is a Researcher, Academician, Consultant and an Executive Coach
+            (Ph.D., XLRI | ACC, ICF).
+          </p>
+          <p>
+            Warren has more than two decades of experience in developing people and leadership in large
+            Indian organisations and Fortune 500 MNCs, including HSBC, Standard Chartered, Edelweiss,
+            ICICI Bank and YES BANK.
+          </p>
+          <Fragment slot="more">
+            <p>
+              By blood group, he is a positivist, by inclination a pragmatist, by temperament a perfectionist,
+              by practice a democrat; by faith Christianity, educated in Jesuit schools, born in Chennai, raised
+              in Delhi, hardened in the corporate world and softened once more by academics; psychoanalysed,
+              naturalised, denatured; in short, an Indian corporate professional turned entrepreneur.
+            </p>
+            <p><strong>As a Researcher,</strong> Warren has published four peer-reviewed papers with Emerald. <a href="/research/">See the research</a>.</p>
+            <p><strong>As an Academician,</strong> Warren teaches full courses (30 hours per course) at premier business schools. <a href="/academics/#courses">See the courses</a>.</p>
+            <p><strong>As a Consultant,</strong> Warren helps firms (global ed-tech firms, MNCs, and private and public sector enterprises) solve business problems by proposing fact-based, structured and hypothesis-driven solutions.</p>
+            <p><strong>As an Executive Coach,</strong> Warren coaches CXO-level professionals using a brain-based approach to coaching, helping them learn how to think better and transform their leadership performance by applying neuroscientific domains.</p>
+          </Fragment>
+        </ReadMore>
+      </div>
+    </div>
+  </section>
+
+  <Quote text={quotes.about.text} author={quotes.about.author} />
 
   <!-- ============ FOUR THREADS ============ -->
   <section class="section section--sand">
@@ -129,7 +179,7 @@ const person = {
           <article class:list={['thread', { 'thread--flip': i % 2 === 1 }]}>
             <span class="thread__node" aria-hidden="true"><Icon name={t.icon} /></span>
             <figure class="thread__photo photo-frame" data-reveal>
-              <img src={t.photo} alt={t.alt} loading="lazy" />
+              <img src={t.photo} alt={t.alt} loading="lazy" style={`object-position:${t.pos}`} />
             </figure>
             <div class="thread__body" data-reveal>
               <span class="thread__k">{String(i + 1).padStart(2, '0')} · {t.k}</span>
@@ -165,6 +215,33 @@ const person = {
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <!-- ============ RECOGNITION ============ -->
+  <section class="section section--sand" id="recognition">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Recognition</span>
+        <h2 data-split>Awards to the learning function he led.</h2>
+        <p class="lead" data-reveal data-reveal-delay="0.1">Recognition for the YES BANK learning and development function (YES School of Banking), 2014 to 2018.</p>
+      </div>
+      <ol class="awards" data-seq="0.12">
+        {[...awards.filter((a) => a.photo), ...awards.filter((a) => !a.photo)].map((a) => (
+          <li class:list={['award', { 'award--photo': a.photo }]} data-seq-item>
+            {a.photo && (
+              <button type="button" class="award__media" data-lightbox={a.photo} aria-label={`Open photo: ${a.title}`}>
+                <img src={a.photo} alt={`${a.title}, ${a.year}`} loading="lazy" style={`object-position:${a.pos}`} />
+              </button>
+            )}
+            <div class="award__body">
+              <span class="award__year">{a.year}</span>
+              <strong class="award__title">{a.title}</strong>
+              <span class="award__note">{a.note}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -234,10 +311,38 @@ const person = {
     </div>
   </section>
 
+  <Quote text={quotes.aboutBand.text} author={quotes.aboutBand.author} tone="ink" />
+
   <CtaBand />
 </Base>
 
 <style>
+  /* ---------- ABOUT US + PARTNER ---------- */
+  .intro { text-align: center; }
+  .intro__text { margin: 1.5rem auto 0; max-width: 38ch; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.35; }
+  .intro__sub { margin: 1.25rem auto 0; max-width: 60ch; font-size: var(--fs-lead); line-height: 1.6; }
+  .partner__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .partner__photo { position: relative; margin: 0; }
+  .partner__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .partner__photo figcaption { margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--grey-700); }
+  .partner__name { margin-top: 0.6rem; font-size: var(--fs-h3); letter-spacing: -0.04em; }
+  .partner__role { margin-top: 0.3rem; color: var(--blue); font-weight: 600; font-size: var(--fs-sm); }
+  .partner__body :global(.rm) { margin-top: 1.4rem; color: var(--grey-700); line-height: 1.65; }
+  .partner__body :global(.rm a) { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .partner__body :global(.rm strong) { color: var(--ink); font-weight: 600; }
+
+  /* ---------- RECOGNITION ---------- */
+  .awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .award { display: flex; flex-direction: column; background: var(--paper); box-shadow: var(--ring); transition: transform 0.5s var(--ease), opacity 0.7s var(--ease); }
+  .award:not(.award--photo) { border-top: 3px solid var(--blue); }
+  .award__media { display: block; border: 0; padding: 0; background: none; cursor: zoom-in; overflow: hidden; }
+  .award__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+  .award__media:hover img { transform: scale(1.04); }
+  .award__body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem 1.4rem 1.5rem; }
+  .award__year { font-size: var(--fs-xs); font-weight: 700; color: var(--blue); letter-spacing: 0.04em; }
+  .award__title { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+  .award__note { font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.5; }
+
   /* ---------- OWN WORDS ---------- */
   .words { text-align: center; }
   .words__text { margin: 1.5rem auto 0; max-width: 34ch; font-size: clamp(1.5rem, 1rem + 2.2vw, 2.6rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.3; }
@@ -311,6 +416,8 @@ const person = {
   .value p { margin-top: 0.6rem; color: rgba(255, 255, 255, 0.72); font-size: var(--fs-sm); line-height: 1.55; }
 
   @media (max-width: 960px) {
+    .partner__grid { grid-template-columns: 1fr; }
+    .awards { grid-template-columns: 1fr 1fr; }
     .threads__line { left: 1.6rem; }
     .thread, .thread--flip { grid-template-columns: 1fr; gap: 1.25rem; padding-left: 4rem; }
     .thread--flip .thread__photo { order: 0; }
@@ -322,6 +429,8 @@ const person = {
     .values__grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
+    .awards { grid-template-columns: 1fr; }
+    .intro__text { font-size: 1.25rem; }
     .words__text { font-size: 1.35rem; }
     .threads { gap: 2rem; }
     .threads__line { left: 1.1rem; }

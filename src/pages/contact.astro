@@ -72,6 +72,7 @@ const channels = [
 
       <!-- ---------- two-step form ---------- -->
       <div class="formcard" data-reveal>
+        <p class="form__intro">Help us briefly understand you and the context, before we talk. Kindly fill the form below and we will respond as quickly as possible.</p>
         <form class="form" data-contact novalidate>
           <div class="form__progress" aria-hidden="true"><span class="form__bar"></span></div>
 
@@ -189,6 +190,8 @@ const channels = [
 </script>
 
 <style>
+  .form__intro { font-size: var(--fs-lead); font-weight: 500; letter-spacing: -0.015em; line-height: 1.45; color: var(--ink); margin-bottom: 1.5rem; }
+
   .contact__wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 
   /* ---------- channels ---------- */

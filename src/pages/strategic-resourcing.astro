@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Quote from '../components/Quote.astro';
+import ReadMore from '../components/ReadMore.astro';
+import { quotes } from '../data/site.ts';
 
 const stages = [
   { title: 'Role definition', icon: 'identification-card', body: 'What the role must deliver, and what that asks of the person in it.', get: 'An agreed role brief' },
@@ -54,6 +57,28 @@ const when = [
     <a href="/contact/?topic=hiring" class="btn btn--primary">Discuss a role <Icon name="arrow-right" /></a>
     <a href="#funnel" class="btn btn--ghost">See the process</a>
   </PageHero>
+
+  <!-- ============ INTRO (old site wording) ============ -->
+  <section class="section srintro">
+    <div class="container srintro__wrap" data-reveal>
+      <span class="eyebrow">Strategic Resourcing</span>
+      <ReadMore>
+        <p class="srintro__lead">
+          At Ryan and Stan Partners, we know what great employees can achieve, underpinned by our 5C's philosophy
+          of sourcing human capital with the confidence, competence, courage, conviction and culture, customised to
+          the objectives and dynamics of your needs. Our commitment to you does not end when we place a candidate;
+          it extends to the long-term business impact that great human capital can have.
+        </p>
+        <Fragment slot="more">
+          <p>
+            Our strategic resourcing practice is based on a relationship-based approach, which lets us execute a
+            search with speed and precision. After a successful placement, we also offer clients the consultative
+            expertise to help the new leader thrive and fit the culture.
+          </p>
+        </Fragment>
+      </ReadMore>
+    </div>
+  </section>
 
   <!-- ============ FUNNEL ============ -->
   <section class="section" id="funnel">
@@ -155,6 +180,8 @@ const when = [
     </div>
   </section>
 
+  <Quote text={quotes.consulting.text} author={quotes.consulting.author} tone="sand" />
+
   <CtaBand
     title="Have a senior role to fill?"
     sub="Tell us about the role. We will tell you honestly whether we can help."
@@ -164,6 +191,12 @@ const when = [
 </Base>
 
 <style>
+  .srintro { padding-bottom: 0; }
+  .srintro__wrap { max-width: 54rem; text-align: center; }
+  .srintro__wrap :global(.rm) { margin-top: 1.25rem; color: var(--grey-700); line-height: 1.65; }
+  .srintro__wrap :global(.rm__toggle) { margin-inline: auto; }
+  .srintro__lead { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem); color: var(--ink); line-height: 1.5; letter-spacing: -0.015em; }
+
   /* ---------- PATH (role to decision) ---------- */
   .path__stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
   .stage { display: flex; flex-direction: column; }

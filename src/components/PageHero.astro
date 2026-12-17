@@ -13,6 +13,8 @@ interface Props {
   eyebrow: string;
   title: string;
   lead?: string;
+  /** author line under the title, when the title is a quote */
+  cite?: string;
   crumb: string;
   variant?: 'photo' | 'split' | 'plain';
   image?: string;
@@ -23,7 +25,7 @@ interface Props {
 }
 
 const {
-  eyebrow, title, lead, crumb, variant = 'photo', image, imageAlt = '', imagePos = '50% 30%', facts = [], card,
+  eyebrow, title, lead, cite, crumb, variant = 'photo', image, imageAlt = '', imagePos = '50% 30%', facts = [], card,
 } = Astro.props;
 
 // count up only small plain numbers ("700+", "4"), never years or words
@@ -65,6 +67,7 @@ const crumbSchema = {
       </nav>
       <span class="hero-label phero__eyebrow" data-reveal>{eyebrow}</span>
       <h1 class="phero__title" data-split set:html={title} />
+      {cite && <p class="phero__cite" data-reveal data-reveal-delay="0.1">{cite}</p>}
       {lead && <p class="phero__lead" data-reveal data-reveal-delay="0.15">{lead}</p>}
       {Astro.slots.has('default') && (
         <div class="phero__actions" data-reveal data-reveal-delay="0.25"><slot /></div>
@@ -114,6 +117,10 @@ const crumbSchema = {
 </section>
 
 <style>
+  .phero__cite { margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.7rem; font-size: var(--fs-sm); font-weight: 600; color: var(--blue); }
+  .phero__cite::before { content: ''; width: 1.75rem; height: 1px; background: currentColor; }
+  .phero--photo .phero__cite, .phero--plain .phero__cite { color: var(--blue-bright); }
+
   .phero {
     position: relative; overflow: hidden;
     margin: clamp(0.5rem, 1.2vw, 1rem);

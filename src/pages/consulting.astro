@@ -4,7 +4,9 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { approach, dossiers, employers } from '../data/site.ts';
+import Quote from '../components/Quote.astro';
+import ReadMore from '../components/ReadMore.astro';
+import { approach, dossiers, employers, quotes } from '../data/site.ts';
 
 // Problem picker: what we would look at, and what the work could involve.
 // Framed as an approach, never as a promised result.
@@ -78,8 +80,9 @@ const services = [
     body: 'Diagnosis of people and organisation issues, followed by solution design and leadership alignment. We start from the business problem and work back to the people decisions that sit underneath it.',
     areas: ['Talent management', 'Performance management', 'Organisation design', 'Organisational effectiveness', 'Capability building'],
     scope: ['Diagnosis and stakeholder discussions', 'Solution design shaped to your context', 'Leadership alignment before anything starts', 'A clear review of what changed'],
-    photo: '/photos/workshop-1.jpeg',
-    alt: 'A consulting workshop in progress',
+    photo: '/photos/mahindra-finance-chairmans-club.jpeg',
+    pos: '48% 35%',
+    alt: "Workshop for the Mahindra Finance Chairman's Club",
     icon: 'compass',
   },
   {
@@ -88,8 +91,9 @@ const services = [
     body: 'Custom workshops and programmes for leaders and managers. No off-the-shelf content: each programme is built around the decisions your people face, using cases, exercises and action planning.',
     areas: ['Leadership effectiveness', 'First-time managers', 'Team building for high performance', 'Conflict management', 'Strategic priorities'],
     scope: ['Customised workshops of one or more days', 'Case discussions and experiential exercises', 'Action planning and feedback', 'Follow-through with the sponsor'],
-    photo: '/photos/classroom-recent.jpeg',
-    alt: 'A leadership development session with a cohort',
+    photo: '/photos/ufo-moviez-cxo-strategy-meet.jpeg',
+    pos: '45% 40%',
+    alt: 'Strategy meet for CXOs at UFO Moviez',
     icon: 'users-three',
   },
 ];
@@ -150,7 +154,7 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
     eyebrow="Consulting"
     title="Bring us the problem,<br />not the <em>programme</em>."
     lead="Strategic HR and leadership work. We diagnose first, then design with you."
-    image="/photos/workshop-2.jpeg"
+    image="/photos/cbdt-batch-5.jpeg"
     imagePos="50% 35%"
     facts={[
       { value: '20+', label: 'years inside leading banks' },
@@ -161,6 +165,46 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
     <a href="#picker" class="btn btn--primary">Start with your challenge <Icon name="arrow-down" /></a>
     <a href="/contact/" class="btn btn--ghost">Talk to us</a>
   </PageHero>
+
+  <!-- ============ INTRO (old site wording) ============ -->
+  <section class="section cintro">
+    <div class="container container--wide cintro__grid">
+      <div class="cintro__head">
+        <span class="eyebrow" data-reveal>Our consulting</span>
+        <h2 data-split>Strategic Resourcing and Learning Strategies for building and nurturing talent with confidence.</h2>
+      </div>
+      <div class="cintro__body" data-reveal>
+        <p>
+          At the heart of creating a differentiated impact in the industry lies opportunity. You also need a
+          winning go-to-market strategy, powered by strategic resources and strategically aligned development
+          solutions, to create tangible and measurable return on investment.
+        </p>
+        <p>
+          Our consulting work includes leadership, behavioural and strategy interventions for organisations such
+          as the Central Board of Direct Taxes (CBDT), Better Cotton, Coursera, UFO Moviez, Mahindra Finance and ELSA.
+        </p>
+        <div class="cintro__ls" id="learning-strategies">
+          <h3>Creating learning strategies</h3>
+          <ReadMore>
+            <p>
+              No matter what learning solutions you are offering, and no matter where you are in the world, our
+              learning and development insights help you shape your learning strategy to create clearly defined,
+              measurable value.
+            </p>
+            <Fragment slot="more">
+              <p>
+                We also provide leads, share insights on accounts and key decision makers, make confidential
+                introductions, coach business development teams, and review the pipeline and plan of action on an
+                ongoing basis. So, no matter what lies ahead, you can emerge stronger, because the future of work
+                has arrived.
+              </p>
+            </Fragment>
+          </ReadMore>
+        </div>
+        <a href="/strategic-resourcing/" class="cintro__link">Strategic Resourcing <Icon name="arrow-right" /></a>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ PROBLEM PICKER ============ -->
   <section class="section section--sand picker" id="picker">
@@ -242,7 +286,7 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
         {services.map((s, i) => (
           <article class:list={['svc', { 'svc--flip': i % 2 === 1 }]} id={s.id}>
             <figure class="svc__photo photo-frame" data-reveal>
-              <img src={s.photo} alt={s.alt} loading="lazy" />
+              <img src={s.photo} alt={s.alt} loading="lazy" style={`object-position:${s.pos}`} />
               <figcaption><Icon name={s.icon} /> Service {String(i + 1).padStart(2, '0')}</figcaption>
             </figure>
             <div class="svc__body">
@@ -363,10 +407,23 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
     </div>
   </section>
 
+  <Quote text={quotes.consulting.text} author={quotes.consulting.author} />
+
   <CtaBand title="Tell us what is getting in the way." />
 </Base>
 
 <style>
+  /* ---------- INTRO ---------- */
+  .cintro__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .cintro__head h2 { margin-top: 0.75rem; font-size: var(--fs-h3); letter-spacing: -0.04em; line-height: 1.15; }
+  .cintro__body { color: var(--grey-700); line-height: 1.65; }
+  .cintro__body > p + p { margin-top: 1rem; }
+  .cintro__ls { margin-top: 1.75rem; padding: 1.4rem 1.5rem; background: var(--sand); border-top: 3px solid var(--blue); }
+  .cintro__ls h3 { font-size: 1.2rem; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.6rem; }
+  .cintro__link { margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); font-weight: 600; color: var(--blue); }
+  .cintro__link :global(svg) { width: 1rem; height: 1rem; }
+  @media (max-width: 960px) { .cintro__grid { grid-template-columns: 1fr; } }
+
   /* ---------- PROBLEM PICKER ---------- */
   .picker__wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1rem, 2.5vw, 2rem); align-items: stretch; }
   .picker__list { display: grid; gap: 0.6rem; align-content: start; }
