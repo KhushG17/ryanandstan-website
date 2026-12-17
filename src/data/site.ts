@@ -16,7 +16,7 @@ export const site = {
   // Calendly booking page. Leave empty until Dr. Patrick shares the link; the Book a call option stays hidden until then.
   calendly: '',
   address: {
-    street: 'Princeton Estate, DLF City Phase 5',
+    street: 'P3A 158, Princeton Estate, DLF City Phase 5',
     city: 'Gurugram',
     region: 'Haryana',
     postalCode: '122009',
@@ -232,9 +232,8 @@ export const dossiers = [
       "A leadership workshop for Chairman's Club members, focused on leadership capabilities and professional effectiveness.",
     icon: 'chart-line-up',
   },
-  // Coursera and ELSA added after the client review of 17 Dec 2026. Nature and scope use the
-  // old site's wording ("leadership, behavioural and strategy interventions") until Dr. Patrick
-  // gives a line for each. ELSA uses a typeset placeholder until the official logo file is supplied.
+  // Coursera and ELSA added after the client review of 17 Dec 2026. Wording follows the old site
+  // ("leadership, behavioural and strategy interventions"); no outcome claims.
   {
     name: 'Coursera',
     short: 'Coursera',
@@ -242,7 +241,8 @@ export const dossiers = [
     cat: 'corporate',
     sector: 'Education technology',
     nature: 'Leadership and strategy interventions',
-    scope: 'Leadership, behavioural and strategy interventions.',
+    scope:
+      'Leadership, behavioural and strategy interventions for a global online learning platform.',
     icon: 'graduation-cap',
   },
   {
@@ -252,7 +252,8 @@ export const dossiers = [
     cat: 'corporate',
     sector: 'Education technology',
     nature: 'Strategic advisory',
-    scope: 'Leadership, behavioural and strategy interventions.',
+    scope:
+      'Strategic advisory work for an English language learning technology company, covering leadership, behavioural and strategy interventions.',
     icon: 'compass',
   },
   {
