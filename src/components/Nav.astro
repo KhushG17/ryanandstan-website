@@ -48,7 +48,7 @@ const rest = (label: string) => label.slice(1);
             </div>
           </div>
         ) : (
-          <a href={item.href} class:list={['nav__link', { 'is-active': isActiveItem(item), 'nav__link--gap': !item.race }]}>
+          <a href={item.href} class:list={['nav__link', { 'is-active': isActiveItem(item), 'nav__link--gap': !item.race && item.href === '/about/' }]}>
             {item.race ? <span><b class="race-l">{first(item.label)}</b>{rest(item.label)}</span> : item.label}
           </a>
         )
@@ -84,11 +84,6 @@ const rest = (label: string) => label.slice(1);
           ))}
         </>
       ))}
-      <a href="/engagements/" class:list={['nav__mobile-link', { 'is-active': isActive('/engagements/') }]} style={`--i:${nav.length}`}>
-        <span class="nav__mobile-n">{String(nav.length + 1).padStart(2, '0')}</span>
-        Engagements
-        <Icon name="arrow-right" />
-      </a>
     </nav>
     <div class="nav__mobile-foot">
       <a href="/contact/" class="btn btn--primary nav__mobile-cta">
@@ -249,10 +244,11 @@ const rest = (label: string) => label.slice(1);
   /* Mid widths: five links plus the CTA need tighter spacing to stay on one line */
   @media (min-width: 961px) and (max-width: 1180px) {
     .nav__links { gap: 0; }
-    .nav__link { padding-inline: 0.6rem; }
+    .nav__link { padding-inline: 0.5rem; font-size: 0.92rem; }
     .nav__link--gap { margin-left: 0.8rem; }
     .nav__link--gap::before { left: -0.45rem; }
-    .nav__cta { padding-inline: 1rem 0.5rem; }
+    .nav__cta { padding-inline: 1.1rem; }
+    .nav__cta :global(svg), .nav__cta :global(.btn__ic) { display: none; }
   }
 </style>
 

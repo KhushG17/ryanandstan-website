@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quote from '../components/Quote.astro';
 import ReadMore from '../components/ReadMore.astro';
-import { verified, quotes } from '../data/site.ts';
+import { verified, quotes, site } from '../data/site.ts';
 
 const forWhom = [
   { icon: 'stairs', title: 'Stepping into a bigger role', body: 'A new CXO or business head role, a wider span, new peers and a board that expects results quickly.' },
@@ -55,6 +56,16 @@ const engagement = [
     <a href="/contact/?topic=coaching" class="btn btn--primary">Ask about coaching <Icon name="arrow-right" /></a>
     <a href="#movements" class="btn btn--ghost">How a session works</a>
   </PageHero>
+
+  <ProofStrip
+    label="Credentials"
+    chips={[
+      { img: '/brand/icf-acc-badge.png', text: 'Associate Certified Coach', sub: 'International Coaching Federation' },
+      { img: '/logos/xlri.svg', text: 'Ph.D. (EFPM)', sub: 'XLRI Jamshedpur' },
+      { icon: 'briefcase', text: '20+ years', sub: 'Corporate HR and leadership roles' },
+      { img: '/logos/imt-ghaziabad-cropped.png', text: 'Adjunct Associate Professor', sub: 'IMT Ghaziabad', href: site.imtProfile, ext: true },
+    ]}
+  />
 
   <!-- ============ WHO IT IS FOR ============ -->
   <section class="section">

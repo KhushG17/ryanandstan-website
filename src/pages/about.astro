@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { ratio, ratioNum } from '../data/photos.ts';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quote from '../components/Quote.astro';
 import ReadMore from '../components/ReadMore.astro';
@@ -109,6 +110,17 @@ const person = {
     <a href={site.linkedin} target="_blank" rel="noopener" class="btn btn--dark">Connect on LinkedIn <Icon name="linkedin-logo" /></a>
     <a href="/contact/" class="btn btn--ghost">Start a conversation</a>
   </PageHero>
+
+  <ProofStrip
+    label="Credentials"
+    chips={[
+      { img: '/brand/icf-acc-badge.png', text: 'Associate Certified Coach', sub: 'International Coaching Federation' },
+      { img: '/logos/xlri.svg', text: 'Ph.D. (EFPM)', sub: 'XLRI Jamshedpur' },
+      { img: '/logos/imt-ghaziabad-cropped.png', text: 'Adjunct Associate Professor', sub: 'IMT Ghaziabad', href: site.imtProfile, ext: true },
+      { icon: 'trophy', text: 'National recognition, 2014 to 2018', sub: 'For the YES BANK learning function he led', href: '#recognition' },
+    ]}
+    more={{ label: 'All work', href: '/engagements/' }}
+  />
 
   <!-- ============ ABOUT US (old site wording) ============ -->
   <section class="section intro">

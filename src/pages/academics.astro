@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import { ratio, ratioNum } from '../data/photos.ts';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quote from '../components/Quote.astro';
 import ReadMore from '../components/ReadMore.astro';
-import { papers, courseAreas, dossiers, quotes } from '../data/site.ts';
+import { papers, courseAreas, dossiers, quotes, schoolLogos } from '../data/site.ts';
 
 const schools = dossiers.filter((d) => d.cat === 'education');
 
@@ -65,6 +66,16 @@ const scholarly = papers.map((p) => ({
     <a href="#courses" class="btn btn--primary">See the courses <Icon name="arrow-down" /></a>
     <a href="#research" class="btn btn--ghost">Read the research</a>
   </PageHero>
+
+  <ProofStrip
+    label="Teaching at"
+    logos={[...schoolLogos, { name: 'XLRI Jamshedpur (Ph.D.)', mark: '/logos/xlri.svg' }]}
+    chips={[
+      { icon: 'books', text: '11 courses', sub: 'MBA, PGDM and executive', href: '#courses' },
+      { icon: 'clock', text: '700+ teaching hours', sub: 'MBA and executive programmes' },
+    ]}
+    more={{ label: 'All work', href: '/engagements/' }}
+  />
 
   <!-- ============ CURRENT ROLE + PEDAGOGY (old site wording) ============ -->
   <section class="section role">

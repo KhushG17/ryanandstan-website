@@ -42,6 +42,7 @@ export const nav: NavItem[] = [
   },
   { label: 'Executive Coaching', href: '/executive-coaching/', race: true },
   { label: 'About', href: '/about/' },
+  { label: 'Work', href: '/engagements/' },
 ];
 
 export const employers = ['YES BANK', 'HSBC', 'Standard Chartered', 'ICICI Bank', 'Edelweiss'];
@@ -440,3 +441,23 @@ export const profiles = [
   { label: 'ResearchGate', href: site.researchgate, icon: 'book-open-text' },
   { label: 'IMT Ghaziabad faculty profile', href: site.imtProfile, icon: 'chalkboard-teacher' },
 ];
+
+/* ---------- credibility strips ---------- */
+/** anchor id of an engagement on /engagements/ */
+export const engSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+export type ProofLogo = { name: string; mark: string; href?: string; scale?: number; ar?: number };
+/** width / height of each logo file, so logos of different shapes get the same visual weight */
+export const logoAspect: Record<string, number> = {
+  '/logos/better-cotton.svg': 2.32, '/logos/cbdt.png': 1.46, '/logos/coursera.png': 6.96, '/logos/edelweiss-dark.png': 4,
+  '/logos/elsa.png': 2.82, '/logos/hsbc.svg': 3.7, '/logos/icici-bank.png': 4.97, '/logos/iim-raipur.png': 4.52,
+  '/logos/imt-ghaziabad-cropped.png': 2.92, '/logos/mahindra-finance.webp': 6.84, '/logos/mdi-gurugram.png': 5.96,
+  '/logos/standard-chartered.svg': 2.53, '/logos/ufo-moviez.png': 2.08, '/logos/xlri.svg': 2.41, '/logos/yes-bank.svg': 5.86,
+};
+const logoScale = (mark: string) =>
+  [...logos.clients, ...logos.institutions, ...logos.employers].find((l) => l.mark === mark)?.scale;
+/** every approved engagement, as a logo that links to its entry on /engagements/ */
+export const workLogos: (ProofLogo & { cat: string })[] = dossiers.map((d) => ({
+  name: d.short, mark: d.logo, href: `/engagements/#${engSlug(d.short)}`, scale: logoScale(d.logo), cat: d.cat,
+}));
+export const clientLogos = workLogos.filter((l) => l.cat !== 'education');
+export const schoolLogos = workLogos.filter((l) => l.cat === 'education');

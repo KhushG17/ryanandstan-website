@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quote from '../components/Quote.astro';
 import ReadMore from '../components/ReadMore.astro';
-import { quotes } from '../data/site.ts';
+import { quotes, logos } from '../data/site.ts';
 
 const stages = [
   { title: 'Role definition', icon: 'identification-card', body: 'What the role must deliver, and what that asks of the person in it.', get: 'An agreed role brief' },
@@ -57,6 +58,12 @@ const when = [
     <a href="/contact/?topic=hiring" class="btn btn--primary">Discuss a role <Icon name="arrow-right" /></a>
     <a href="#funnel" class="btn btn--ghost">See the process</a>
   </PageHero>
+
+  <ProofStrip
+    label="Two decades of HR leadership at"
+    logos={logos.employers.filter((l) => l.mark).map((l) => ({ name: l.name, mark: l.mark!, scale: l.scale }))}
+    chips={[{ img: '/logos/xlri.svg', text: 'Ph.D. (EFPM)', sub: 'XLRI Jamshedpur' }]}
+  />
 
   <!-- ============ INTRO (old site wording) ============ -->
   <section class="section srintro">

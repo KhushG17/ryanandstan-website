@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import { site } from '../data/site.ts';
+import ProofStrip from '../components/ProofStrip.astro';
+import { site, workLogos } from '../data/site.ts';
 
 const topics = [
   { key: 'consulting', label: 'Consulting', icon: 'compass' },
@@ -32,6 +33,11 @@ const channels = [
     eyebrow="Contact"
     title="Let's start with a<br /><em>conversation</em>."
     lead="Tell us about the challenge. Dr. Patrick reads and answers every message."
+  />
+
+  <ProofStrip
+    label="Worked with"
+    logos={workLogos}
   />
 
   <section class="section contact">

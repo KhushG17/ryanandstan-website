@@ -3,11 +3,12 @@ import Base from '../layouts/Base.astro';
 import { ratio, ratioNum } from '../data/photos.ts';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quote from '../components/Quote.astro';
 import ReadMore from '../components/ReadMore.astro';
-import { approach, dossiers, employers, quotes } from '../data/site.ts';
+import { approach, dossiers, employers, quotes, clientLogos } from '../data/site.ts';
 
 // Problem picker: what we would look at, and what the work could involve.
 // Framed as an approach, never as a promised result.
@@ -166,6 +167,8 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
     <a href="#picker" class="btn btn--primary">Start with your challenge <Icon name="arrow-down" /></a>
     <a href="/contact/" class="btn btn--ghost">Talk to us</a>
   </PageHero>
+
+  <ProofStrip label="Clients" logos={clientLogos} more={{ label: 'All engagements', href: '/engagements/' }} />
 
   <!-- ============ INTRO (old site wording) ============ -->
   <section class="section cintro">

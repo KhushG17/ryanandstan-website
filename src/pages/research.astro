@@ -2,10 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quote from '../components/Quote.astro';
 import ReadMore from '../components/ReadMore.astro';
-import { papers, site, quotes } from '../data/site.ts';
+import { papers, site, quotes, publications } from '../data/site.ts';
 
 const [featured, ...rest] = papers;
 
@@ -29,6 +30,16 @@ const [featured, ...rest] = papers;
     <a href="#research-notes" class="btn btn--primary">Read the research notes <Icon name="arrow-down" /></a>
     <a href={site.scholar} target="_blank" rel="noopener" class="btn btn--ghost">Google Scholar profile</a>
   </PageHero>
+
+  <ProofStrip
+    label="Published research"
+    chips={[
+      { icon: 'article', text: '4 peer-reviewed papers', sub: 'Published by Emerald', href: '#research-notes' },
+      ...[...new Set(publications.map((p) => p.journal))].map((j) => ({ icon: 'book-open', text: j })),
+      { icon: 'graduation-cap', text: 'Google Scholar', href: site.scholar, ext: true },
+      { icon: 'book-open-text', text: 'ResearchGate', href: site.researchgate, ext: true },
+    ]}
+  />
 
   <!-- ============ WHY RESEARCH (old site wording) ============ -->
   <section class="section section--sand why">

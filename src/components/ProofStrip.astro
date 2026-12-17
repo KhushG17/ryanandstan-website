@@ -1,0 +1,126 @@
+---
+/**
+ * Credibility strip: a label, then logo tiles (in colour, on white) and/or credential chips.
+ * Sits directly under each page hero ("light"), and inside the home hero ("dark").
+ * Logos with an href link to the matching engagement on /engagements/.
+ */
+import Icon from './Icon.astro';
+import { logoAspect, type ProofLogo } from '../data/site.ts';
+
+interface Chip { text: string; sub?: string; icon?: string; img?: string; href?: string; ext?: boolean }
+interface Props {
+  label: string;
+  logos?: ProofLogo[];
+  chips?: Chip[];
+  more?: { label: string; href: string };
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { label, logos = [], chips = [], more, tone = 'light', class: cls } = Astro.props;
+// equal visual weight: wide logos get shorter, square ones taller (height ~ 1 / sqrt(aspect))
+const h = (l: ProofLogo) => {
+  const ar = l.ar ?? logoAspect[l.mark] ?? 3;
+  return Math.round(Math.min(34, Math.max(17, 30 / Math.sqrt(ar / 2.5))));
+};
+---
+
+<div class:list={['proof', `proof--${tone}`, cls]} role="group" aria-label={label}>
+  <div class:list={[tone === 'light' && 'container container--wide', 'proof__inner']}>
+    <span class="proof__label">{label}</span>
+    <ul class="proof__items">
+      {logos.map((l) => (
+        <li>
+          {l.href ? (
+            <a href={l.href} class="proof__logo" title={l.name}><img src={l.mark} alt={l.name} loading="lazy" style={`--h:${h(l)}px`} /></a>
+          ) : (
+            <span class="proof__logo" title={l.name}><img src={l.mark} alt={l.name} loading="lazy" style={`--h:${h(l)}px`} /></span>
+          )}
+        </li>
+      ))}
+      {chips.map((c) => {
+        const Tag = c.href ? 'a' : 'span';
+        return (
+          <li>
+            <Tag class="proof__chip" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}>
+              {c.img && <img src={c.img} alt="" class="proof__chip-img" loading="lazy" />}
+              {c.icon && !c.img && <span class="proof__chip-ic"><Icon name={c.icon} /></span>}
+              <span class="proof__chip-txt"><b>{c.text}</b>{c.sub && <small>{c.sub}</small>}</span>
+              {c.ext && <Icon name="arrow-up-right" class="proof__chip-ext" />}
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+    {more && <a href={more.href} class="proof__more">{more.label} <Icon name="arrow-right" /></a>}
+  </div>
+</div>
+
+<style>
+  .proof--light { background: var(--paper); border-bottom: 1px solid var(--line-paper); }
+  .proof__inner { display: flex; align-items: center; gap: 0.75rem 1.5rem; }
+  .proof--light .proof__inner { padding-block: 1.1rem; }
+  .proof__label {
+    flex: none; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey-500);
+  }
+  .proof__items { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; list-style: none; margin: 0; padding: 0; min-width: 0; }
+  .proof__more {
+    flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: var(--fs-xs); font-weight: 600; color: var(--blue); white-space: nowrap;
+  }
+  .proof__more :global(svg) { width: 1rem; height: 1rem; transition: transform 0.3s var(--ease); }
+  .proof__more:hover :global(svg) { transform: translateX(3px); }
+
+  /* logo tile: the logo in colour on white */
+  .proof__logo {
+    display: grid; place-items: center; height: 50px; min-width: 72px; padding: 0.4rem 0.8rem; overflow: hidden;
+    background: #fff; box-shadow: var(--ring); transition: box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .proof__logo img { display: block; height: var(--h, 26px); width: auto; max-width: 124px; object-fit: contain; }
+  a.proof__logo:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--blue), 0 10px 24px -14px rgba(0, 0, 0, 0.35); }
+
+  /* credential chip */
+  .proof__chip {
+    display: inline-flex; align-items: center; gap: 0.6rem; min-height: 46px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--sand); color: var(--ink); text-decoration: none; transition: box-shadow 0.3s var(--ease);
+  }
+  .proof__chip-img { width: 36px; height: 36px; object-fit: contain; background: #fff; padding: 3px; }
+  .proof__chip-ic { display: grid; place-items: center; width: 36px; height: 36px; background: #fff; color: var(--blue); }
+  .proof__chip-ic :global(svg) { width: 1.15rem; height: 1.15rem; }
+  .proof__chip-txt { white-space: nowrap; display: flex; flex-direction: column; line-height: 1.2; }
+  .proof__chip-txt b { font-size: 0.82rem; font-weight: 600; }
+  .proof__chip-txt small { font-size: 0.72rem; color: var(--grey-500); }
+  .proof__chip :global(.proof__chip-ext) { flex: none; width: 0.9rem; height: 0.9rem; color: var(--grey-500); }
+  a.proof__chip:hover { box-shadow: inset 0 0 0 1px var(--blue); }
+
+  /* dark: inside the home hero */
+  .proof--dark .proof__label { color: rgba(255, 255, 255, 0.75); }
+  .proof--dark .proof__logo { height: 44px; min-width: 60px; padding: 0.3rem 0.6rem; box-shadow: none; }
+  .proof--dark .proof__logo img { height: calc(var(--h, 26px) * 0.85); max-width: 106px; }
+  .proof--dark .proof__items { gap: 0.4rem; flex-wrap: nowrap; }
+  .proof--dark .proof__more { color: #fff; margin-left: 0; }
+  .proof--dark a.proof__logo:hover { box-shadow: 0 0 0 2px var(--blue-bright); }
+  .proof--dark .proof__inner { flex-wrap: nowrap; gap: 0.9rem; }
+  @media (max-width: 1240px) {
+    .proof--dark .proof__label { display: none; }
+    .proof--dark .proof__logo { height: 40px; min-width: 50px; padding: 0.25rem 0.5rem; }
+    .proof--dark .proof__logo img { height: calc(var(--h, 26px) * 0.74); max-width: 88px; }
+  }
+  @media (max-width: 560px) {
+    .proof--dark .proof__inner { flex-wrap: wrap; gap: 0.6rem 1rem; }
+    .proof--dark .proof__label { display: inline; }
+    .proof--dark .proof__items { order: 3; }
+  }
+
+  /* tablet and phone: the items scroll sideways in one row */
+  @media (max-width: 960px) {
+    .proof--light .proof__inner { flex-wrap: wrap; }
+    .proof--light .proof__label { width: 100%; }
+    .proof--light .proof__more { margin-left: 0; }
+    .proof__items {
+      flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+      width: 100%; padding-bottom: 2px;
+    }
+    .proof__items::-webkit-scrollbar { display: none; }
+    .proof__items > li { flex: none; scroll-snap-align: start; }
+  }
+</style>
