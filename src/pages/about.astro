@@ -144,10 +144,9 @@ const partnerRoles = [
   <section class="section section--sand partner" id="partner">
     <div class="container container--wide partner__grid">
       <figure class="partner__photo" data-reveal>
-        <div class="partner__frame photo-frame" style={`aspect-ratio:${ratio('/photos/with-prof-ram-charan.jpeg')}`}>
-          <img src="/photos/with-prof-ram-charan.jpeg" alt="Dr. Warren Stanley Patrick with Prof. Ram Charan" loading="lazy" style="object-position:24% 30%" />
+        <div class="partner__frame photo-frame" style={`aspect-ratio:${ratio('/brand/warren-portrait-office.jpg')}`}>
+          <img src="/brand/warren-portrait-office.jpg" alt="Dr. Warren Stanley Patrick" loading="lazy" style="object-position:50% 30%" />
         </div>
-        <figcaption>Co-facilitating a workshop for the top 100 leaders at YES BANK with Prof. Ram Charan</figcaption>
       </figure>
       <div class="partner__body">
         <div data-reveal>
@@ -350,7 +349,7 @@ const partnerRoles = [
   .intro__text { margin: 1.5rem auto 0; max-width: 38ch; font-size: clamp(1.35rem, 1rem + 1.6vw, 2.1rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.35; }
   .js .intro__text { opacity: 0; }
   .intro__text :global(.fill-word) { will-change: opacity; }
-  .partner__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .partner__grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
   /* the photo stays in view while the text (and an opened Read more) scrolls past */
   .partner__photo { position: sticky; top: 110px; margin: 0; }
   .partner__frame img { object-fit: cover; }
@@ -458,7 +457,7 @@ const partnerRoles = [
 
   @media (max-width: 960px) {
     .partner__grid { grid-template-columns: 1fr; }
-    .partner__photo { position: static; max-width: 640px; }
+    .partner__photo { position: static; max-width: 420px; }
     .awards { grid-template-columns: 1fr 1fr; }
     .threads__line { left: 1.6rem; }
     .thread, .thread--flip { grid-template-columns: 1fr; gap: 1.25rem; padding-left: 4rem; }

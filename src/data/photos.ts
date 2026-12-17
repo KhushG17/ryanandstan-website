@@ -22,6 +22,8 @@ export const photoSize: Record<string, { w: number; h: number }> = {
   '/photos/iim-raipur-emba-batch.jpeg': { w: 1600, h: 1200 },
   '/photos/iim-raipur-emba-selfie.jpeg': { w: 1600, h: 1200 },
   '/photos/mdi-gurugram-executive-batch.jpeg': { w: 1600, h: 1189 },
+  '/photos/great-lakes-mba-cohort.jpeg': { w: 1600, h: 1200 },
+  '/brand/warren-portrait-office.jpg': { w: 900, h: 1200 },
   '/milestones/teaching-classroom.jpeg': { w: 390, h: 740 },
   '/milestones/xlri-phd-graduation.jpeg': { w: 720, h: 720 },
 };
