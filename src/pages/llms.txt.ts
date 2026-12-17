@@ -21,7 +21,7 @@ export const GET: APIRoute = ({ site: base }) => {
     ...[...consulting, ...academics, ...complementary].map((s) => `- [${s.title}](${url(s.href)}): ${s.body}`),
     '',
     '## Selected engagements',
-    ...[...engagements.corporate, ...engagements.academic].map((e) => `- ${e.name}: ${e.nature}`),
+    ...[...engagements.corporate, ...engagements.academic].map((e: { name: string; nature?: string }) => (e.nature ? `- ${e.name}: ${e.nature}` : `- ${e.name}`)),
     '',
     '## Peer-reviewed research (Emerald)',
     ...papers.map((p) => `- ${p.authors} (${p.year}). ${p.title}. ${p.journal}. ${p.doi}`),

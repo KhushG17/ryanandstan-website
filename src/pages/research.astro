@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import ReadMore from '../components/ReadMore.astro';
 import PageHero from '../components/PageHero.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Quote from '../components/Quote.astro';
-import ReadMore from '../components/ReadMore.astro';
 import { papers, site, quotes } from '../data/site.ts';
 
 const [featured, ...rest] = papers;
@@ -50,22 +50,24 @@ const [featured, ...rest] = papers;
       <div class="why__body" data-reveal>
         <ReadMore>
           <p>
-            At Ryan and Stan, research is a strenuous and devoted attempt, done through an interactive
-            process, where we exert deliberate effort and take responsibility for its success by leading all
-            stakeholders in the process. Doing research is essentially like solving a puzzle, which has rules
-            and generally has predetermined solutions.
-          </p>
+          At Ryan and Stan, research is a strenuous and devoted attempt, done through an interactive
+          process, where we exert deliberate effort and take responsibility for its success by leading all
+          stakeholders in the process. Doing research is essentially like solving a puzzle, which has rules
+          and generally has predetermined solutions.
+        </p>
           <Fragment slot="more">
-            <h3 class="why__q">So why do research?</h3>
-            <p>
-              Because, as Max Planck observed, new scientific truths do not triumph by convincing opponents and
-              making them see the light, but rather by transitioning to a new paradigm, because opponents
-              eventually die and a new generation grows up that is familiar with it.
-            </p>
-            <p>
-              Our conclusions, though sometimes oblique and contradictory, can be read as pleas for more balance
-              in weighing the theoretical versus empirical sides of research.
-            </p>
+            <aside class="whycard">
+              <h3 class="why__q"><Icon name="question" /> So why do research?</h3>
+              <p>
+                Because, as Max Planck observed, new scientific truths do not triumph by convincing opponents and
+                making them see the light, but rather by transitioning to a new paradigm, because opponents
+                eventually die and a new generation grows up that is familiar with it.
+              </p>
+              <p>
+                Our conclusions, though sometimes oblique and contradictory, can be read as pleas for more balance
+                in weighing the theoretical versus empirical sides of research.
+              </p>
+            </aside>
           </Fragment>
         </ReadMore>
       </div>
@@ -121,7 +123,10 @@ const [featured, ...rest] = papers;
 <style>
   .why__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: start; }
   .why__body { color: var(--grey-700); font-size: var(--fs-lead); line-height: 1.65; }
-  .why__q { font-size: 1.25rem; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.75rem; }
+  .whycard { margin-top: 0.25rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); background: var(--paper); border-top: 3px solid var(--blue); font-size: var(--fs-sm); }
+  .whycard p + p { margin-top: 0.8rem; }
+  .why__q { display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.75rem; }
+  .why__q :global(svg) { width: 1.3rem; height: 1.3rem; color: var(--blue); }
   @media (max-width: 960px) { .why__grid { grid-template-columns: 1fr; } }
   @media (max-width: 560px) { .why__body { font-size: 1rem; } }
 

@@ -110,7 +110,8 @@ export const approach = [
   { step: 'Review', body: 'A clear look at what changed, what did not, and what should happen next.' },
 ];
 
-// Approved list only (Coursera and ELSA added 17 Dec 2026 after the client review). Never add Corona Remedies.
+// Approved list only (Coursera and ELSA added 17 Dec 2026 after the client review; Maruti Suzuki, DENSO and
+// NLC India added from the client's email of 17 Dec 2026). Never add Corona Remedies.
 // Do not describe UFO Moviez's EBITDA ambition as a result.
 export const engagements = {
   corporate: [
@@ -120,6 +121,9 @@ export const engagements = {
     { name: 'Mahindra Finance', nature: 'Leadership and management development' },
     { name: 'Coursera', nature: 'Leadership and strategy interventions' },
     { name: 'ELSA', nature: 'Strategic advisory' },
+    { name: 'NLC India', nature: 'Interviewing skills workshop' },
+    { name: 'Maruti Suzuki' },
+    { name: 'DENSO' },
   ],
   academic: [
     { name: 'IMT Ghaziabad', nature: 'MBA and PGDM teaching, curriculum development and research' },
@@ -200,7 +204,7 @@ export const dossiers = [
     sector: 'Media and entertainment',
     nature: 'Strategic leadership workshop',
     scope:
-      "Worked with senior leadership and CXOs on business strategy, leadership effectiveness and organisational priorities, set against the company's growth ambitions.",
+      "A one-day strategy workshop (November 2023) with senior leadership and CXOs on business strategy, leadership effectiveness and organisational priorities, set against the company's growth ambitions.",
     icon: 'film-strip',
     photo: { src: '/photos/ufo-moviez-cxo-strategy-meet.jpeg', pos: '45% 40%', caption: 'Strategy meet for CXOs' },
   },
@@ -227,15 +231,26 @@ export const dossiers = [
     icon: 'bank',
     photo: { src: '/photos/cbdt-batch-5.jpeg', pos: '47% 40%', caption: 'Additional and Deputy Commissioners, IRS, Mid-Career Training Programme' },
   },
+  // NLC India added from the client's email of 17 Dec 2026; scope from his CV (Interviewing Skills, 4 days).
+  {
+    name: 'NLC India Limited',
+    short: 'NLC India',
+    logo: '/logos/nlc-india.png',
+    cat: 'government',
+    sector: 'Public sector, energy',
+    nature: 'Interviewing skills workshop',
+    scope: 'A four-day interviewing skills workshop for NLC India Limited (formerly Neyveli Lignite Corporation Limited).',
+    icon: 'lightning',
+  },
   {
     name: 'Mahindra Finance',
     short: 'Mahindra Finance',
-    logo: '/logos/mahindra-finance.webp',
+    logo: '/logos/mahindra-finance.png',
     cat: 'corporate',
     sector: 'Financial services',
     nature: 'Leadership development workshop',
     scope:
-      "A leadership workshop for Chairman's Club members, focused on leadership capabilities and professional effectiveness.",
+      "A three-day leadership workshop (September 2024) for Chairman's Club members, focused on leadership capabilities and professional effectiveness.",
     icon: 'chart-line-up',
     photo: { src: '/photos/mahindra-finance-chairmans-club.jpeg', pos: '48% 35%', caption: "Chairman's Club workshop" },
   },
@@ -372,9 +387,12 @@ export const logos: Record<'employers' | 'clients' | 'institutions', LogoItem[]>
     { name: 'UFO Moviez', mark: '/logos/ufo-moviez.png', permitted: true },
     { name: 'Better Cotton', mark: '/logos/better-cotton.svg', permitted: true },
     { name: 'Central Board of Direct Taxes', short: 'CBDT', mark: '/logos/cbdt.png', permitted: true },
-    { name: 'Mahindra Finance', mark: '/logos/mahindra-finance.webp', permitted: true },
+    { name: 'Mahindra Finance', mark: '/logos/mahindra-finance.png', permitted: true },
     { name: 'Coursera', mark: '/logos/coursera.png', permitted: true },
     { name: 'ELSA', mark: '/logos/elsa.png', permitted: true },
+    { name: 'Maruti Suzuki India Limited', short: 'Maruti Suzuki', mark: '/logos/maruti-suzuki.png', permitted: true },
+    { name: 'DENSO', mark: '/logos/denso.png', permitted: true },
+    { name: 'NLC India Limited', short: 'NLC India', mark: '/logos/nlc-india.png', permitted: true },
   ],
   institutions: [
     { name: 'IMT Ghaziabad', mark: '/logos/imt-ghaziabad-cropped.png', permitted: true, scale: 1.4 },
@@ -451,7 +469,7 @@ export type ProofLogo = { name: string; mark: string; href?: string; scale?: num
 export const logoAspect: Record<string, number> = {
   '/logos/better-cotton.svg': 2.32, '/logos/cbdt.png': 1.46, '/logos/coursera.png': 6.96, '/logos/edelweiss-dark.png': 4,
   '/logos/elsa.png': 2.82, '/logos/hsbc.svg': 3.7, '/logos/icici-bank.png': 4.97, '/logos/iim-raipur.png': 4.52,
-  '/logos/imt-ghaziabad-cropped.png': 2.92, '/logos/mahindra-finance.webp': 6.84, '/logos/mdi-gurugram.png': 5.96,
+  '/logos/imt-ghaziabad-cropped.png': 2.92, '/logos/mahindra-finance.png': 3.21, '/logos/maruti-suzuki.png': 5.26, '/logos/denso.png': 5.22, '/logos/nlc-india.png': 1, '/logos/mdi-gurugram.png': 5.96,
   '/logos/standard-chartered.svg': 2.53, '/logos/ufo-moviez.png': 2.08, '/logos/xlri.svg': 2.41, '/logos/yes-bank.svg': 5.86,
 };
 const logoScale = (mark: string) =>
@@ -460,5 +478,10 @@ const logoScale = (mark: string) =>
 export const workLogos: (ProofLogo & { cat: string })[] = dossiers.map((d) => ({
   name: d.short, mark: d.logo, href: `/engagements/#${engSlug(d.short)}`, scale: logoScale(d.logo), cat: d.cat,
 }));
-export const clientLogos = workLogos.filter((l) => l.cat !== 'education');
+// clients the client listed without an engagement write-up (17 Dec 2026): logo only, no link
+export const logoOnlyClients: ProofLogo[] = [
+  { name: 'Maruti Suzuki', mark: '/logos/maruti-suzuki.png' },
+  { name: 'DENSO', mark: '/logos/denso.png' },
+];
+export const clientLogos: ProofLogo[] = [...workLogos.filter((l) => l.cat !== 'education'), ...logoOnlyClients];
 export const schoolLogos = workLogos.filter((l) => l.cat === 'education');

@@ -52,11 +52,24 @@ const threads = [
 ];
 
 const credentialList = [
-  { icon: 'graduation-cap', title: 'Ph.D. (EFPM)', where: 'XLRI Jamshedpur' },
+  { icon: 'graduation-cap', title: 'Ph.D. (EFPM)', where: 'XLRI Jamshedpur, 2020 to 2024' },
+  { icon: 'presentation-chart', title: 'PGDMM', where: 'IMM, New Delhi' },
   { icon: 'function', title: 'BA (Hons) Mathematics', where: "St. Stephen's College, University of Delhi" },
-  { icon: 'presentation-chart', title: 'Postgraduate Diploma', where: 'Marketing Management' },
+  { icon: 'trophy', title: "Students' Choice Best Faculty Award", where: 'MDI Gurugram, March 2024' },
   { icon: 'article', title: 'Peer-reviewed research', where: 'Four papers published by Emerald' },
   ...(verified.icfAcc ? [{ icon: 'seal-check', badge: '/brand/icf-acc-badge.png', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
+];
+
+// Career, from his CV (October 2024)
+const career = [
+  { years: '2003 to 2008', role: 'Head, Service Training', org: 'Standard Chartered Bank', mark: '/logos/standard-chartered.svg' },
+  { years: '2008 to 2012', role: 'SVP and Head of Learning, India', org: 'HSBC', mark: '/logos/hsbc.svg' },
+  { years: '2012 to 2013', role: 'Group Head, Learning and Development', org: 'Edelweiss', mark: '/logos/edelweiss-dark.png' },
+  { years: '2013 to 2018', role: 'Chief Learning Officer', org: 'YES BANK', mark: '/logos/yes-bank.svg', note: 'Learning, leadership development and talent management for 21,000+ employees' },
+  { years: '2018 to 2019', role: 'EVP and Head, Strategic HR', org: 'Edelweiss Global Wealth and Asset Management', mark: '/logos/edelweiss-dark.png' },
+  { years: '2019', role: 'Head, Learning and Development', org: 'ICICI Bank', mark: '/logos/icici-bank.png', note: 'Learning for 1,05,000 employees' },
+  { years: '2020 onwards', role: 'Partner', org: 'Ryan and Stan Partners LLP' },
+  { years: '2024 onwards', role: 'Adjunct Associate Professor (HRM)', org: 'IMT Ghaziabad', mark: '/logos/imt-ghaziabad-cropped.png' },
 ];
 
 const values = [
@@ -172,25 +185,46 @@ const partnerRoles = [
                   in Delhi, hardened in the corporate world and softened once more by academics; psychoanalysed,
                   naturalised, denatured; in short, an Indian corporate professional turned entrepreneur.
                 </p>
+              <ul class="roles">
+                {partnerRoles.map((r) => (
+                  <li class="role">
+                    <span class="role__ic"><Icon name={r.icon} /></span>
+                    <strong class="role__k">As {r.k}</strong>
+                    <p>{r.body}</p>
+                    {r.href && <a href={r.href} class="role__link">{r.link} <Icon name="arrow-right" /></a>}
+                  </li>
+                ))}
+              </ul>
               </Fragment>
             </ReadMore>
           </div>
         </div>
-        <ul class="roles" data-reveal-group>
-          {partnerRoles.map((r) => (
-            <li class="role" data-reveal-item>
-              <span class="role__ic"><Icon name={r.icon} /></span>
-              <strong class="role__k">As {r.k}</strong>
-              <p>{r.body}</p>
-              {r.href && <a href={r.href} class="role__link">{r.link} <Icon name="arrow-right" /></a>}
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
   </section>
 
   <Quote text={quotes.about.text} author={quotes.about.author} />
+
+  <!-- ============ CAREER (from the CV) ============ -->
+  <section class="section career">
+    <div class="container container--wide">
+      <div class="sec-head">
+        <span class="eyebrow" data-reveal>Career</span>
+        <h2 data-split>Two decades of leading learning and HR.</h2>
+      </div>
+      <ol class="career__list" data-reveal-group>
+        {career.map((c) => (
+          <li class="career__item" data-reveal-item>
+            <span class="career__years">{c.years}</span>
+            <strong class="career__role">{c.role}</strong>
+            <span class="career__org">{c.org}</span>
+            {c.note && <span class="career__note">{c.note}</span>}
+            {c.mark && <img class="career__logo" src={c.mark} alt="" loading="lazy" />}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
 
   <!-- ============ FOUR THREADS ============ -->
   <section class="section section--sand">
@@ -368,6 +402,23 @@ const partnerRoles = [
   .role__link { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--fs-xs); font-weight: 600; color: var(--blue); }
   .role__link :global(svg) { width: 0.95rem; height: 0.95rem; transition: transform 0.3s var(--ease); }
   .role__link:hover :global(svg) { transform: translateX(3px); }
+
+  /* ---------- CAREER ---------- */
+  .career__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.25rem 1.5rem; }
+  .career__item { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding-top: 1.1rem; border-top: 2px solid var(--line-paper); }
+  .career__item::before { content: ''; position: absolute; top: -6px; left: 0; width: 10px; height: 10px; background: var(--blue); }
+  .career__years { font-size: var(--fs-xs); font-weight: 600; color: var(--blue); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+  .career__role { font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.02em; color: var(--ink); }
+  .career__org { font-size: var(--fs-sm); color: var(--grey-700); }
+  .career__note { font-size: var(--fs-xs); color: var(--grey-500); line-height: 1.45; }
+  .career__logo { margin-top: auto; padding-top: 0.75rem; height: 2.6rem; width: auto; max-width: 9.5rem; object-fit: contain; object-position: left center; }
+  @media (max-width: 960px) { .career__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .career__list { grid-template-columns: 1fr; gap: 0; border-left: 2px solid var(--line-paper); margin-left: 0.3rem; }
+    .career__item { border-top: 0; padding: 0 0 1.4rem 1.2rem; }
+    .career__item::before { top: 0.2rem; left: -6px; }
+    .career__logo { height: 1.7rem; padding-top: 0.5rem; }
+  }
 
   /* ---------- RECOGNITION ---------- */
   .awards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }

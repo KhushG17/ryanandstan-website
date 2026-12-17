@@ -16,7 +16,9 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 
 // play when an element scrolls into view from either direction, rewind once it is fully off-screen,
 // so animations replay scrolling down and scrolling back up
-const BOTH_WAYS = 'restart reset restart reset';
+// touch screens: play once and stay, so fast flick-scrolling never blanks content out and back in
+const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+const BOTH_WAYS = isTouch ? 'play none none none' : 'restart reset restart reset';
 // sticky elements stay on screen while their container scrolls, so time them to the container,
 // not to their starting position (otherwise they reset while still visible)
 const scope = (el: Element): Element => {
@@ -221,7 +223,7 @@ function initProcess() {
     gsap.set(fills, { scaleX: 0 });
 
     const off = () => steps.forEach((s) => s.classList.remove('is-on'));
-    const tl = gsap.timeline({ scrollTrigger: { ...both(list, 'top 80%'), onLeave: off, onLeaveBack: off } });
+    const tl = gsap.timeline({ scrollTrigger: isTouch ? { ...both(list, 'top 80%') } : { ...both(list, 'top 80%'), onLeave: off, onLeaveBack: off } });
     tl.to(steps, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.12, clearProps: 'transform' });
     steps.forEach((step, i) => {
       tl.call(() => step.classList.add('is-on'), undefined, i === 0 ? '-=0.35' : '>');
@@ -255,8 +257,9 @@ function initSequences() {
       end: 'bottom top',
       onEnter: play,
       onEnterBack: play,
-      onLeave: reset,
-      onLeaveBack: reset,
+      onLeave: isTouch ? undefined : reset,
+      onLeaveBack: isTouch ? undefined : reset,
+      once: isTouch,
     });
   });
 }
