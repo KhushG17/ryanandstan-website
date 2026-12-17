@@ -10,13 +10,13 @@ const [featured, ...rest] = papers;
 ---
 
 <Base
-  title="Insights"
+  title="Research"
   description="Plain-English notes on peer-reviewed research about why people stay with organisations, with a link to every original paper."
 >
   <PageHero
     variant="plain"
-    crumb="Insights"
-    eyebrow="Insights"
+    crumb="Research"
+    eyebrow="Research"
     title="Evidence, written for<br /><em>practitioners</em>."
     lead="Plain-English notes on our peer-reviewed research, each linked to the original."
   >
@@ -73,7 +73,7 @@ const [featured, ...rest] = papers;
 
   .feature {
     position: relative; display: grid; grid-template-columns: 0.85fr 1.15fr; overflow: hidden;
-    border-radius: var(--radius-xl); background: var(--sand);
+    border-radius: 0; background: var(--sand);
   }
   .feature__art { position: relative; min-height: 340px; background: var(--blue-deep); overflow: hidden; }
   .feature__year { position: absolute; left: 1.5rem; bottom: 0.5rem; font-size: clamp(5rem, 3rem + 7vw, 9rem); font-weight: 700; letter-spacing: -0.07em; line-height: 0.85; color: var(--blue-bright); }
@@ -96,7 +96,7 @@ const [featured, ...rest] = papers;
 
   .notes { margin-top: 1.1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
   .note {
-    position: relative; display: flex; flex-direction: column; padding: 1.5rem; border-radius: var(--radius-lg);
+    position: relative; display: flex; flex-direction: column; padding: 1.5rem; border-radius: 0;
     background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
   }
   .note:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }

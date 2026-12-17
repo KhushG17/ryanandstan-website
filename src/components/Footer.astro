@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
         <div class="footer__col">
           <h4 class="footer__h">Practice</h4>
           <ul>
-            {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            {nav.flatMap((item) => [item, ...(item.children ?? []).filter((c) => c.href !== item.href)]).map((item) => <li><a href={item.href}>{item.label}</a></li>)}
             <li><a href="/engagements/">Engagements</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>

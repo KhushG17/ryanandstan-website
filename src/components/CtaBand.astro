@@ -10,7 +10,7 @@ interface Props {
 }
 const {
   title = "Let's start with a conversation.",
-  sub = 'Capacity is about four consulting days a month, so every engagement gets full attention.',
+  sub,
   label = 'Get in touch',
   href = '/contact/',
 } = Astro.props;
@@ -23,7 +23,7 @@ const {
       <div class="cta__grid" aria-hidden="true"></div>
       <div class="cta__inner">
         <h2 class="cta__title" data-split>{title}</h2>
-        <p class="cta__sub" data-reveal data-reveal-delay="0.1">{sub}</p>
+        {sub && <p class="cta__sub" data-reveal data-reveal-delay="0.1">{sub}</p>}
         <div class="cta__actions" data-reveal data-reveal-delay="0.2">
           <a href={href} class="btn btn--light">{label} <Icon name="arrow-right" /></a>
           <a href={`mailto:${site.email}`} class="cta__mail"><Icon name="envelope-simple" /> {site.email}</a>
@@ -36,7 +36,7 @@ const {
 <style>
   .cta { padding-block: clamp(3.5rem, 7vw, 6.5rem); border-top: 1px solid var(--line-paper); }
   .cta__panel {
-    position: relative; overflow: hidden; border-radius: clamp(1.25rem, 3vw, 2rem);
+    position: relative; overflow: hidden; border-radius: 0;
     background: var(--blue-deep); color: #fff; text-align: center;
     padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
   }

@@ -117,7 +117,7 @@ const crumbSchema = {
   .phero {
     position: relative; overflow: hidden;
     margin: clamp(0.5rem, 1.2vw, 1rem);
-    border-radius: clamp(1rem, 2vw, 1.75rem);
+    border-radius: 0;
   }
   .phero__inner {
     position: relative; z-index: 1;
@@ -140,7 +140,7 @@ const crumbSchema = {
   .phero__facts { display: grid; gap: 0.6rem; min-width: 230px; }
   .phero__fact {
     display: flex; align-items: baseline; gap: 0.75rem; padding: 0.85rem 1.1rem;
-    border-radius: var(--radius); background: rgba(10, 24, 33, 0.5); backdrop-filter: blur(14px);
+    border-radius: 0; background: rgba(10, 24, 33, 0.5); backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.16);
   }
   .phero__fact-v { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #fff; white-space: nowrap; }
@@ -192,7 +192,7 @@ const crumbSchema = {
   .phero__portrait { position: relative; justify-self: end; width: min(100%, 460px); }
   .phero__portrait > img {
     position: relative; z-index: 1; width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover;
-    border-radius: clamp(1rem, 2vw, 1.5rem); box-shadow: var(--shadow-md);
+    border-radius: 0; box-shadow: var(--shadow-md);
   }
   .phero__ring {
     position: absolute; inset: -6% -6% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%;
@@ -204,7 +204,7 @@ const crumbSchema = {
     position: absolute; z-index: 2; left: -1.5rem; bottom: 1.5rem;
     display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.1rem;
     background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px);
-    border-radius: var(--radius); box-shadow: var(--ring), var(--shadow-md);
+    border-radius: 0; box-shadow: var(--ring), var(--shadow-md);
   }
   .phero__card-ic { color: var(--blue); display: inline-flex; }
   .phero__card-ic :global(svg) { width: 1.6rem; height: 1.6rem; }
@@ -238,7 +238,7 @@ const crumbSchema = {
      split  -> shorter portrait, no decorative ring
      facts  -> an open, divided row instead of cramped boxes */
   @media (max-width: 560px) {
-    .phero { margin: 0.5rem; border-radius: 1.1rem; }
+    .phero { margin: 0.5rem; border-radius: 0; }
 
     .phero--photo { display: block; min-height: 0; }
     .phero--photo .phero__media { position: relative; inset: auto; height: 13.5rem; }

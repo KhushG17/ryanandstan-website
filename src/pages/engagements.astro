@@ -25,7 +25,7 @@ const catLabel: Record<string, string> = { corporate: 'Corporate', government: '
     title="The work, described<br /><em>plainly</em>."
     lead="The context and the work, described plainly. No testimonials or unverified results."
     facts={[
-      { value: '4', label: 'consulting clients' },
+      { value: '6', label: 'consulting clients' },
       { value: '3', label: 'business schools' },
       { value: '1', label: 'central government body' },
     ]}
@@ -97,14 +97,14 @@ const catLabel: Record<string, string> = { corporate: 'Corporate', government: '
   .dossiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
   .dossier {
     position: relative; display: flex; flex-direction: column; padding: clamp(1.35rem, 2.5vw, 1.85rem);
-    border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    border-radius: 0; background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
   }
   .dossier[hidden] { display: none; }
-  .dossier::before { content: ''; position: absolute; left: 1.5rem; right: 1.5rem; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--blue); transform: scaleX(0.15); transform-origin: left; transition: transform 0.6s var(--ease); }
+  .dossier::before { content: ''; position: absolute; left: 1.5rem; right: 1.5rem; top: 0; height: 3px; border-radius: 0; background: var(--blue); transform: scaleX(0.15); transform-origin: left; transition: transform 0.6s var(--ease); }
   .dossier:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
   .dossier:hover::before { transform: scaleX(1); }
   .dossier__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
-  .dossier__logo { display: flex; align-items: center; height: 3.2rem; padding: 0.5rem 0.8rem; background: var(--paper); border-radius: 0.75rem; }
+  .dossier__logo { display: flex; align-items: center; height: 3.2rem; padding: 0.5rem 0.8rem; background: var(--paper); border-radius: 0; }
   .dossier__logo img { height: 100%; width: auto; max-width: 150px; object-fit: contain; }
   .dossier__code { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; color: var(--grey-500); font-variant-numeric: tabular-nums; }
   .dossier__name { margin-top: 1.4rem; font-size: 1.35rem; letter-spacing: -0.03em; line-height: 1.15; }
@@ -114,7 +114,7 @@ const catLabel: Record<string, string> = { corporate: 'Corporate', government: '
   .dossier__foot { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
   .dossier__sector { font-size: var(--fs-xs); color: var(--grey-500); }
 
-  .policy { margin-top: clamp(2rem, 5vw, 3.5rem); display: flex; gap: 1.1rem; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius-xl); border: 1px solid var(--line); max-width: 860px; margin-inline: auto; }
+  .policy { margin-top: clamp(2rem, 5vw, 3.5rem); display: flex; gap: 1.1rem; align-items: flex-start; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 0; border: 1px solid var(--line); max-width: 860px; margin-inline: auto; }
   .policy h2 { font-size: 1.25rem; letter-spacing: -0.025em; }
   .policy p { margin-top: 0.4rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.6; }
 

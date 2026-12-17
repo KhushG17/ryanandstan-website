@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import CtaBand from '../components/CtaBand.astro';
 import {
-  site, credentials, race, courses, approach, publications, logos,
+  site, credentials, race, courseAreas, approach, publications, logos,
 } from '../data/site.ts';
 
 const approachIcons = ['magnifying-glass', 'chart-line-up', 'pen-nib', 'arrows-clockwise'];
@@ -235,12 +235,18 @@ const stripPhotos = [
 
       <div class="education__grid">
         <ul class="courses" data-reveal-group>
-          {courses.map((c) => (
+          {courseAreas.slice(0, 5).map((c) => (
             <li class="course" data-reveal-item>
               <span class="course__ic"><Icon name={c.icon} /></span>
               <span class="course__title">{c.title}</span>
             </li>
           ))}
+          <li data-reveal-item>
+            <a href="/academics/#courses" class="course course--all">
+              <span class="course__count">{courseAreas.length}</span>
+              <span class="course__title">See all {courseAreas.length} courses <Icon name="arrow-right" /></span>
+            </a>
+          </li>
         </ul>
 
         <figure class="education__photo" data-reveal>
@@ -259,7 +265,7 @@ const stripPhotos = [
         </div>
         <div class="emeta" data-reveal-item>
           <span class="emeta__ic"><Icon name="books" /></span>
-          <div><strong>Case-based</strong><span class="muted">real decisions, not theory</span></div>
+          <div><strong>{courseAreas.length} full courses</strong><span class="muted">30 hours each</span></div>
         </div>
         <div class="emeta" data-reveal-item>
           <span class="emeta__ic"><Icon name="student" /></span>
@@ -363,7 +369,7 @@ const stripPhotos = [
   .hero {
     position: relative; color: #fff; overflow: hidden;
     margin: clamp(0.5rem, 1.2vw, 1rem);
-    border-radius: clamp(1rem, 2vw, 1.75rem);
+    border-radius: 0;
     min-height: clamp(520px, 80vh, 740px);
     display: flex; align-items: flex-end;
     background: var(--blue-deep);
@@ -407,7 +413,7 @@ const stripPhotos = [
     grid-column: 2; align-self: end; max-width: 280px;
     display: flex; align-items: center; gap: 0.8rem;
     background: rgba(10, 24, 33, 0.55); backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.18); border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0;
     padding: 1rem 1.25rem; box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.8);
   }
   .hero__card-ic { color: var(--blue-bright); display: inline-flex; flex-shrink: 0; }
@@ -428,7 +434,7 @@ const stripPhotos = [
   }
   .marquee__item:hover { color: var(--ink); }
   .marquee__logo {
-    height: 100%; width: auto; object-fit: contain; filter: grayscale(1); opacity: 0.55;
+    height: 100%; width: auto; object-fit: contain;
     transform: scale(var(--logo-scale, 1)); transform-origin: center;
   }
   .marquee__item:hover .marquee__logo { filter: grayscale(0); opacity: 1; }
@@ -475,7 +481,7 @@ const stripPhotos = [
   .strip::-webkit-scrollbar { display: none; }
   .strip__item {
     position: relative; scroll-snap-align: start; border: 0; padding: 0; background: none;
-    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); cursor: zoom-in;
+    border-radius: 0; overflow: hidden; box-shadow: var(--shadow-sm); cursor: zoom-in;
   }
   .strip__item img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
   .strip__item:hover img { transform: scale(1.05); }
@@ -522,7 +528,7 @@ const stripPhotos = [
     will-change: opacity, transform;
   }
   .tabs__panel[data-active='true'] { opacity: 1; pointer-events: auto; transform: none; z-index: 1; }
-  .tabs__media { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); aspect-ratio: 5 / 4; }
+  .tabs__media { border-radius: 0; overflow: hidden; box-shadow: var(--shadow-md); aspect-ratio: 5 / 4; }
   .tabs__media img {
     width: 100%; height: 100%; object-fit: cover; display: block;
     filter: saturate(1.12) contrast(1.05) brightness(1.03);
@@ -533,8 +539,8 @@ const stripPhotos = [
 
   /* ---------- EDUCATION META ---------- */
   .education__meta { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .emeta { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.25rem; border-top: 2px solid var(--blue); background: var(--sand); border-radius: 0 0 var(--radius) var(--radius); }
-  .emeta__ic { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; background: var(--paper); color: var(--blue); flex-shrink: 0; }
+  .emeta { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.25rem; border-top: 2px solid var(--blue); background: var(--sand); border-radius: 0; }
+  .emeta__ic { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0; background: var(--paper); color: var(--blue); flex-shrink: 0; }
   .emeta__ic :global(svg) { width: 1.3rem; height: 1.3rem; }
   .emeta strong { display: block; font-weight: 600; font-size: var(--fs-sm); letter-spacing: -0.01em; }
   .emeta span.muted { font-size: var(--fs-xs); }
@@ -549,14 +555,19 @@ const stripPhotos = [
   /* ---------- EDUCATION ---------- */
   .education__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: stretch; }
   .courses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-content: start; }
-  .course { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.25rem; background: var(--paper); border: 1px solid var(--line-paper); border-radius: var(--radius); box-shadow: var(--shadow-sm); transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
+  .course { display: flex; align-items: center; gap: 0.9rem; padding: 1.1rem 1.25rem; background: var(--paper); border: 1px solid var(--line-paper); border-radius: 0; box-shadow: var(--shadow-sm); transition: transform 0.4s var(--ease), border-color 0.4s var(--ease); }
   .course:hover { transform: translateY(-3px); border-color: var(--blue); }
-  .course__ic { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0.7rem; background: var(--blue-tint); color: var(--blue); flex-shrink: 0; }
+  .course--all { height: 100%; background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+  .course--all:hover { border-color: var(--blue-bright); }
+  .course--all .course__title { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
+  .course--all .course__title :global(svg) { width: 1rem; height: 1rem; }
+  .course__count { font-size: 1.9rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--blue-bright); }
+  .course__ic { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 0; background: var(--blue-tint); color: var(--blue); flex-shrink: 0; }
   .course__ic :global(svg) { width: 1.3rem; height: 1.3rem; }
   .course__title { font-weight: 500; font-size: var(--fs-sm); letter-spacing: -0.01em; line-height: 1.25; }
-  .education__photo { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); min-height: 280px; }
+  .education__photo { position: relative; border-radius: 0; overflow: hidden; box-shadow: var(--shadow-md); min-height: 280px; }
   .education__photo img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-  .education__photo figcaption { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; background: color-mix(in srgb, var(--ink) 80%, transparent); backdrop-filter: blur(6px); color: #fff; padding: 0.55rem 1rem; border-radius: var(--radius-pill); font-size: var(--fs-xs); }
+  .education__photo figcaption { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; background: color-mix(in srgb, var(--ink) 80%, transparent); backdrop-filter: blur(6px); color: #fff; padding: 0.55rem 1rem; border-radius: 0; font-size: var(--fs-xs); }
   .education__photo :global(svg) { width: 1.1rem; height: 1.1rem; }
 
   /* ---------- RESEARCH ---------- */
@@ -609,7 +620,7 @@ const stripPhotos = [
 
     /* hero: the portrait as a clear photo band (face fully in frame, name card as its caption),
        then the copy on deep blue below it */
-    .hero { display: block; min-height: 0; margin: 0.5rem; border-radius: 1.1rem; }
+    .hero { display: block; min-height: 0; margin: 0.5rem; border-radius: 0; }
     .hero__media { position: relative; inset: auto; height: min(21rem, 46svh); }
     .hero__bg { object-position: 71% 16%; }
     .hero__scrim { background: linear-gradient(180deg, rgba(5, 32, 45, 0) 45%, rgba(5, 32, 45, 0.55) 78%, var(--blue-deep) 100%); }
@@ -621,7 +632,7 @@ const stripPhotos = [
     .hero__actions :global(.btn) { flex: 1 1 100%; justify-content: center; }
     .hero__card {
       position: absolute; left: 1.15rem; bottom: calc(100% + 0.9rem); margin: 0;
-      padding: 0.6rem 0.9rem; gap: 0.6rem; border-radius: 0.9rem;
+      padding: 0.6rem 0.9rem; gap: 0.6rem; border-radius: 0;
       background: rgba(10, 24, 33, 0.62);
     }
     .hero__card-ic :global(svg) { width: 1.35rem; height: 1.35rem; }
@@ -635,7 +646,7 @@ const stripPhotos = [
     .strip__item img { aspect-ratio: 1 / 1; }
 
     /* R.A.C.E. tabs: a 2 x 2 grid so every label is full size and easy to tap */
-    .tabs__bar { grid-template-columns: 1fr 1fr; gap: 0.35rem; padding: 0.35rem; border-radius: var(--radius-lg); margin-bottom: 1.25rem; }
+    .tabs__bar { grid-template-columns: 1fr 1fr; gap: 0.35rem; padding: 0.35rem; border-radius: 1.1rem; margin-bottom: 1.25rem; }
     .tabs__tab { justify-content: flex-start; gap: 0.55rem; min-height: 48px; padding: 0.6rem 0.75rem; font-size: 0.9rem; line-height: 1.15; text-align: left; border-radius: 0.8rem; }
     .tabs__tab-n { width: 1.4rem; height: 1.4rem; font-size: 0.72rem; }
     .tabs__panel { gap: 1.1rem; }
@@ -646,7 +657,7 @@ const stripPhotos = [
     /* education: two-up course chips, shorter photo, tighter meta */
     .courses { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
     .course { flex-direction: column; align-items: flex-start; gap: 0.55rem; padding: 0.85rem; }
-    .course__ic { width: 2rem; height: 2rem; border-radius: 0.55rem; }
+    .course__ic { width: 2rem; height: 2rem; border-radius: 0; }
     .course__ic :global(svg) { width: 1.1rem; height: 1.1rem; }
     .course__title { font-size: 0.85rem; }
     .education__photo { min-height: 0; aspect-ratio: 16 / 9; }

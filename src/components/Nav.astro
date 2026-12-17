@@ -4,7 +4,26 @@ import Icon from './Icon.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(base, '') || '/';
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const isActiveItem = (item: { href: string; children?: { href: string }[] }) =>
+  isActive(item.href) || !!item.children?.some((c) => isActive(c.href));
+// RACE manifesto: the first letter of each RACE item is set bold, so the bar reads R A C E
+const first = (label: string) => label.charAt(0);
+const rest = (label: string) => label.slice(1);
 ---
+
+<div class="topbar">
+  <div class="container container--wide topbar__inner">
+    <div class="topbar__contact">
+      <a href={`mailto:${site.email}`}><Icon name="envelope-simple" /> {site.email}</a>
+      <a href={`tel:${site.phoneHref}`}><Icon name="phone" /> {site.phoneDisplay}</a>
+    </div>
+    <div class="topbar__social" aria-label="Social links">
+      <a href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin-logo" weight="fill" /></a>
+      <a href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp-logo" weight="fill" /></a>
+      <a href={`mailto:${site.email}`} aria-label="Email" class="topbar__mail-ic"><Icon name="envelope-simple" weight="fill" /></a>
+    </div>
+  </div>
+</div>
 
 <header class="nav" data-nav>
   <div class="container container--wide nav__inner">
@@ -13,11 +32,25 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     </a>
 
     <nav class="nav__links" aria-label="Primary">
-      {nav.map((item) => (
-        <a href={item.href} class:list={['nav__link', { 'is-active': isActive(item.href) }]}>
-          {item.label}
-        </a>
-      ))}
+      {nav.map((item) =>
+        item.children ? (
+          <div class="nav__drop">
+            <a href={item.href} class:list={['nav__link', { 'is-active': isActiveItem(item) }]} aria-haspopup="true">
+              {item.race ? <span><b class="race-l">{first(item.label)}</b>{rest(item.label)}</span> : item.label}
+              <Icon name="caret-down" class="nav__caret" />
+            </a>
+            <div class="nav__menu">
+              {item.children.map((c) => (
+                <a href={c.href} class:list={['nav__menu-link', { 'is-active': path === c.href }]}>{c.label}</a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a href={item.href} class:list={['nav__link', { 'is-active': isActiveItem(item), 'nav__link--gap': !item.race }]}>
+            {item.race ? <span><b class="race-l">{first(item.label)}</b>{rest(item.label)}</span> : item.label}
+          </a>
+        )
+      )}
     </nav>
 
     <div class="nav__actions">
@@ -34,11 +67,20 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   <div class="nav__mobile" data-nav-mobile id="mobile-menu" aria-hidden="true">
     <nav class="nav__mobile-links" aria-label="Mobile">
       {nav.map((item, i) => (
-        <a href={item.href} class:list={['nav__mobile-link', { 'is-active': isActive(item.href) }]} style={`--i:${i}`}>
-          <span class="nav__mobile-n">{String(i + 1).padStart(2, '0')}</span>
-          {item.label}
-          <Icon name="arrow-right" />
-        </a>
+        <>
+          <a href={item.href} class:list={['nav__mobile-link', { 'is-active': isActive(item.href) && !item.children?.some((c) => c.href !== item.href && isActive(c.href)) }]} style={`--i:${i}`}>
+            <span class="nav__mobile-n">{String(i + 1).padStart(2, '0')}</span>
+            <span>{item.race ? <span><b class="race-l">{first(item.label)}</b>{rest(item.label)}</span> : item.label}</span>
+            <Icon name="arrow-right" />
+          </a>
+          {item.children?.filter((c) => c.href !== item.href).map((c) => (
+            <a href={c.href} class:list={['nav__mobile-link nav__mobile-sub', { 'is-active': isActive(c.href) }]} style={`--i:${i}`}>
+              <span class="nav__mobile-n"></span>
+              <span>{c.label}</span>
+              <Icon name="arrow-right" />
+            </a>
+          ))}
+        </>
       ))}
       <a href="/engagements/" class:list={['nav__mobile-link', { 'is-active': isActive('/engagements/') }]} style={`--i:${nav.length}`}>
         <span class="nav__mobile-n">{String(nav.length + 1).padStart(2, '0')}</span>
@@ -95,6 +137,42 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   }
   .nav__link:hover { color: var(--ink); background: var(--sand); }
   .nav__link.is-active { color: var(--blue); }
+  .nav__link { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .nav__link--gap { position: relative; margin-left: 1.2rem; }
+  .nav__link--gap::before { content: ''; position: absolute; left: -0.75rem; top: 15%; bottom: 15%; width: 1px; background: var(--line-paper); }
+  /* RACE: the first letter of each practice is bold and in brand blue */
+  .race-l { font-weight: 800; color: var(--blue); }
+  .nav__caret { width: 0.8rem; height: 0.8rem; transition: transform 0.25s var(--ease); }
+
+  /* Consulting dropdown (Strategic Resourcing sits under it) */
+  .nav__drop { position: relative; }
+  .nav__menu {
+    position: absolute; top: 100%; left: 0; min-width: 220px; padding: 0.4rem 0;
+    background: var(--paper); border: 1px solid var(--line-paper); box-shadow: var(--shadow-md);
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .nav__drop:hover .nav__menu, .nav__drop:focus-within .nav__menu { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .nav__drop:hover .nav__caret, .nav__drop:focus-within .nav__caret { transform: rotate(180deg); }
+  .nav__menu-link { display: block; padding: 0.65rem 1rem; font-size: var(--fs-sm); color: var(--grey-700); }
+  .nav__menu-link:hover { background: var(--sand); color: var(--ink); }
+  .nav__menu-link.is-active { color: var(--blue); }
+
+  /* socials and contact strip above the header (scrolls away; the header stays) */
+  .topbar { background: var(--blue-deep); color: rgba(255, 255, 255, 0.82); font-size: var(--fs-xs); }
+  .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 38px; }
+  .topbar a { display: inline-flex; align-items: center; gap: 0.4rem; transition: color 0.2s ease; }
+  .topbar a:hover { color: #fff; }
+  .topbar :global(svg) { width: 1rem; height: 1rem; }
+  .topbar__contact { display: flex; gap: 1.5rem; }
+  .topbar__social { display: flex; gap: 0.35rem; }
+  .topbar__social a { width: 30px; height: 30px; justify-content: center; border-radius: 50%; }
+  .topbar__mail-ic { display: none !important; }
+  @media (max-width: 640px) {
+    .topbar__inner { height: 36px; }
+    .topbar__contact a:first-child { display: none; }
+    .topbar__mail-ic { display: inline-flex !important; }
+  }
 
   .nav__actions { display: flex; align-items: center; gap: 0.75rem; }
 
@@ -107,13 +185,13 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     height: 44px;
     background: transparent;
     border: 1px solid var(--line-paper);
-    border-radius: var(--radius-sm);
+    border-radius: 50%;
     padding: 0 10px;
   }
   .nav__toggle span {
     height: 2px;
     background: var(--ink);
-    border-radius: 2px;
+    border-radius: 0;
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
   .nav__toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -146,6 +224,8 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   .nav__mobile-n { font-size: 0.8rem; font-weight: 600; letter-spacing: 0; color: var(--grey-500); font-variant-numeric: tabular-nums; min-width: 1.4rem; }
   .nav__mobile-link :global(svg) { margin-left: auto; width: 1.1rem; height: 1.1rem; color: var(--grey-400); }
   .nav__mobile-link.is-active { color: var(--blue); }
+  .nav__mobile-sub { font-size: 1.1rem; padding-block: 0.8rem; color: var(--grey-700); }
+  .nav__mobile-sub .nav__mobile-n::before { content: '\21B3'; color: var(--grey-400); }
   .nav__mobile-link.is-active .nav__mobile-n, .nav__mobile-link.is-active :global(svg) { color: var(--blue); }
   .nav__mobile-foot { display: grid; gap: 1.1rem; }
   .nav__mobile-cta { justify-content: center; padding-block: 1.05em; }
@@ -162,6 +242,15 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   }
   @media (min-width: 961px) {
     .nav__mobile { display: none !important; }
+    .nav__link, .nav__cta { white-space: nowrap; }
+  }
+  /* Mid widths: five links plus the CTA need tighter spacing to stay on one line */
+  @media (min-width: 961px) and (max-width: 1180px) {
+    .nav__links { gap: 0; }
+    .nav__link { padding-inline: 0.6rem; }
+    .nav__link--gap { margin-left: 0.8rem; }
+    .nav__link--gap::before { left: -0.45rem; }
+    .nav__cta { padding-inline: 1rem 0.5rem; }
   }
 </style>
 
@@ -171,6 +260,8 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   const mobile = document.querySelector('[data-nav-mobile]');
 
   const setOpen = (open: boolean) => {
+    // the strip above the header can push the header down, so the panel starts where the header ends
+    if (open && nav && mobile) (mobile as HTMLElement).style.top = `${Math.max(0, nav.getBoundingClientRect().bottom)}px`;
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     mobile?.setAttribute('aria-hidden', String(!open));

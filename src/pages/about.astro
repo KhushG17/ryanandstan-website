@@ -48,7 +48,7 @@ const credentialList = [
   { icon: 'function', title: 'BA (Hons) Mathematics', where: "St. Stephen's College, University of Delhi" },
   { icon: 'presentation-chart', title: 'Postgraduate Diploma', where: 'Marketing Management' },
   { icon: 'article', title: 'Peer-reviewed research', where: 'Four papers published by Emerald' },
-  ...(verified.icfAcc ? [{ icon: 'seal-check', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
+  ...(verified.icfAcc ? [{ icon: 'seal-check', badge: '/brand/icf-acc-badge.png', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
 ];
 
 const values = [
@@ -157,7 +157,9 @@ const person = {
       <ul class="creds" data-seq="0.12">
         {credentialList.map((c) => (
           <li class="cred" data-seq-item data-spot>
-            <span class="ic-tile ic-tile--solid"><Icon name={c.icon} /></span>
+            {c.badge
+              ? <img class="cred__badge" src={c.badge} alt="ICF Associate Certified Coach badge" width="72" height="72" loading="lazy" />
+              : <span class="ic-tile ic-tile--solid"><Icon name={c.icon} /></span>}
             <strong>{c.title}</strong>
             <span>{c.where}</span>
           </li>
@@ -261,14 +263,15 @@ const person = {
   .thread__body p { margin-top: 0.75rem; color: var(--grey-700); line-height: 1.6; max-width: 46ch; }
   .thread__logos { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; }
   .thread__logos li { height: 1.6rem; }
-  .thread__logos img { height: 100%; width: auto; filter: grayscale(1); opacity: 0.6; transition: filter 0.3s ease, opacity 0.3s ease; }
+  .thread__logos img { height: 100%; width: auto; transition: filter 0.3s ease, opacity 0.3s ease; }
   .thread__logos li:hover img { filter: none; opacity: 1; }
 
   /* ---------- CREDENTIALS ---------- */
   .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
-  .cred { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), opacity 0.7s var(--ease); }
+  .cred { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 1.5rem; border-radius: 0; background: var(--sand); transition: transform 0.5s var(--ease), opacity 0.7s var(--ease); }
   .cred:hover { transform: translateY(-4px); }
   .cred .ic-tile { margin-bottom: 1rem; }
+  .cred__badge { width: 72px; height: 72px; object-fit: contain; margin: -0.5rem 0 0.5rem -0.25rem; }
   .cred strong { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.025em; }
   .cred span:last-child { font-size: var(--fs-sm); color: var(--grey-700); }
 
@@ -276,7 +279,7 @@ const person = {
   .race { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .race__tile {
     position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 300px; padding: 1.6rem;
-    border-radius: var(--radius-lg); background: var(--paper); box-shadow: var(--ring);
+    border-radius: 0; background: var(--paper); box-shadow: var(--ring);
     transition: background 0.5s var(--ease), color 0.5s var(--ease), transform 0.5s var(--ease), opacity 0.7s var(--ease);
   }
   .race__letter { font-size: clamp(4.5rem, 3rem + 4vw, 7rem); font-weight: 700; letter-spacing: -0.07em; line-height: 0.85; color: var(--blue); transition: color 0.5s var(--ease), transform 0.6s var(--ease); }
@@ -291,18 +294,18 @@ const person = {
 
   /* ---------- NAME ---------- */
   .name__eq { display: grid; grid-template-columns: 1fr auto 1fr auto 1.2fr; gap: 1rem; align-items: stretch; }
-  .name__card { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: var(--sand); }
+  .name__card { display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 0; background: var(--sand); }
   .name__word { font-size: clamp(2.6rem, 1.6rem + 3vw, 4.25rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.95; }
   .name__meaning { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--fs-sm); color: var(--grey-700); }
   .name__meaning :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--blue); flex-shrink: 0; }
   .name__op { align-self: center; font-size: clamp(2rem, 1.5rem + 1.5vw, 3rem); font-weight: 300; color: var(--blue); }
   .name__card--result { background: var(--blue-deep); align-items: flex-start; }
   .name__card--result .name__meaning { color: rgba(255, 255, 255, 0.78); }
-  .name__mono { height: clamp(3rem, 2rem + 3vw, 4.5rem); width: auto; border-radius: 0.6rem; }
+  .name__mono { height: clamp(3rem, 2rem + 3vw, 4.5rem); width: auto; border-radius: 0; }
 
   /* ---------- VALUES ---------- */
   .values__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .value { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+  .value { padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 0; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
   .value__n { font-size: var(--fs-xs); font-weight: 700; color: var(--blue-bright); letter-spacing: 0.08em; }
   .value h3 { margin-top: 1.5rem; font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.5rem); letter-spacing: -0.045em; }
   .value p { margin-top: 0.6rem; color: rgba(255, 255, 255, 0.72); font-size: var(--fs-sm); line-height: 1.55; }

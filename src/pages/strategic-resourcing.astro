@@ -36,13 +36,13 @@ const when = [
 ---
 
 <Base
-  title="Strategic Hiring"
+  title="Strategic Resourcing"
   description="Advice on senior roles: defining the role, assessing competencies, evaluating candidates and supporting the final choice."
 >
   <PageHero
     variant="plain"
-    crumb="Strategic Hiring"
-    eyebrow="Strategic hiring"
+    crumb="Strategic Resourcing"
+    eyebrow="Strategic Resourcing"
     title="Senior hires,<br /><em>decided</em> with evidence."
     lead="Advice on senior roles, from defining the role to the final choice."
     facts={[
@@ -189,7 +189,7 @@ const when = [
 
   .stage__card {
     flex: 1; display: flex; flex-direction: column; margin-top: 1.1rem; padding: 1.4rem 1.4rem 1.25rem;
-    border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    border-radius: 0; background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
   }
   .stage__card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
   .stage__card h3 { margin-top: 1.25rem; font-size: 1.25rem; letter-spacing: -0.03em; }
@@ -201,7 +201,7 @@ const when = [
 
   .path__end {
     position: relative; overflow: hidden; margin-top: 1.25rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
-    padding: clamp(1.1rem, 2.5vw, 1.5rem) clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius-lg); background: var(--blue-deep); color: #fff;
+    padding: clamp(1.1rem, 2.5vw, 1.5rem) clamp(1.25rem, 3vw, 2rem); border-radius: 0; background: var(--blue-deep); color: #fff;
   }
   .path__end::before { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 120% at 100% 50%, rgba(3, 168, 225, 0.3), transparent 70%); pointer-events: none; }
   .path__end-ic { position: relative; display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
@@ -228,11 +228,11 @@ const when = [
 
   /* ---------- WHEN ---------- */
   .when { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
-  .when__card { position: relative; padding: 1.5rem; border-radius: var(--radius-lg); background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+  .when__card { position: relative; padding: 1.5rem; border-radius: 0; background: var(--sand); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease); }
   .when__card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
   .when__card h3 { margin-top: 1.25rem; font-size: 1.15rem; letter-spacing: -0.025em; }
   .when__card p { margin-top: 0.4rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.5; }
-  .note { margin-top: clamp(1.75rem, 4vw, 3rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--radius-xl); border: 1px solid var(--line); }
+  .note { margin-top: clamp(1.75rem, 4vw, 3rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 0; border: 1px solid var(--line); }
   .note__item { display: flex; gap: 1rem; align-items: flex-start; }
   .note__item h3 { font-size: 1.15rem; letter-spacing: -0.025em; }
   .note__item p { margin-top: 0.35rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.55; }
@@ -262,9 +262,9 @@ const when = [
     .stage__card p { font-size: 0.9rem; }
     .stage__get { margin-top: 0.8rem; padding-top: 0.7rem; }
     .cs { grid-template-columns: 1fr; gap: 0.5rem; }
-    .c { aspect-ratio: auto; border-radius: var(--radius); flex-direction: row; justify-content: flex-start; gap: 0.9rem; padding: 0.9rem 1rem; text-align: left; }
+    .c { aspect-ratio: auto; border-radius: 0; flex-direction: row; justify-content: flex-start; gap: 0.9rem; padding: 0.9rem 1rem; text-align: left; }
     .c__ring { display: none; }
-    .c__letter { font-size: 1.6rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 0.7rem; background: var(--blue-tint); flex-shrink: 0; letter-spacing: 0; }
+    .c__letter { font-size: 1.6rem; width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 0; background: var(--blue-tint); flex-shrink: 0; letter-spacing: 0; }
     .c__word { margin: 0; font-size: 1rem; flex-shrink: 0; min-width: 6.5rem; }
     .c__q { position: static; display: block; padding: 0; color: var(--grey-700); opacity: 1; font-size: 0.875rem; }
     .c:hover, .c:focus-visible { background: var(--paper); transform: none; }

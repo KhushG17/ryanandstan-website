@@ -6,6 +6,11 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://ryanandstan.com',
   base: process.env.BASE_PATH || '/',
+  // old URLs from before the client review of 17 Dec 2026
+  redirects: {
+    '/strategic-hiring': '/strategic-resourcing/',
+    '/insights': '/research/',
+  },
   output: 'static',
   build: {
     inlineStylesheets: 'auto',

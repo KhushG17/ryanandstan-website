@@ -24,13 +24,21 @@ export const site = {
   },
 };
 
-export const nav = [
-  { label: 'Consulting', href: '/consulting/' },
-  { label: 'Academics', href: '/academics/' },
-  { label: 'Coaching', href: '/executive-coaching/' },
-  { label: 'Hiring', href: '/strategic-hiring/' },
+// The RACE manifesto: Research, Academics, Consulting, Executive Coaching (first letters spell RACE).
+// Strategic Resourcing sits under Consulting.
+export type NavItem = { label: string; href: string; race?: boolean; children?: { label: string; href: string }[] };
+export const nav: NavItem[] = [
+  { label: 'Research', href: '/research/', race: true },
+  { label: 'Academics', href: '/academics/', race: true },
+  {
+    label: 'Consulting', href: '/consulting/', race: true,
+    children: [
+      { label: 'Consulting', href: '/consulting/' },
+      { label: 'Strategic Resourcing', href: '/strategic-resourcing/' },
+    ],
+  },
+  { label: 'Executive Coaching', href: '/executive-coaching/', race: true },
   { label: 'About', href: '/about/' },
-  { label: 'Insights', href: '/insights/' },
 ];
 
 export const employers = ['YES BANK', 'HSBC', 'Standard Chartered', 'ICICI Bank', 'Edelweiss'];
@@ -85,9 +93,9 @@ export const complementary = [
     href: '/executive-coaching/',
   },
   {
-    title: 'Strategic Hiring',
+    title: 'Strategic Resourcing',
     body: 'Advice on senior roles: defining the role, assessing competencies, evaluating candidates and supporting the final choice.',
-    href: '/strategic-hiring/',
+    href: '/strategic-resourcing/',
   },
 ];
 
@@ -98,7 +106,7 @@ export const approach = [
   { step: 'Review', body: 'A clear look at what changed, what did not, and what should happen next.' },
 ];
 
-// Approved list only. Never add Corona Remedies.
+// Approved list only (Coursera and ELSA added 17 Dec 2026 after the client review). Never add Corona Remedies.
 // Do not describe UFO Moviez's EBITDA ambition as a result.
 export const engagements = {
   corporate: [
@@ -106,6 +114,8 @@ export const engagements = {
     { name: 'Better Cotton', nature: 'Organisational and people development' },
     { name: 'Central Board of Direct Taxes', nature: 'Management development programmes for senior officers' },
     { name: 'Mahindra Finance', nature: 'Leadership and management development' },
+    { name: 'Coursera', nature: 'Leadership and strategy interventions' },
+    { name: 'ELSA', nature: 'Strategic advisory' },
   ],
   academic: [
     { name: 'IMT Ghaziabad', nature: 'MBA and PGDM teaching, curriculum development and research' },
@@ -222,6 +232,29 @@ export const dossiers = [
       "A leadership workshop for Chairman's Club members, focused on leadership capabilities and professional effectiveness.",
     icon: 'chart-line-up',
   },
+  // Coursera and ELSA added after the client review of 17 Dec 2026. Nature and scope use the
+  // old site's wording ("leadership, behavioural and strategy interventions") until Dr. Patrick
+  // gives a line for each. ELSA uses a typeset placeholder until the official logo file is supplied.
+  {
+    name: 'Coursera',
+    short: 'Coursera',
+    logo: '/logos/coursera.png',
+    cat: 'corporate',
+    sector: 'Education technology',
+    nature: 'Leadership and strategy interventions',
+    scope: 'Leadership, behavioural and strategy interventions.',
+    icon: 'graduation-cap',
+  },
+  {
+    name: 'ELSA Corp',
+    short: 'ELSA',
+    logo: '/logos/elsa.png',
+    cat: 'corporate',
+    sector: 'Education technology',
+    nature: 'Strategic advisory',
+    scope: 'Leadership, behavioural and strategy interventions.',
+    icon: 'compass',
+  },
   {
     name: 'IMT Ghaziabad',
     short: 'IMT Ghaziabad',
@@ -254,18 +287,19 @@ export const dossiers = [
   },
 ];
 
-// Course areas taught as full courses (from the Partner page of the old site).
+// Course areas taught as full courses (30 hours each). Order and list confirmed in the client review of 17 Dec 2026.
 export const courseAreas = [
   { title: 'Human Resource Management', icon: 'users' },
   { title: 'Strategic HRM', icon: 'strategy' },
+  { title: 'International HRM', icon: 'globe-hemisphere-east' },
+  { title: 'HR Consulting', icon: 'handshake' },
+  { title: 'Consulting Skills', icon: 'presentation-chart' },
+  { title: 'Coaching, Counselling and Mentoring', icon: 'chats-circle' },
+  { title: 'Team Building for High Performance', icon: 'users-four' },
+  { title: 'People Issues in Mergers and Acquisitions', icon: 'git-merge' },
+  { title: 'Learning and Development', icon: 'books' },
   { title: 'Talent Management', icon: 'users-three' },
   { title: 'Organisation Design and Change', icon: 'tree-structure' },
-  { title: 'International HRM', icon: 'globe-hemisphere-east' },
-  { title: 'HR Consulting Skills', icon: 'handshake' },
-  { title: 'People Issues in Mergers and Acquisitions', icon: 'git-merge' },
-  { title: 'Team Building for High Performance', icon: 'users-four' },
-  { title: 'Coaching, Counselling and Mentoring', icon: 'chats-circle' },
-  { title: 'Learning and Development', icon: 'books' },
 ];
 
 // Show the ICF ACC credential only once the certificate has been checked
@@ -328,6 +362,8 @@ export const logos: Record<'employers' | 'clients' | 'institutions', LogoItem[]>
     { name: 'Better Cotton', mark: '/logos/better-cotton.svg', permitted: true },
     { name: 'Central Board of Direct Taxes', short: 'CBDT', mark: '/logos/cbdt.png', permitted: true },
     { name: 'Mahindra Finance', mark: '/logos/mahindra-finance.webp', permitted: true },
+    { name: 'Coursera', mark: '/logos/coursera.png', permitted: true },
+    { name: 'ELSA', mark: '/logos/elsa.png', permitted: true },
   ],
   institutions: [
     { name: 'IMT Ghaziabad', mark: '/logos/imt-ghaziabad-cropped.png', permitted: true, scale: 1.4 },

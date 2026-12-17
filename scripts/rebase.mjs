@@ -33,6 +33,8 @@ for (const file of files) {
   );
   // CSS url(/...) in inline styles and stylesheets
   s = s.replace(/url\((['"]?)(\/[^'")]+)\1\)/g, (m, q, url) => `url(${q}${prefix(url)}${q})`);
+  // meta refresh redirects (content="0;url=/path/")
+  s = s.replace(/(content="\d+;\s*url=)(\/[^"]*)"/g, (m, head, url) => `${head}${prefix(url)}"`);
   // web manifest icon paths
   if (file.endsWith('.webmanifest')) s = s.replace(/"src":\s*"(\/[^"]+)"/g, (m, url) => `"src": "${prefix(url)}"`);
   writeFileSync(file, s);
