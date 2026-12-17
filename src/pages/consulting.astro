@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { ratio, ratioNum } from '../data/photos.ts';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
@@ -285,7 +286,7 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
       <div class="services__list">
         {services.map((s, i) => (
           <article class:list={['svc', { 'svc--flip': i % 2 === 1 }]} id={s.id}>
-            <figure class="svc__photo photo-frame" data-reveal>
+            <figure class="svc__photo photo-frame" style={`aspect-ratio:${ratio(s.photo)}`} data-reveal>
               <img src={s.photo} alt={s.alt} loading="lazy" style={`object-position:${s.pos}`} />
               <figcaption><Icon name={s.icon} /> Service {String(i + 1).padStart(2, '0')}</figcaption>
             </figure>
@@ -472,7 +473,7 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
   .services__list { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
   .svc { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; scroll-margin-top: 100px; }
   .svc--flip .svc__photo { order: 2; }
-  .svc__photo { aspect-ratio: 5 / 4; }
+  .svc__photo { align-self: center; }
   .svc__n { display: block; font-size: clamp(3rem, 2rem + 3vw, 5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
   .svc__title { margin-top: 1rem; font-size: var(--fs-h3); letter-spacing: -0.04em; max-width: 26ch; }
   .svc__text { margin-top: 1rem; color: var(--grey-700); font-size: 1.08rem; line-height: 1.6; max-width: 52ch; }
@@ -536,7 +537,7 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
     .picker__btn:hover, .picker__btn[aria-selected='true'] { transform: none; }
     .svc, .svc--flip { grid-template-columns: 1fr; }
     .svc--flip .svc__photo { order: 0; }
-    .svc__photo { aspect-ratio: 16 / 10; }
+    .svc__photo { align-self: auto; }
     .anatomy__grid { grid-template-columns: repeat(3, 1fr); }
     .sectors__wrap { grid-template-columns: 1fr; }
     .clients__grid { grid-template-columns: repeat(2, 1fr); }

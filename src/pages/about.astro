@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { ratio, ratioNum } from '../data/photos.ts';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -54,7 +55,7 @@ const credentialList = [
   { icon: 'function', title: 'BA (Hons) Mathematics', where: "St. Stephen's College, University of Delhi" },
   { icon: 'presentation-chart', title: 'Postgraduate Diploma', where: 'Marketing Management' },
   { icon: 'article', title: 'Peer-reviewed research', where: 'Four papers published by Emerald' },
-  ...(verified.icfAcc ? [{ icon: 'seal-check', badge: '/brand/icf-acc-badge.png', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
+  ...(verified.icfAcc ? [{ icon: 'seal-check', badge: '/brand/icf-acc-badge-white.png', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
 ];
 
 const values = [
@@ -178,7 +179,7 @@ const person = {
         {threads.map((t, i) => (
           <article class:list={['thread', { 'thread--flip': i % 2 === 1 }]}>
             <span class="thread__node" aria-hidden="true"><Icon name={t.icon} /></span>
-            <figure class="thread__photo photo-frame" data-reveal>
+            <figure class="thread__photo photo-frame" style={`aspect-ratio:${ratio(t.photo)}`} data-reveal>
               <img src={t.photo} alt={t.alt} loading="lazy" style={`object-position:${t.pos}`} />
             </figure>
             <div class="thread__body" data-reveal>
@@ -206,7 +207,7 @@ const person = {
       </div>
       <ul class="creds" data-seq="0.12">
         {credentialList.map((c) => (
-          <li class="cred" data-seq-item data-spot>
+          <li class:list={['cred', { 'cred--dark': c.badge }]} data-seq-item data-spot>
             {c.badge
               ? <img class="cred__badge" src={c.badge} alt="ICF Associate Certified Coach badge" width="72" height="72" loading="lazy" />
               : <span class="ic-tile ic-tile--solid"><Icon name={c.icon} /></span>}
@@ -231,7 +232,7 @@ const person = {
           <li class:list={['award', { 'award--photo': a.photo }]} data-seq-item>
             {a.photo && (
               <button type="button" class="award__media" data-lightbox={a.photo} aria-label={`Open photo: ${a.title}`}>
-                <img src={a.photo} alt={`${a.title}, ${a.year}`} loading="lazy" style={`object-position:${a.pos}`} />
+                <img src={a.photo} alt={`${a.title}, ${a.year}`} loading="lazy" style={`aspect-ratio:${ratio(a.photo)}`} />
               </button>
             )}
             <div class="award__body">
@@ -323,7 +324,7 @@ const person = {
   .intro__sub { margin: 1.25rem auto 0; max-width: 60ch; font-size: var(--fs-lead); line-height: 1.6; }
   .partner__grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
   .partner__photo { position: relative; margin: 0; }
-  .partner__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .partner__photo img { width: 100%; height: auto; display: block; }
   .partner__photo figcaption { margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--grey-700); }
   .partner__name { margin-top: 0.6rem; font-size: var(--fs-h3); letter-spacing: -0.04em; }
   .partner__role { margin-top: 0.3rem; color: var(--blue); font-weight: 600; font-size: var(--fs-sm); }
@@ -336,7 +337,7 @@ const person = {
   .award { display: flex; flex-direction: column; background: var(--paper); box-shadow: var(--ring); transition: transform 0.5s var(--ease), opacity 0.7s var(--ease); }
   .award:not(.award--photo) { border-top: 3px solid var(--blue); }
   .award__media { display: block; border: 0; padding: 0; background: none; cursor: zoom-in; overflow: hidden; }
-  .award__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+  .award__media img { width: 100%; height: auto; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
   .award__media:hover img { transform: scale(1.04); }
   .award__body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem 1.4rem 1.5rem; }
   .award__year { font-size: var(--fs-xs); font-weight: 700; color: var(--blue); letter-spacing: 0.04em; }
@@ -362,7 +363,7 @@ const person = {
   }
   .thread__node :global(svg) { width: 1.4rem; height: 1.4rem; }
   .thread--flip .thread__photo { order: 2; }
-  .thread__photo { aspect-ratio: 4 / 3; }
+  .thread__photo { align-self: center; }
   .thread__k { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue); }
   .thread__body h3 { margin-top: 0.6rem; font-size: var(--fs-h4); letter-spacing: -0.035em; }
   .thread__body p { margin-top: 0.75rem; color: var(--grey-700); line-height: 1.6; max-width: 46ch; }
@@ -376,6 +377,8 @@ const person = {
   .cred { position: relative; display: flex; flex-direction: column; gap: 0.3rem; padding: 1.5rem; border-radius: 0; background: var(--sand); transition: transform 0.5s var(--ease), opacity 0.7s var(--ease); }
   .cred:hover { transform: translateY(-4px); }
   .cred .ic-tile { margin-bottom: 1rem; }
+  .cred--dark { background: var(--blue-deep); color: #fff; }
+  .cred--dark span:last-child { color: rgba(255, 255, 255, 0.72) !important; }
   .cred__badge { width: 72px; height: 72px; object-fit: contain; margin: -0.5rem 0 0.5rem -0.25rem; }
   .cred strong { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.025em; }
   .cred span:last-child { font-size: var(--fs-sm); color: var(--grey-700); }
@@ -422,7 +425,7 @@ const person = {
     .thread, .thread--flip { grid-template-columns: 1fr; gap: 1.25rem; padding-left: 4rem; }
     .thread--flip .thread__photo { order: 0; }
     .thread__node { left: 1.6rem; top: 0; transform: translate(-50%, 0); }
-    .thread__photo { aspect-ratio: 16 / 9; }
+    .thread__photo { max-height: none; }
     .race { grid-template-columns: repeat(2, 1fr); }
     .name__eq { grid-template-columns: 1fr; }
     .name__op { justify-self: center; line-height: 1; }
