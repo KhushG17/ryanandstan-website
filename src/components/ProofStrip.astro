@@ -80,7 +80,7 @@ const h = (l: ProofLogo) => {
   .proof--dense .proof__items { gap: 0.4rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .proof--dense .proof__logo { padding: 0.4rem 0.55rem; min-width: 0; }
   .proof--dense .proof__logo img { max-width: 104px; height: calc(var(--h, 26px) * 0.88); }
-  a.proof__logo:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--blue), 0 10px 24px -14px rgba(0, 0, 0, 0.35); }
+  .proof__logo:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--blue), 0 10px 24px -14px rgba(0, 0, 0, 0.35); }
 
   /* credential chip */
   .proof__chip {
@@ -94,7 +94,7 @@ const h = (l: ProofLogo) => {
   .proof__chip-txt b { font-size: 0.82rem; font-weight: 600; }
   .proof__chip-txt small { font-size: 0.72rem; color: var(--grey-500); }
   .proof__chip :global(.proof__chip-ext) { flex: none; width: 0.9rem; height: 0.9rem; color: var(--grey-500); }
-  a.proof__chip:hover { box-shadow: inset 0 0 0 1px var(--blue); }
+  .proof__chip:hover { box-shadow: inset 0 0 0 1px var(--blue); }
 
   /* dark: inside the home hero */
   .proof--dark .proof__label { color: rgba(255, 255, 255, 0.75); }
@@ -102,7 +102,7 @@ const h = (l: ProofLogo) => {
   .proof--dark .proof__logo img { height: calc(var(--h, 26px) * 0.85); max-width: 106px; }
   .proof--dark .proof__items { gap: 0.4rem; flex-wrap: nowrap; }
   .proof--dark .proof__more { color: #fff; margin-left: 0; }
-  .proof--dark a.proof__logo:hover { box-shadow: 0 0 0 2px var(--blue-bright); }
+  .proof--dark .proof__logo:hover { box-shadow: 0 0 0 2px var(--blue-bright); }
   .proof--dark .proof__inner { flex-wrap: nowrap; gap: 0.9rem; }
   @media (max-width: 1240px) {
     .proof--dark .proof__label { display: none; }

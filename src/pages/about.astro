@@ -55,7 +55,6 @@ const credentialList = [
   { icon: 'graduation-cap', title: 'Ph.D. (EFPM)', where: 'XLRI Jamshedpur, 2020 to 2024' },
   { icon: 'presentation-chart', title: 'PGDMM', where: 'IMM, New Delhi' },
   { icon: 'function', title: 'BA (Hons) Mathematics', where: "St. Stephen's College, University of Delhi" },
-  { icon: 'trophy', title: "Students' Choice Best Faculty Award", where: 'MDI Gurugram, March 2024' },
   { icon: 'article', title: 'Peer-reviewed research', where: 'Four papers published by Emerald' },
   ...(verified.icfAcc ? [{ icon: 'seal-check', badge: '/brand/icf-acc-badge.png', title: 'Associate Certified Coach (ACC)', where: 'International Coaching Federation' }] : []),
 ];
@@ -536,6 +535,7 @@ const partnerRoles = [
     .thread__logos li { height: 1.25rem; }
     .creds { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
     .cred { padding: 1rem; }
+    .cred:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .cred .ic-tile { width: 2.2rem; height: 2.2rem; margin-bottom: 0.5rem; }
     .cred strong { font-size: 0.95rem; }
     .cred span:last-child { font-size: 0.8rem; }
