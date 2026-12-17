@@ -41,6 +41,9 @@ export const GET: APIRoute = ({ site: base }) => {
     `- Email: ${site.email}`,
     `- Phone and WhatsApp: ${site.phoneDisplay}`,
     `- LinkedIn: ${site.linkedin}`,
+    `- Google Scholar: ${site.scholar}`,
+    `- ResearchGate: ${site.researchgate}`,
+    `- IMT Ghaziabad faculty profile: ${site.imtProfile}`,
     ...(site.calendly ? [`- Book a call: ${site.calendly}`] : []),
     '',
   ];

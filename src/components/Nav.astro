@@ -1,5 +1,5 @@
 ---
-import { nav, site } from '../data/site.ts';
+import { nav, site, profiles } from '../data/site.ts';
 import Icon from './Icon.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(base, '') || '/';
@@ -18,7 +18,9 @@ const rest = (label: string) => label.slice(1);
       <a href={`tel:${site.phoneHref}`}><Icon name="phone" /> {site.phoneDisplay}</a>
     </div>
     <div class="topbar__social" aria-label="Social links">
-      <a href={site.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin-logo" weight="fill" /></a>
+      {profiles.map((pr) => (
+        <a href={pr.href} target="_blank" rel="noopener" aria-label={pr.label} title={pr.label}><Icon name={pr.icon} weight="fill" /></a>
+      ))}
       <a href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp-logo" weight="fill" /></a>
       <a href={`mailto:${site.email}`} aria-label="Email" class="topbar__mail-ic"><Icon name="envelope-simple" weight="fill" /></a>
     </div>

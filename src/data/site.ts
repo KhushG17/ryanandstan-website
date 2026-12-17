@@ -13,6 +13,9 @@ export const site = {
   phoneHref: '+919769230000',
   whatsapp: 'https://wa.me/919769230000',
   linkedin: 'https://www.linkedin.com/in/warrenstanleypatrick/',
+  scholar: 'https://scholar.google.com/citations?hl=en&user=ibuBADYAAAAJ',
+  researchgate: 'https://www.researchgate.net/profile/Warren-Patrick',
+  imtProfile: 'https://www.imt.edu/faculty/warren-stanley-patrick/',
   // Calendly booking page. Leave empty until Dr. Patrick shares the link; the Book a call option stays hidden until then.
   calendly: '',
   address: {
@@ -429,3 +432,11 @@ export const quotes = {
   consulting: { text: 'We will either find a way or make one.', author: 'Hannibal' },
   coaching: { text: "Coaching is unlocking people's potential to maximize their own performance.", author: 'Sir John Whitmore' },
 };
+
+/** Dr. Patrick's public profiles, shown in the top bar, the footer and the home hero card */
+export const profiles = [
+  { label: 'LinkedIn', href: site.linkedin, icon: 'linkedin-logo' },
+  { label: 'Google Scholar', href: site.scholar, icon: 'graduation-cap' },
+  { label: 'ResearchGate', href: site.researchgate, icon: 'book-open-text' },
+  { label: 'IMT Ghaziabad faculty profile', href: site.imtProfile, icon: 'chalkboard-teacher' },
+];
