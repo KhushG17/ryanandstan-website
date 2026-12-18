@@ -224,16 +224,23 @@ const partnerRoles = [
       </ol>
 
       <div class="talk" data-reveal>
-        <div class="talk__text">
-          <span class="eyebrow">Keynote</span>
-          <h3 class="talk__title">PODAR Summit, 2016</h3>
-          <p>Warren's keynote at the PODAR Summit, during his years as Chief Learning Officer at YES BANK.</p>
-        </div>
-        <div class="talk__frame" data-yt="L-G125J-pys" data-yt-title="Warren Patrick's keynote at the PODAR Summit 2016">
-          <button type="button" class="talk__play" aria-label="Play the keynote video (loads from YouTube)">
-            <span class="talk__btn"><Icon name="play" weight="fill" /></span>
-            <span class="talk__hint">Plays from YouTube</span>
-          </button>
+        <span class="eyebrow">Speaking</span>
+        <div class="talk__grid">
+          <figure class="talk__item">
+            <div class="talk__frame" data-yt="L-G125J-pys" data-yt-title="Warren Patrick's keynote at the PODAR Summit 2016">
+              <button type="button" class="talk__play" aria-label="Play the keynote video (loads from YouTube)">
+                <span class="talk__btn"><Icon name="play" weight="fill" /></span>
+                <span class="talk__hint">Plays from YouTube</span>
+              </button>
+            </div>
+            <figcaption><strong>Keynote, PODAR Summit 2016</strong> During his years as Chief Learning Officer at YES BANK.</figcaption>
+          </figure>
+          <figure class="talk__item">
+            <button type="button" class="talk__photo" data-lightbox="/photos/times-ascent-dream-companies.jpg" aria-label="Open photo: Times Ascent, Dream Companies to Work For">
+              <img src="/photos/times-ascent-dream-companies.jpg" alt="Speaking at Times Ascent's Dream Companies to Work For, Best Practices Presentations" loading="lazy" />
+            </button>
+            <figcaption><strong>Times Ascent, Dream Companies to Work For</strong> Best Practices Presentations.</figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -440,9 +447,14 @@ const partnerRoles = [
   .career__note { font-size: var(--fs-xs); color: var(--grey-500); line-height: 1.45; }
   .career__logo { margin-top: auto; padding-top: 0.75rem; height: 2.6rem; width: auto; max-width: 9.5rem; object-fit: contain; object-position: left center; }
   /* keynote video: a click-to-load frame, so nothing loads from YouTube until it is played */
-  .talk { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 2.5rem; align-items: center; margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-paper); }
-  .talk__title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -0.03em; margin: 0.6rem 0 0.8rem; }
-  .talk__text p { color: var(--grey-700); margin: 0; }
+  .talk { margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-paper); }
+  .talk__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.25rem; }
+  .talk__item { margin: 0; }
+  .talk__item figcaption { margin-top: 0.8rem; font-size: var(--fs-sm); color: var(--grey-700); line-height: 1.5; }
+  .talk__item figcaption strong { display: block; color: var(--ink); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; }
+  .talk__photo { display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; overflow: hidden; cursor: zoom-in; background: var(--blue-deep); }
+  .talk__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; display: block; transition: transform 0.6s var(--ease); }
+  .talk__photo:hover img { transform: scale(1.04); }
   .talk__frame { position: relative; aspect-ratio: 16 / 9; background: var(--blue-deep); overflow: hidden; }
   .talk__frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .talk__play { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.9rem; width: 100%; border: 0; cursor: pointer; color: #fff;
@@ -451,7 +463,7 @@ const partnerRoles = [
   .talk__btn :global(svg) { width: 1.6rem; height: 1.6rem; margin-left: 3px; }
   .talk__play:hover .talk__btn, .talk__play:focus-visible .talk__btn { transform: scale(1.08); }
   .talk__hint { font-size: var(--fs-xs); letter-spacing: 0.04em; color: rgba(255,255,255,0.7); }
-  @media (max-width: 960px) { .talk { grid-template-columns: 1fr; gap: 1.5rem; } }
+  @media (max-width: 760px) { .talk__grid { grid-template-columns: 1fr; gap: 2rem; } }
   @media (max-width: 960px) { .career__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) {
     .career__list { grid-template-columns: 1fr; gap: 0; border-left: 2px solid var(--line-paper); margin-left: 0.3rem; }
