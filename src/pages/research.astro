@@ -14,7 +14,7 @@ const [featured, ...rest] = papers;
 
 <Base
   title="Research"
-  description="Plain-English notes on peer-reviewed research about why people stay with organisations, with a link to every original paper."
+  description="Research on employee attrition: resignations, layoffs, moonlighting, organisational politics and the intention to stay. Plain-English notes with a link to every original paper."
 >
   <PageHero
     variant="split"
@@ -82,6 +82,12 @@ const [featured, ...rest] = papers;
         <h2 data-split>Our papers, in plain English.</h2>
       </div>
 
+      <div class="thesis" data-reveal>
+        <span class="thesis__label"><Icon name="graduation-cap" /> Doctoral thesis, XLRI Jamshedpur</span>
+        <p class="thesis__title">Navigating the Perfect Storm of Employee Attrition: A Mixed-Method Investigation into Resignation, Layoffs, Moonlighting, Organizational Politics, and the Intention to Stay</p>
+        <p class="thesis__note">The questions behind the papers below, and live questions for organisations today.</p>
+      </div>
+
       <article class="feature" data-reveal data-spot>
         <div class="feature__art" aria-hidden="true">
           <span class="feature__year">{featured.year}</span>
@@ -132,6 +138,11 @@ const [featured, ...rest] = papers;
 
   .notes__head { margin-bottom: clamp(1.75rem, 4vw, 2.5rem); }
 
+  .thesis { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); padding: clamp(1.4rem, 3vw, 2rem) clamp(1.4rem, 3vw, 2.25rem); background: var(--sand); border-left: 4px solid var(--blue); }
+  .thesis__label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+  .thesis__label :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .thesis__title { margin: 0.75rem 0 0.6rem; max-width: 62rem; font-size: clamp(1.1rem, 1.9vw, 1.45rem); font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: var(--ink); }
+  .thesis__note { margin: 0; font-size: var(--fs-sm); color: var(--grey-700); }
   .feature {
     position: relative; display: grid; grid-template-columns: 0.85fr 1.15fr; overflow: hidden;
     border-radius: 0; background: var(--sand);

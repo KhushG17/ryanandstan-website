@@ -75,7 +75,7 @@ export const academics = [
   },
   {
     title: 'Research and Publications',
-    body: 'Peer-reviewed research on employee attrition, intention to stay and strategic international HRM, written for practitioners as well as scholars.',
+    body: 'Research on employee attrition: resignations, layoffs, moonlighting, organisational politics and the intention to stay, along with strategic international HRM. Written for practitioners as well as scholars.',
     href: '/academics/#research',
   },
 ];

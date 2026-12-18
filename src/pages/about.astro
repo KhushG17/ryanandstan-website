@@ -26,7 +26,7 @@ const threads = [
     k: 'Research',
     icon: 'flask',
     title: 'A Ph.D. on why people stay',
-    body: 'Doctoral research (EFPM) at XLRI Jamshedpur, followed by four peer-reviewed papers with Emerald on attrition, intention to stay and international HRM.',
+    body: 'Doctoral research (EFPM) at XLRI Jamshedpur on employee attrition: resignations, layoffs, moonlighting, organisational politics and the intention to stay. Four peer-reviewed papers with Emerald followed.',
     photo: '/milestones/xlri-phd-graduation.jpeg',
     pos: '50% 30%',
     alt: 'At XLRI Jamshedpur, on completing the Ph.D. (EFPM)',
@@ -88,7 +88,7 @@ const person = {
   url: new URL('/about/', Astro.site).href,
   image: new URL('/brand/warren-studio-1.jpg', Astro.site).href,
   sameAs: [site.linkedin, site.scholar, site.researchgate, site.imtProfile],
-  knowsAbout: ['Strategic human resource management', 'Talent management', 'Employee retention', 'Organisation design', 'Leadership development', 'Executive coaching'],
+  knowsAbout: ['Strategic human resource management', 'Talent management', 'Employee attrition', 'Employee retention', 'Intention to stay', 'Organisational politics', 'Moonlighting', 'Layoffs', 'Organisation design', 'Leadership development', 'Executive coaching'],
   hasCredential: [
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Ph.D. (EFPM)', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'XLRI Jamshedpur' } },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'Associate Certified Coach (ACC)', recognizedBy: { '@type': 'Organization', name: 'International Coaching Federation' } },
@@ -222,6 +222,20 @@ const partnerRoles = [
           </li>
         ))}
       </ol>
+
+      <div class="talk" data-reveal>
+        <div class="talk__text">
+          <span class="eyebrow">Keynote</span>
+          <h3 class="talk__title">PODAR Summit, 2016</h3>
+          <p>Warren's keynote at the PODAR Summit, during his years as Chief Learning Officer at YES BANK.</p>
+        </div>
+        <div class="talk__frame" data-yt="L-G125J-pys" data-yt-title="Warren Patrick's keynote at the PODAR Summit 2016">
+          <button type="button" class="talk__play" aria-label="Play the keynote video (loads from YouTube)">
+            <span class="talk__btn"><Icon name="play" weight="fill" /></span>
+            <span class="talk__hint">Plays from YouTube</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -376,6 +390,20 @@ const partnerRoles = [
   <CtaBand />
 </Base>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-yt]').forEach((frame) => {
+    frame.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.yt}?autoplay=1&rel=0`;
+      f.title = frame.dataset.ytTitle || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.replaceChildren(f);
+    });
+  });
+</script>
+
 <style>
   /* ---------- ABOUT US + PARTNER ---------- */
   .intro { text-align: center; }
@@ -411,6 +439,19 @@ const partnerRoles = [
   .career__org { font-size: var(--fs-sm); color: var(--grey-700); }
   .career__note { font-size: var(--fs-xs); color: var(--grey-500); line-height: 1.45; }
   .career__logo { margin-top: auto; padding-top: 0.75rem; height: 2.6rem; width: auto; max-width: 9.5rem; object-fit: contain; object-position: left center; }
+  /* keynote video: a click-to-load frame, so nothing loads from YouTube until it is played */
+  .talk { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 2.5rem; align-items: center; margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-paper); }
+  .talk__title { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -0.03em; margin: 0.6rem 0 0.8rem; }
+  .talk__text p { color: var(--grey-700); margin: 0; }
+  .talk__frame { position: relative; aspect-ratio: 16 / 9; background: var(--blue-deep); overflow: hidden; }
+  .talk__frame :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .talk__play { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.9rem; width: 100%; border: 0; cursor: pointer; color: #fff;
+    background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.12), transparent 60%), var(--blue-deep); }
+  .talk__btn { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: #fff; color: var(--blue-deep); transition: transform 0.3s var(--ease); }
+  .talk__btn :global(svg) { width: 1.6rem; height: 1.6rem; margin-left: 3px; }
+  .talk__play:hover .talk__btn, .talk__play:focus-visible .talk__btn { transform: scale(1.08); }
+  .talk__hint { font-size: var(--fs-xs); letter-spacing: 0.04em; color: rgba(255,255,255,0.7); }
+  @media (max-width: 960px) { .talk { grid-template-columns: 1fr; gap: 1.5rem; } }
   @media (max-width: 960px) { .career__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) {
     .career__list { grid-template-columns: 1fr; gap: 0; border-left: 2px solid var(--line-paper); margin-left: 0.3rem; }
