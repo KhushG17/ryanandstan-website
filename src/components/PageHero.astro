@@ -208,7 +208,7 @@ const crumbSchema = {
   }
   @keyframes spin { to { transform: rotate(360deg); } }
   .phero__card {
-    position: absolute; z-index: 2; left: -1.5rem; bottom: 1.5rem;
+    position: absolute; z-index: 2; left: 0; right: 0; bottom: 0;
     display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.1rem;
     background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(14px);
     border-radius: 0; box-shadow: var(--ring), var(--shadow-md);
@@ -227,7 +227,6 @@ const crumbSchema = {
     .phero__facts { grid-template-columns: repeat(3, auto); justify-content: start; min-width: 0; }
     .phero__fact { flex-direction: column; gap: 0.3rem; }
     .phero__portrait { justify-self: start; width: min(100%, 400px); }
-    .phero__card { left: 1rem; }
     .phero__facts--row { grid-template-columns: repeat(2, 1fr); }
   }
   /* tablets: keep the split hero side by side so the portrait does not leave an empty half */
@@ -236,7 +235,6 @@ const crumbSchema = {
     .phero--split .phero__title { font-size: clamp(2.2rem, 1rem + 3.4vw, 2.8rem); }
     .phero--split .phero__portrait { justify-self: end; width: 100%; }
     .phero--split .phero__ring { display: none; }
-    .phero--split .phero__card { left: 0.75rem; bottom: 0.75rem; }
     .phero__facts--row { grid-template-columns: repeat(4, 1fr); }
   }
   /* phones: a deliberate mobile layout, not the desktop hero squeezed down.
@@ -277,7 +275,7 @@ const crumbSchema = {
     .phero__ring { display: none; }
     .phero__portrait { width: 100%; max-width: none; }
     .phero__portrait > img { aspect-ratio: 4 / 3.4; object-position: 50% 15% !important; }
-    .phero__card { left: 0.75rem; bottom: 0.75rem; padding: 0.65rem 0.9rem; }
+    .phero__card { padding: 0.65rem 0.9rem; }
     .phero__facts--row { grid-template-columns: 1fr 1fr; margin-top: 1.25rem; padding-top: 0; border-top: 0; row-gap: 1.1rem; }
     .phero--split .phero__fact { background: none; border: 0; border-top: 1px solid var(--line); padding: 0.85rem 0 0; }
     .phero--split .phero__fact:nth-child(even) { padding-left: 0.9rem; }

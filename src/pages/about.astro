@@ -26,10 +26,10 @@ const threads = [
     k: 'Research',
     icon: 'flask',
     title: 'A Ph.D. on why people stay',
-    body: 'Doctoral research (EFPM) at XLRI Jamshedpur on employee attrition: resignations, layoffs, moonlighting, organisational politics and the intention to stay. Four peer-reviewed papers with Emerald followed.',
+    body: 'Ph.D., XLRI Jamshedpur. Thesis: “Navigating the Perfect Storm of Employee Attrition: A Mixed-Method Investigation into Resignation, Layoffs, Moonlighting, Organizational Politics, and the Intention to Stay”. Four peer-reviewed papers with Emerald followed.',
     photo: '/milestones/xlri-phd-graduation.jpeg',
     pos: '50% 30%',
-    alt: 'At XLRI Jamshedpur, on completing the Ph.D. (EFPM)',
+    alt: 'At XLRI Jamshedpur, on completing the Ph.D.',
   },
   {
     k: 'Teaching',
@@ -52,7 +52,7 @@ const threads = [
 ];
 
 const credentialList = [
-  { icon: 'graduation-cap', title: 'Ph.D. (EFPM)', where: 'XLRI Jamshedpur, 2020 to 2024' },
+  { icon: 'graduation-cap', title: 'Ph.D.', where: 'XLRI Jamshedpur, 2020 to 2024' },
   { icon: 'presentation-chart', title: 'PGDMM', where: 'IMM, New Delhi' },
   { icon: 'function', title: 'BA (Hons) Mathematics', where: "St. Stephen's College, University of Delhi" },
   { icon: 'article', title: 'Peer-reviewed research', where: 'Four papers published by Emerald' },
@@ -86,11 +86,11 @@ const person = {
   worksFor: { '@type': 'Organization', name: site.name },
   alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'XLRI Jamshedpur' }, { '@type': 'CollegeOrUniversity', name: "St. Stephen's College, University of Delhi" }],
   url: new URL('/about/', Astro.site).href,
-  image: new URL('/brand/warren-studio-1.jpg', Astro.site).href,
+  image: new URL('/brand/warren-studio-2.jpg', Astro.site).href,
   sameAs: [site.linkedin, site.scholar, site.researchgate, site.imtProfile],
   knowsAbout: ['Strategic human resource management', 'Talent management', 'Employee attrition', 'Employee retention', 'Intention to stay', 'Organisational politics', 'Moonlighting', 'Layoffs', 'Organisation design', 'Leadership development', 'Executive coaching'],
   hasCredential: [
-    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Ph.D. (EFPM)', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'XLRI Jamshedpur' } },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Ph.D.', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'XLRI Jamshedpur' } },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certification', name: 'Associate Certified Coach (ACC)', recognizedBy: { '@type': 'Organization', name: 'International Coaching Federation' } },
   ],
 };
@@ -114,7 +114,7 @@ const partnerRoles = [
     eyebrow="Ryan and Stan Partners"
     title="What must the world be like in order that people may <em>know</em> it?"
     cite={quotes.aboutHead.author}
-    image="/brand/warren-studio-1.jpg"
+    image="/brand/warren-studio-2.jpg"
     imageAlt="Dr. Warren Stanley Patrick"
     imagePos="50% 18%"
     card={{ name: 'Dr. Warren Stanley Patrick', role: 'Partner, Ryan and Stan Partners LLP' }}
@@ -133,7 +133,7 @@ const partnerRoles = [
     label="Credentials"
     chips={[
       { img: '/brand/icf-acc-badge.png', text: 'Associate Certified Coach', sub: 'International Coaching Federation' },
-      { img: '/logos/xlri.svg', text: 'Ph.D. (EFPM)', sub: 'XLRI Jamshedpur' },
+      { img: '/logos/xlri.svg', text: 'Ph.D.', sub: 'XLRI Jamshedpur' },
       { img: '/logos/imt-ghaziabad-cropped.png', text: 'Adjunct Associate Professor', sub: 'IMT Ghaziabad', href: site.imtProfile, ext: true },
       { icon: 'trophy', text: 'National recognition, 2014 to 2018', sub: 'For the YES BANK learning function he led', href: '#recognition' },
     ]}
@@ -298,7 +298,7 @@ const partnerRoles = [
       <div class="sec-head">
         <span class="eyebrow" data-reveal>Recognition</span>
         <h2 data-split>Awards to the learning function he led.</h2>
-        <p class="lead" data-reveal data-reveal-delay="0.1">Recognition for the YES BANK learning and development function (YES School of Banking), 2014 to 2018.</p>
+        <p class="lead" data-reveal data-reveal-delay="0.1">Recognition for the YES BANK Learning and Development function (YES School of Banking), 2014 to 2018.</p>
       </div>
       <ol class="awards" data-seq="0.12">
         {[...awards.filter((a) => a.photo), ...awards.filter((a) => !a.photo)].map((a) => (
@@ -465,7 +465,7 @@ const partnerRoles = [
   .award { display: flex; flex-direction: column; background: var(--paper); box-shadow: var(--ring); transition: transform 0.5s var(--ease), opacity 0.7s var(--ease); }
   .award:not(.award--photo) { border-top: 3px solid var(--blue); }
   .award__media { display: block; border: 0; padding: 0; background: none; cursor: zoom-in; overflow: hidden; }
-  .award__media img { width: 100%; height: auto; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
+  .award__media img { width: 100%; height: auto; aspect-ratio: 4 / 3 !important; object-fit: cover; display: block; transition: transform 0.6s var(--ease); }
   .award__media:hover img { transform: scale(1.04); }
   .award__body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.25rem 1.4rem 1.5rem; }
   .award__year { font-size: var(--fs-xs); font-weight: 700; color: var(--blue); letter-spacing: 0.04em; }

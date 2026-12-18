@@ -51,7 +51,7 @@ export const credentials = [
   { value: '20+', label: 'years in corporate HR and leadership roles' },
   { value: '700+', label: 'hours teaching MBA and executive programmes' },
   { value: '4', label: 'peer-reviewed papers published by Emerald' },
-  { value: 'Ph.D.', label: 'EFPM, XLRI Jamshedpur' },
+  { value: 'Ph.D.', label: 'XLRI Jamshedpur' },
 ];
 
 export const consulting = [
@@ -423,19 +423,19 @@ export const awards = [
   {
     year: '2016 and 2017',
     title: 'ISO 9001 and ISO 29990 certification',
-    note: 'Dual certification of the learning and development function (ISO 9001:2008 and ISO 29990:2010 in 2016, upgraded to ISO 9001:2015 in 2017).',
+    note: 'Dual certification of the Learning and Development function (ISO 9001:2008 and ISO 29990:2010 in 2016, upgraded to ISO 9001:2015 in 2017).',
   },
   {
     year: '2015',
     title: 'BML Munjal Award, Learning and Development',
-    note: 'In appreciation of commitment towards learning and development to achieve business excellence.',
+    note: 'In appreciation of commitment towards Learning and Development to achieve business excellence.',
     photo: '/photos/award-bml-munjal-2015.jpeg',
     pos: '88% 35%',
   },
   {
     year: '2014',
     title: 'CII National HR Excellence Award',
-    note: 'Special recognition for learning and development.',
+    note: 'Special recognition for Learning and Development.',
   },
 ];
 
@@ -455,11 +455,13 @@ export const quotes = {
 
 /** Dr. Patrick's public profiles, shown in the top bar, the footer and the home hero card */
 export const profiles = [
-  { label: 'LinkedIn', href: site.linkedin, icon: 'linkedin-logo' },
-  { label: 'Google Scholar', href: site.scholar, icon: 'graduation-cap' },
-  { label: 'ResearchGate', href: site.researchgate, icon: 'book-open-text' },
-  { label: 'IMT Ghaziabad faculty profile', href: site.imtProfile, icon: 'chalkboard-teacher' },
+  { label: 'LinkedIn', href: site.linkedin, icon: 'linkedin-logo', color: '#0A66C2' },
+  { label: 'Google Scholar', href: site.scholar, icon: 'graduation-cap', color: '#4285F4' },
+  { label: 'ResearchGate', href: site.researchgate, icon: 'researchgate', color: '#00CCBB' },
+  { label: 'IMT Ghaziabad faculty profile', href: site.imtProfile, icon: 'chalkboard-teacher', color: '#8A1538' },
 ];
+/** brand colours for the other contact channels */
+export const brandColor = { whatsapp: '#25D366', email: '#0A6E99', phone: '#0A6E99' };
 
 /* ---------- credibility strips ---------- */
 /** anchor id of an engagement on /engagements/ */

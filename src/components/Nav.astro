@@ -1,5 +1,6 @@
 ---
-import { nav, site, profiles } from '../data/site.ts';
+import { nav, site, profiles, brandColor } from '../data/site.ts';
+import SocialGlyph from './SocialGlyph.astro';
 import Icon from './Icon.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const path = Astro.url.pathname.replace(base, '') || '/';
@@ -19,9 +20,9 @@ const rest = (label: string) => label.slice(1);
     </div>
     <div class="topbar__social" aria-label="Social links">
       {profiles.map((pr) => (
-        <a href={pr.href} target="_blank" rel="noopener" aria-label={pr.label} title={pr.label}><Icon name={pr.icon} weight="fill" /></a>
+        <a href={pr.href} target="_blank" rel="noopener" aria-label={pr.label} title={pr.label} class="topbar__soc" style={`--brand:${pr.color}`}><SocialGlyph icon={pr.icon} weight="fill" /></a>
       ))}
-      <a href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp-logo" weight="fill" /></a>
+      <a href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp" class="topbar__soc" style={`--brand:${brandColor.whatsapp}`}><Icon name="whatsapp-logo" weight="fill" /></a>
       <a href={`mailto:${site.email}`} aria-label="Email" class="topbar__mail-ic"><Icon name="envelope-simple" weight="fill" /></a>
     </div>
   </div>
@@ -163,7 +164,11 @@ const rest = (label: string) => label.slice(1);
   .topbar :global(svg) { width: 1rem; height: 1rem; }
   .topbar__contact { display: flex; gap: 1.5rem; }
   .topbar__social { display: flex; gap: 0.35rem; }
-  .topbar__social a { width: 30px; height: 30px; justify-content: center; border-radius: 50%; }
+  .topbar__social { gap: 0.45rem; }
+  .topbar__social a { width: 26px; height: 26px; justify-content: center; border-radius: 50%; }
+  .topbar__soc { background: var(--brand); color: #fff !important; transition: transform 0.2s ease, filter 0.2s ease !important; }
+  .topbar__soc:hover { transform: translateY(-1px); filter: brightness(1.12); }
+  .topbar__soc :global(svg) { width: 0.95rem; height: 0.95rem; }
   .topbar__mail-ic { display: none !important; }
   @media (max-width: 640px) {
     .topbar__inner { height: 36px; }

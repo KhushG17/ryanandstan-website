@@ -1,5 +1,6 @@
 ---
-import { site, profiles, nav } from '../data/site.ts';
+import { site, profiles, nav, brandColor } from '../data/site.ts';
+import SocialGlyph from './SocialGlyph.astro';
 import Icon from './Icon.astro';
 const year = new Date().getFullYear();
 ---
@@ -31,10 +32,10 @@ const year = new Date().getFullYear();
           <ul class="footer__contact">
             <li><a href={`mailto:${site.email}`}><Icon name="envelope-simple" /> {site.email}</a></li>
             <li><a href={`tel:${site.phoneHref}`}><Icon name="phone" /> {site.phoneDisplay}</a></li>
-            <li><a href={site.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp-logo" /> WhatsApp</a></li>
-            <li><a href={site.linkedin} target="_blank" rel="noopener"><Icon name="linkedin-logo" /> LinkedIn</a></li>
-            <li><a href={site.scholar} target="_blank" rel="noopener"><Icon name="graduation-cap" /> Google Scholar</a></li>
-            <li><a href={site.researchgate} target="_blank" rel="noopener"><Icon name="book-open-text" /> ResearchGate</a></li>
+            <li><a href={site.whatsapp} target="_blank" rel="noopener" class="footer__brand-ic" style={`--brand:${brandColor.whatsapp}`}><Icon name="whatsapp-logo" weight="fill" /> WhatsApp</a></li>
+            {profiles.slice(0, 3).map((pr) => (
+              <li><a href={pr.href} target="_blank" rel="noopener" class="footer__brand-ic" style={`--brand:${pr.color}`}><SocialGlyph icon={pr.icon} weight="fill" /> {pr.label}</a></li>
+            ))}
           </ul>
         </div>
 
@@ -55,10 +56,10 @@ const year = new Date().getFullYear();
       <img class="footer__mark-logo" src="/brand/logo.svg" alt={site.name} />
       <div class="footer__social">
         {profiles.map((pr) => (
-          <a href={pr.href} target="_blank" rel="noopener" aria-label={pr.label} title={pr.label} class="footer__social-ic"><Icon name={pr.icon} /></a>
+          <a href={pr.href} target="_blank" rel="noopener" aria-label={pr.label} title={pr.label} class="footer__social-ic" style={`--brand:${pr.color}`}><SocialGlyph icon={pr.icon} weight="fill" /></a>
         ))}
-        <a href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp" class="footer__social-ic"><Icon name="whatsapp-logo" /></a>
-        <a href={`mailto:${site.email}`} aria-label="Email" class="footer__social-ic"><Icon name="envelope-simple" /></a>
+        <a href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp" class="footer__social-ic" style={`--brand:${brandColor.whatsapp}`}><Icon name="whatsapp-logo" weight="fill" /></a>
+        <a href={`mailto:${site.email}`} aria-label="Email" class="footer__social-ic" style={`--brand:${brandColor.email}`}><Icon name="envelope-simple" weight="fill" /></a>
       </div>
     </div>
 
@@ -105,11 +106,12 @@ const year = new Date().getFullYear();
   .footer__social { display: flex; gap: 0.6rem; }
   .footer__social-ic {
     display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem;
-    border-radius: 50%; border: 1px solid var(--line); color: var(--grey-700);
+    border-radius: 50%; background: var(--brand, var(--blue)); color: #fff;
     transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
   }
   .footer__social-ic :global(svg) { width: 1.2rem; height: 1.2rem; }
-  .footer__social-ic:hover { background: var(--blue); color: #fff; border-color: var(--blue); transform: translateY(-2px); }
+  .footer__social-ic:hover { filter: brightness(1.1); transform: translateY(-2px); }
+  .footer__brand-ic :global(svg) { color: var(--brand); }
 
   .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--grey-500); }
   .footer__managed a { color: var(--grey-700); font-weight: 600; transition: color 0.2s ease; }

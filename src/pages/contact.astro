@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import SocialGlyph from '../components/SocialGlyph.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site.ts';
 
@@ -17,11 +18,11 @@ const channels = [
   ...(site.calendly ? [{ icon: 'calendar-check', label: 'Book a call', value: 'Pick a time that suits you', href: site.calendly, ext: true }] : []),
   { icon: 'envelope-simple', label: 'Email', value: site.email, href: `mailto:${site.email}` },
   { icon: 'phone', label: 'Phone', value: site.phoneDisplay, href: `tel:${site.phoneHref}` },
-  { icon: 'whatsapp-logo', label: 'WhatsApp', value: 'Message us', href: site.whatsapp, ext: true },
-  { icon: 'linkedin-logo', label: 'LinkedIn', value: 'Warren Stanley Patrick', href: site.linkedin, ext: true },
-  { icon: 'graduation-cap', label: 'Google Scholar', value: 'Publications and citations', href: site.scholar, ext: true },
-  { icon: 'book-open-text', label: 'ResearchGate', value: 'Research profile', href: site.researchgate, ext: true },
-  { icon: 'chalkboard-teacher', label: 'IMT Ghaziabad', value: 'Faculty profile', href: site.imtProfile, ext: true },
+  { icon: 'whatsapp-logo', color: '#25D366', label: 'WhatsApp', value: 'Message us', href: site.whatsapp, ext: true },
+  { icon: 'linkedin-logo', color: '#0A66C2', label: 'LinkedIn', value: 'Warren Stanley Patrick', href: site.linkedin, ext: true },
+  { icon: 'graduation-cap', color: '#4285F4', label: 'Google Scholar', value: 'Publications and citations', href: site.scholar, ext: true },
+  { icon: 'researchgate', color: '#00CCBB', label: 'ResearchGate', value: 'Research profile', href: site.researchgate, ext: true },
+  { icon: 'chalkboard-teacher', color: '#8A1538', label: 'IMT Ghaziabad', value: 'Faculty profile', href: site.imtProfile, ext: true },
 ];
 ---
 
@@ -45,7 +46,7 @@ const channels = [
           {channels.map((c) => (
             <li data-reveal-item>
               <a href={c.href} class="channel" target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}>
-                <span class="ic-tile ic-tile--solid"><Icon name={c.icon} /></span>
+                <span class="ic-tile ic-tile--solid" style={c.color ? `background:${c.color}` : undefined}><SocialGlyph icon={c.icon} weight={c.color ? 'fill' : 'regular'} /></span>
                 <span class="channel__txt">
                   <span class="channel__label">{c.label}</span>
                   <span class="channel__value">{c.value}</span>
