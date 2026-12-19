@@ -561,7 +561,7 @@ function init() {
     // opening or closing a Read more changes the page height: re-measure so everything below still animates
     // at the right place (otherwise sections below stay hidden or jump, worst in Safari)
     document.addEventListener('toggle', (e) => {
-      if (!(e.target as HTMLElement).matches?.('details')) return;
+      if (!(e.target as HTMLElement).matches?.('details, [data-m-more]')) return;
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();
         (window as unknown as { __lenis?: { resize: () => void } }).__lenis?.resize();

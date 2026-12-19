@@ -67,7 +67,7 @@ const career = [
   { years: '2013 to 2018', role: 'Chief Learning Officer', org: 'YES BANK', mark: '/logos/yes-bank.svg', note: 'Learning, leadership development and talent management for 21,000+ employees' },
   { years: '2018 to 2019', role: 'EVP and Head, Strategic HR', org: 'Edelweiss Global Wealth and Asset Management', mark: '/logos/edelweiss-dark.png' },
   { years: '2019', role: 'Head, Learning and Development', org: 'ICICI Bank', mark: '/logos/icici-bank.png', note: 'Learning for 1,05,000 employees' },
-  { years: '2020 onwards', role: 'Partner', org: 'Ryan and Stan Partners LLP' },
+  { years: '2020 onwards', role: 'Partner', org: 'Ryan and Stan Partners LLP', mark: '/brand/logo.svg' },
   { years: '2024 onwards', role: 'Adjunct Associate Professor (HRM)', org: 'IMT Ghaziabad', mark: '/logos/imt-ghaziabad-cropped.png' },
 ];
 
@@ -211,7 +211,7 @@ const partnerRoles = [
         <span class="eyebrow" data-reveal>Career</span>
         <h2 data-split>Two decades of leading learning and HR.</h2>
       </div>
-      <ol class="career__list" data-reveal-group>
+      <ol class="career__list" data-reveal-group data-m-more="3" data-m-label="Show full career">
         {career.map((c) => (
           <li class="career__item" data-reveal-item>
             <span class="career__years">{c.years}</span>
@@ -254,7 +254,7 @@ const partnerRoles = [
         <h2 data-split>Practice, research and teaching, each feeding the others.</h2>
       </div>
 
-      <div class="threads">
+      <div class="threads" data-m-more="2" data-m-label="Show all four threads">
         <span class="threads__line" aria-hidden="true"><span class="threads__fill" data-draw="y"></span></span>
         {threads.map((t, i) => (
           <article class:list={['thread', { 'thread--flip': i % 2 === 1 }]}>
@@ -307,7 +307,7 @@ const partnerRoles = [
         <h2 data-split>Awards to the learning function he led.</h2>
         <p class="lead" data-reveal data-reveal-delay="0.1">Recognition for the YES BANK Learning and Development function (YES School of Banking), 2014 to 2018.</p>
       </div>
-      <ol class="awards" data-seq="0.12">
+      <ol class="awards" data-seq="0.12" data-m-more="2" data-m-label="Show all awards">
         {[...awards.filter((a) => a.photo), ...awards.filter((a) => !a.photo)].map((a) => (
           <li class:list={['award', { 'award--photo': a.photo }]} data-seq-item>
             {a.photo && (

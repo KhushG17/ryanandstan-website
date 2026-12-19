@@ -22,7 +22,7 @@ const problems = [
     ],
     involve: ['Exit and retention data review', 'Stay conversations', 'Manager workshops', 'Retention priorities for leadership'],
     note: 'Draws directly on our peer-reviewed research on intention to stay.',
-    href: '#strategic-hr',
+    href: '#leadership',
   },
   {
     label: 'Thin leadership bench',
@@ -46,7 +46,7 @@ const problems = [
     ],
     involve: ['Organisation design options', 'Role mapping', 'Leadership alignment sessions', 'Change conversations'],
     note: 'Organisation design and people issues in mergers are also subjects we teach.',
-    href: '#strategic-hr',
+    href: '#leadership',
   },
   {
     label: 'Performance culture',
@@ -58,7 +58,7 @@ const problems = [
     ],
     involve: ['Performance management review', 'Manager capability workshops', 'Feedback and review design'],
     note: 'Performance management is one of our core consulting areas.',
-    href: '#strategic-hr',
+    href: '#leadership',
   },
   {
     label: 'Managers promoted without preparation',
@@ -76,29 +76,34 @@ const problems = [
 
 const services = [
   {
-    id: 'strategic-hr',
-    title: 'Strategic HR and Organisational Consulting',
-    body: 'Diagnosis of people and organisation issues, followed by solution design and leadership alignment. We start from the business problem and work back to the people decisions that sit underneath it.',
-    areas: ['Talent management', 'Performance management', 'Organisation design', 'Organisational effectiveness', 'Capability building'],
-    scope: ['Diagnosis and stakeholder discussions', 'Solution design shaped to your context', 'Leadership alignment before anything starts', 'A clear review of what changed'],
-    photo: '/photos/mahindra-finance-chairmans-club.jpeg',
-    pos: '48% 35%',
-    alt: "Workshop for the Mahindra Finance Chairman's Club",
-    icon: 'compass',
-    photo2: '/photos/yes-bank-transformation-series.jpeg',
-    pos2: '32% 35%',
-    alt2: 'Speaking at the YES BANK Transformation Series',
-  },
-  {
     id: 'leadership',
-    title: 'Leadership and Management Development',
-    body: 'Custom workshops and programmes for leaders and managers. No off-the-shelf content: each programme is built around the decisions your people face, using cases, exercises and action planning.',
-    areas: ['Leadership effectiveness', 'First-time managers', 'Team building for high performance', 'Conflict management', 'Strategic priorities'],
-    scope: ['Customised workshops of one or more days', 'Case discussions and experiential exercises', 'Action planning and feedback', 'Follow-through with the sponsor'],
+    title: 'Leadership, Strategy & Behavioural Interventions',
+    body: 'Customised consulting, Management Development Programmes (MDPs) and Executive Education across industries:',
+    points: [
+      { k: 'Business Strategy Workshops', v: 'Future visioning, silo reduction, target alignment and growth planning over 3–5 years for UFO Moviez and Better Cotton.' },
+      { k: 'Leadership Development', v: 'Mahindra Finance, DENSO and Maruti Suzuki.' },
+      { k: 'Behavioural Interventions', v: 'Senior IRS officers at CBDT.' },
+      { k: 'Competency-Based Interviewing', v: 'NLC India Limited.' },
+      { k: 'Strategic Advisory', v: 'Coursera and ELSA India.' },
+    ],
     photo: '/photos/ufo-moviez-cxo-strategy-meet.jpeg',
     pos: '45% 40%',
     alt: 'Strategy meet for CXOs at UFO Moviez',
     icon: 'users-three',
+    photo2: '/photos/mahindra-finance-chairmans-club.jpeg',
+    pos2: '48% 35%',
+    alt2: "Workshop for the Mahindra Finance Chairman's Club",
+  },
+  {
+    id: 'strategic-resourcing',
+    title: 'Strategic Resourcing',
+    body: 'Confidential executive search and hiring for CXO and senior leadership positions across industries.',
+    body2: 'Leveraging two decades of corporate HR experience and extensive professional networks, we prioritise strategic fit, leadership capabilities, discretion and professional integrity.',
+    link: { label: 'How Strategic Resourcing works', href: '/strategic-resourcing/' },
+    photo: '/photos/yes-bank-transformation-series.jpeg',
+    pos: '32% 35%',
+    alt: 'Speaking at the YES BANK Transformation Series',
+    icon: 'identification-card',
     photo2: '/photos/with-prof-ram-charan.jpeg',
     pos2: '25% 30%',
     alt2: 'With Prof. Ram Charan, co-facilitating a workshop for the top 100 leaders at YES BANK',
@@ -154,7 +159,7 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
 
 <Base
   title="Consulting"
-  description="Research-informed consulting on strategic HR, organisation design and leadership development. Founder-led, with two decades of corporate leadership behind it."
+  description="Leadership, strategy and behavioural interventions, MDPs and executive education, and confidential strategic resourcing for CXO and senior roles. Corporate experience, academic research and industry insight."
 >
   <PageHero
     crumb="Consulting"
@@ -175,25 +180,14 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
 
   <ProofStrip label="Past clients" class="proof--dense" logos={clientLogos} more={{ label: 'All engagements', href: '/engagements/' }} />
 
-  <!-- ============ INTRO (old site wording) ============ -->
+  <!-- ============ INTRO ============ -->
   <section class="section cintro">
-    <div class="container container--wide cintro__grid">
-      <div class="cintro__head">
-        <span class="eyebrow" data-reveal>Our consulting</span>
-        <h2 data-split>Strategic Resourcing and Learning Strategies for building and nurturing talent with confidence.</h2>
-      </div>
-      <div class="cintro__body" data-reveal>
-        <p>
-          At the heart of creating a differentiated impact in the industry lies opportunity. You also need a
-          winning go-to-market strategy, powered by strategic resources and strategically aligned development
-          solutions, to create tangible and measurable return on investment.
-        </p>
-        <p>
-          Our consulting work includes leadership, behavioural and strategy interventions for organisations such
-          as the Central Board of Direct Taxes (CBDT), Maruti Suzuki, DENSO, NLC India, Better Cotton, Coursera, UFO Moviez, Mahindra Finance and ELSA.
-        </p>
-        <a href="/strategic-resourcing/" class="cintro__link">Strategic Resourcing <Icon name="arrow-right" /></a>
-      </div>
+    <div class="container">
+      <span class="eyebrow" data-reveal>Consulting</span>
+      <p class="cintro__text" data-reveal>
+        We combine corporate experience, academic research and industry insights to address business,
+        leadership and talent challenges.
+      </p>
     </div>
   </section>
 
@@ -289,15 +283,13 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
               <span class="svc__n" data-reveal>{String(i + 1).padStart(2, '0')}</span>
               <h3 class="svc__title" data-split>{s.title}</h3>
               <p class="svc__text" data-reveal>{s.body}</p>
-              <ul class="linelist svc__areas" data-reveal-group>
-                {s.areas.map((a) => <li data-reveal-item>{a}</li>)}
-              </ul>
-              <div class="svc__scope" data-reveal>
-                <span class="svc__k">Typical scope</span>
-                <ul class="checks">
-                  {s.scope.map((c) => <li><Icon name="check-circle" weight="fill" /> {c}</li>)}
+              {s.points && (
+                <ul class="svc__points" data-reveal-group>
+                  {s.points.map((pt) => <li data-reveal-item><strong>{pt.k}:</strong> {pt.v}</li>)}
                 </ul>
-              </div>
+              )}
+              {s.body2 && <p class="svc__text" data-reveal>{s.body2}</p>}
+              {s.link && <a href={s.link.href} class="cintro__link" data-reveal>{s.link.label} <Icon name="arrow-right" /></a>}
             </div>
           </article>
         ))}
@@ -410,13 +402,9 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
 
 <style>
   /* ---------- INTRO ---------- */
-  .cintro__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-  .cintro__head h2 { margin-top: 0.75rem; font-size: var(--fs-h3); letter-spacing: -0.04em; line-height: 1.15; }
-  .cintro__body { color: var(--grey-700); line-height: 1.65; }
-  .cintro__body > p + p { margin-top: 1rem; }
+  .cintro__text { margin-top: 1rem; max-width: 30ch; font-size: clamp(1.6rem, 1rem + 2.2vw, 2.6rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.035em; color: var(--ink); }
   .cintro__link { margin-top: 1.5rem; display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); font-weight: 600; color: var(--blue); }
   .cintro__link :global(svg) { width: 1rem; height: 1rem; }
-  @media (max-width: 960px) { .cintro__grid { grid-template-columns: 1fr; } }
 
   /* ---------- PROBLEM PICKER ---------- */
   .picker__wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(1rem, 2.5vw, 2rem); align-items: stretch; }
@@ -476,8 +464,12 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
   .svc__n { display: block; font-size: clamp(3rem, 2rem + 3vw, 5rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
   .svc__title { margin-top: 1rem; font-size: var(--fs-h3); letter-spacing: -0.04em; max-width: 26ch; }
   .svc__text { margin-top: 1rem; color: var(--grey-700); font-size: 1.08rem; line-height: 1.6; max-width: 52ch; }
-  .svc__areas { margin-top: 1.4rem; max-width: 34rem; }
-  .svc__scope { margin-top: 1.6rem; padding: 1.25rem 1.4rem; background: var(--sand); border-radius: 0; }
+  .svc__points { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 0.7rem; max-width: 40rem; }
+  .svc__points li { position: relative; padding-left: 1.25rem; color: var(--grey-700); line-height: 1.55; }
+  .svc__points li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; background: var(--blue); }
+  .svc__points strong { color: var(--ink); font-weight: 600; }
+  .svc__text + .svc__text { margin-top: 0.9rem; }
+  .svc .cintro__link { margin-top: 1.4rem; }
   .svc__k { display: block; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; color: var(--grey-500); margin-bottom: 0.85rem; }
 
   /* ---------- ANATOMY ---------- */
@@ -558,7 +550,6 @@ const corporate = dossiers.filter((d) => d.cat !== 'education');
     .picker__foot { flex-direction: column; align-items: flex-start; }
     .svc__n { font-size: 2.5rem; }
     .svc__text { font-size: 1rem; }
-    .svc__scope { padding: 1rem 1.1rem; }
     /* engagement facts: one per row, icon on the left, so the text has room */
     .anatomy__grid { grid-template-columns: 1fr; gap: 0.6rem; }
     .anat { display: grid; grid-template-columns: auto 1fr; column-gap: 0.9rem; padding: 1rem 1.1rem; }

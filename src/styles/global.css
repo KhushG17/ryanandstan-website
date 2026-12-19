@@ -438,3 +438,17 @@ p { text-wrap: pretty; }
 .strip-wrap.is-dragging { cursor: grabbing; }
 .strip-wrap .strip.is-marquee { overflow: visible; scroll-snap-type: none; width: max-content; padding-inline: 0; will-change: transform; }
 .strip-wrap .strip.is-marquee img { -webkit-user-drag: none; pointer-events: none; }
+
+/* ---- phones: long lists collapse behind "Show all" (src/scripts/mobile-more.ts) ---- */
+.m-more { display: none; }
+@media (max-width: 560px) {
+  [data-m-more]:not(.is-open) > .m-hide { display: none !important; }
+  .m-more {
+    display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 1.25rem; cursor: pointer;
+    padding: 0.55rem 1.1rem; border: 1px solid var(--grey-400); border-radius: var(--radius-pill); background: transparent;
+    font: inherit; font-size: var(--fs-sm); font-weight: 600; color: var(--ink);
+  }
+  .m-more svg { width: 0.95rem; height: 0.95rem; transition: transform 0.3s var(--ease); }
+  .m-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .section--ink .m-more { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+}

@@ -56,14 +56,14 @@ export const credentials = [
 
 export const consulting = [
   {
-    title: 'Strategic HR and Organisational Consulting',
-    body: 'Diagnosis of people and organisation issues, followed by solution design and leadership alignment. Areas include talent management, performance management, organisation design and capability building.',
-    href: '/consulting/#strategic-hr',
+    title: 'Leadership, Strategy & Behavioural Interventions',
+    body: 'Customised consulting, Management Development Programmes (MDPs) and Executive Education across industries.',
+    href: '/consulting/#leadership',
   },
   {
-    title: 'Leadership and Management Development',
-    body: 'Custom workshops and programmes built around case discussion, practical exercises and action planning, designed for the decisions your managers actually face.',
-    href: '/consulting/#leadership',
+    title: 'Strategic Resourcing',
+    body: 'Confidential executive search and hiring for CXO and senior leadership positions across industries.',
+    href: '/consulting/#strategic-resourcing',
   },
 ];
 
