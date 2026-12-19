@@ -48,8 +48,8 @@ export const nav: NavItem[] = [
 export const employers = ['YES BANK', 'HSBC', 'Standard Chartered', 'ICICI Bank', 'Edelweiss'];
 
 export const credentials = [
-  { value: '20+', label: 'years in corporate HR and leadership roles' },
-  { value: '700+', label: 'hours teaching MBA and executive programmes' },
+  { value: '22+', label: 'years in corporate leadership roles' },
+  { value: '850+', label: 'hours of teaching MBA and Executive MBA students' },
   { value: '4', label: 'peer-reviewed papers published by Emerald' },
   { value: 'Ph.D.', label: 'XLRI Jamshedpur' },
 ];
@@ -348,7 +348,7 @@ export const race = [
     word: 'Academics',
     icon: 'chalkboard-teacher',
     headline: 'Teaching that keeps thinking sharp',
-    body: '700+ hours of MBA and executive teaching at IMT Ghaziabad, MDI Gurugram and IIM Raipur.',
+    body: '850+ hours of teaching MBA and Executive MBA students at IMT Ghaziabad, MDI Gurugram and IIM Raipur.',
     href: '/academics/',
   },
   {

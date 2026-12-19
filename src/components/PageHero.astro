@@ -274,8 +274,9 @@ const crumbSchema = {
     .phero--split .phero__inner { padding-top: 1.5rem; gap: 1.5rem; }
     .phero__ring { display: none; }
     .phero__portrait { width: 100%; max-width: none; }
-    .phero__portrait > img { aspect-ratio: 4 / 3.4; object-position: 50% 15% !important; }
-    .phero__card { padding: 0.65rem 0.9rem; }
+    .phero__portrait > img { aspect-ratio: 1 / 1; object-position: 50% 50% !important; }
+    /* the card sits under the photo on phones so it never covers the shoulders and tie */
+    .phero__card { position: relative; padding: 0.65rem 0.9rem; }
     .phero__facts--row { grid-template-columns: 1fr 1fr; margin-top: 1.25rem; padding-top: 0; border-top: 0; row-gap: 1.1rem; }
     .phero--split .phero__fact { background: none; border: 0; border-top: 1px solid var(--line); padding: 0.85rem 0 0; }
     .phero--split .phero__fact:nth-child(even) { padding-left: 0.9rem; }
